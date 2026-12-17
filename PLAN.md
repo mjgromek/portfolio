@@ -62,11 +62,11 @@ Prerequisites on your machine: Node 20+ (LTS), git, Claude Code (CLI + VS Code e
 ### Routes
 ```
 /                      Home (all sections)
-/work/[slug]           Case studies: incident-investigator, easydev, autostyler
+/work/[slug]           Case studies: meterflow, hardware-hub, autostyler, easydev (lineup decided on Day 1)
 /writing               Post list
 /writing/[slug]        Post (MDX)
 /api/contact           Contact form (POST) (or a Server Action)
-/opengraph-image       + per-route OG images
+/opengraph-image       + per-route OG images                                    [visuals]
 /sitemap.xml /robots.txt
 ```
 
@@ -76,25 +76,31 @@ src/
   app/
     layout.tsx  page.tsx  globals.css  opengraph-image.tsx  sitemap.ts  robots.ts   [lead]
     progress/   status page (dev and previews only; 404 in production)              [lead]
-    work/[slug]/  writing/                                                          [case-studies]
-    api/contact/   (if not a Server Action)                                          [ai-contact]
+    work/[slug]/  (template, transition)  writing/ (post-launch)                    [case-studies]
+    **/opengraph-image.tsx                                                          [visuals]
+    api/contact/   (if not a Server Action)                                          [contact]
   components/
     ui/            Button (contract), Section, Tag, Tooltip, Dialog wrappers        [lead]
     ui/ripple/     useRipple, RippleButton internals                                [ripple-grid]
     nav/ hero/ preloader/ cursor/                                                   [hero-motion]
     activity/                                                                       [ripple-grid]
-    work/ diagrams/ writing/ sections/experience.tsx sections/about.tsx             [case-studies]
-    contact/ command-palette/                                                       [ai-contact]
+    work/ (bento) case-study/ diagrams/{meterflow,hardware-hub}*                    [case-studies]
+    work/{project-card-small,more-projects}.tsx diagrams/{autostyler,easydev}*
+      sections/experience.tsx sections/about.tsx                                    [projects-more]
+    media/         BrowserFrame, InViewVideo, ZoomGallery                           [visuals]
+    contact/ command-palette/                                                       [contact]
   content/
     profile.ts (typed, generated from CONTENT.md on Day 1)                          [lead]
-    projects/*.mdx  posts/*.mdx                                                     [case-studies]
+    projects/{meterflow,hardware-hub}.*  posts/ (post-launch)                       [case-studies]
+    projects/{autostyler,easydev}.*                                                 [projects-more]
     github-snapshot.json                                                            [ripple-grid]
   lib/
     motion/  tokens.ts, gsap.ts (plugin registration), lenis-provider.tsx,
              use-reduced-motion.ts, reveal.ts                                       [lead]
     events.ts  tiny typed event bus: openPalette(), copyEmail(), checkIn()          [lead]
     analytics.ts  track(event, props)                                               [lead]
-    github/                                                                         [ripple-grid]
+    github/  contributions + latest commits for the hero git-log card               [ripple-grid]
+public/projects/<slug>/   real captures, after Michał approves the contact sheet     [visuals]
 tests/  playwright.config.ts  lighthouserc.json  .github/workflows/                 [qa-verifier]
 progress/<name>.json   one status file per workstream; only its owner edits it        [every teammate + lead]
 ```
@@ -150,7 +156,7 @@ Michał wants to watch the site take shape the whole time.
 - If the installed Next.js has stable React `<ViewTransition>` support (check the version-matched docs), share the card title and media with the case-study header. Otherwise use a GSAP Flip-style expansion of a card clone to the header rect, then navigate. ≤ 600 ms. Going back is a simple 240 ms fade.
 - **Acceptance:** no flash of unstyled content, focus moves to the case-study `<h1>`, and it works with reduced motion (instant swap).
 
-### 4.5 Contact intent slider *(ai-contact)*
+### 4.5 Contact intent slider *(contact)*
 The ChatGPT effort-slider spell (DESIGN.md), used to say what a message is about. It sits at the top of the contact form and shapes the rest of it.
 - **Control:** "What's this about?" with 4 snapping stops: **Just saying hi → Internship → Full-time role → Freelance project** (default: Just saying hi). It's a restyled native `<input type="range" min="0" max="3" step="1">`, so arrow keys, Home/End, touch and form submission work for free. `aria-valuetext` is the stop label, there's a visible accent focus ring, and the stops are labelled ticks you can also click.
 - **Fill:** the track fill uses the accent, which shifts only in lightness and chroma by stop (e.g. oklch steps), **never to a second hue**. A faint particle shimmer inside the fill gets slightly denser and brighter at higher stops. It runs while the slider is hovered, focused or dragged, then settles within about 1.5 s; it never loops in the viewer's peripheral vision (CLAUDE.md anti-slop list). Particles animate only `transform` and `opacity` (or draw to a small canvas), at most about 24 of them, paused off-screen and when the tab is hidden.
@@ -181,20 +187,39 @@ The ChatGPT effort-slider spell (DESIGN.md), used to say what a message is about
 ## 5. Section specs (home, top to bottom)
 
 1. **Nav** *(hero-motion)*: a floating pill, centred at the top, that compacts on scroll down and returns on scroll up. Links: Work, About, Writing, Contact, a "CV" link, and a `⌘K` hint button. On mobile it's a sheet menu.
-2. **Hero** *(hero-motion)*: the headline (copy option chosen on Day 1 from CONTENT.md), sub-line, and a mono status line with a live dot (pulses 3 times, then rests). CTAs: **See the work** (white pill) and **Copy email** (outline pill; calls `copyEmail()`, which sends the grid check-in wave). The dot-grid texture sits behind it. Two layout variants are prototyped on Day 1 (centred Inkflow-style vs bottom-left two-tone with the live feed card).
-3. **Selected work** *(case-studies)*: a bento of 3 cards (one large, two stacked). Each has a mono label (`01 / INCIDENT INVESTIGATOR`), title, one-liner, stack tags and a mini diagram preview that plays once on enter and replays on hover. The Incident Investigator card includes the **live incident-feed** (mono, simulated, labelled "demo replay"): it adds an entry every ~2.5 s while visible, stops after 8 entries, and has a replay button. No infinite loop.
+2. **Hero** *(hero-motion)*: chosen on Day 1: **Anchored** layout, **Iris** accent, headline option 1. Status line with a live dot (pulses 3 times, then rests), the two-tone headline, then subline + CTAs directly beneath (**See the work**, **Copy email** → `copyEmail("hero")`, which sends the grid check-in wave). On the right, aligned with the left column: the **git-log projects card**, mono header `~/projects · git log`, one row per `featured` project: 20 px avatar + "mjgromek", a curated conventional-commit one-liner (type/scope in Iris; recorded in CONTENT.md), then repo · short SHA · relative date. **Repo, SHA and date are real** (GitHub API with `GITHUB_TOKEN`, `'use cache: remote'` + `cacheLife` 6 h, committed snapshot fallback; never invented), and the meta line makes clear the SHA is the repo's latest commit, not the one-liner's. Rows are a keyboard-accessible list of links; they stagger in once (no loop) with a replay button; no stagger under reduced motion. Hover/focus on a row shows a preview: a real screenshot + the one-liner + the case-study link. Dot-grid texture behind.
+3. **Selected work** *(case-studies; small card and More projects: projects-more)*: large bento cards for the four case studies (MeterFlow, Hardware Hub, AutoStyler++, EasyDev), each with a mono label (`01 / METERFLOW`), title, one-liner, stack tags and a real screenshot or recording (see §5.1). Then a smaller **Ile zostaje** card and a compact **More projects** list (Incident Investigator's placement pending Michał). The through-line from CONTENT.md introduces the section.
 4. **Activity** *(ripple-grid)*: the ripple contribution grid plus the total, legend and season label. Caption: "Click any square."
-5. **Experience** *(case-studies)*: a vertical timeline with mono dates; Codehive first, then Albert Heijn & Lidl ("self-funded studies"). Facts exactly as in CONTENT.md.
-6. **About** *(case-studies)*: photo, a short first-person paragraph (drafted from the CONTENT.md profile, approved by Michał), education (TU Delft, VU with thesis 9.0), languages row, MUN and student society.
+5. **Experience** *(projects-more)*: a vertical timeline with mono dates; Codehive first, then Albert Heijn & Lidl ("self-funded studies"). Facts exactly as in CONTENT.md.
+6. **About** *(projects-more)*: photo (`public/images/michal.jpg`), a short first-person paragraph (drafted from the CONTENT.md profile, approved by Michał), education (TU Delft, VU with thesis 9.0), languages row, MUN and student society.
 7. **Writing** *(case-studies)*: latest posts (date, reading time). Hidden if there are zero posts.
-8. **Contact** *(ai-contact)*: the big copy-email button (morphs to ✓ "Copied", triggers `checkIn()`), the form with the §4.5 intent slider (name, email, message, plus fields that depend on the intent; zod validation on the server; honeypot; 3 s minimum fill time; Resend with reply-to = visitor and an `[Intent]` subject prefix; success triggers `checkIn()`), a "Book a 20-min call" button (Cal.com popup via `@calcom/embed-react`, lazy-loaded on intent, dark theme, accent brand colour), GitHub and LinkedIn links, and the CV download.
+8. **Contact** *(contact)*: the big copy-email button (morphs to ✓ "Copied", triggers `checkIn()`), the form with the §4.5 intent slider (name, email, message, plus fields that depend on the intent; zod validation on the server; honeypot; 3 s minimum fill time; Resend with reply-to = visitor and an `[Intent]` subject prefix; success triggers `checkIn()`), a "Book a 20-min call" button (Cal.com popup via `@calcom/embed-react`, lazy-loaded on intent, dark theme, accent brand colour), GitHub and LinkedIn links, and the CV download.
 9. **Footer** *(lead)*: "Built with Next.js, GSAP & Lenis · source on GitHub", a **verified-build badge** (the GitHub Actions status badge for `ci.yml`, linking to the latest run, plus a tooltip listing the gates), and a mono "last deployed" timestamp.
 
-**Global** *(hero-motion / ai-contact)*:
+**Global** *(hero-motion / contact)*:
 - **Cursor follower** (desktop with `pointer: fine` only): an 8 px dot driven by `gsap.quickTo`, growing into a 32 px ring with a mono label on `[data-cursor]` elements. The native cursor stays visible. It's hidden over inputs and text areas and with reduced motion.
-- **⌘K palette** (ai-contact): Navigate (sections, projects, posts), Actions (Copy email, Download CV, Book a call), Links. Opens with ⌘K or Ctrl+K and the nav button, with a scale 0.96 → 1 plus fade over 200 ms (`ease-drawer`).
+- **⌘K palette** (contact): Navigate (sections, projects, posts), Actions (Copy email, Download CV, Book a call), Links. Opens with ⌘K or Ctrl+K and the nav button, with a scale 0.96 → 1 plus fade over 200 ms (`ease-drawer`).
 
-**Case-study page** *(case-studies)*: a header (title, one-liner, mono meta: year, role, stack, repo link) and a sticky table of contents on desktop with a scroll-spy. Sections follow the CONTENT.md structure, with a "Key decision" callout style, code blocks (shiki), and click-to-zoom images. There's **one animated SVG architecture diagram per project** that draws on enter (DrawSVG; the Incident Investigator diagram may scrub with scroll). A "Next project" footer link uses the same transition.
+**Case-study page** *(template: case-studies; MeterFlow + Hardware Hub content: case-studies; AutoStyler++ + EasyDev content: projects-more)*: a header (title, one-liner, mono meta: stack, repo and live links), a full-bleed hero screenshot, and a sticky table of contents on desktop with a scroll-spy. Sections follow the CONTENT.md structure, with a "Key decision" callout style, code blocks (shiki), a click-to-zoom gallery and short muted recordings (§5.1). There's **one animated SVG architecture diagram per project** that draws on enter (DrawSVG). EasyDev's study includes its test run (warsaw-air-pipeline-test). A "Next project" footer link uses the same transition.
+
+### 5.1 Visual layer: acceptance criteria *(visuals, used by case-studies, projects-more, hero-motion)*
+- [ ] Every project image is a **real** screenshot or recording of the project (or the project's own repo figure). No stock imagery, no fake UIs, no mock dashboards.
+- [ ] Selected Work: large bento cards, each showing its capture in a light CSS browser frame. Hover (`hover: hover` + `pointer: fine` only): slight zoom of the image inside the frame plus a soft Iris glow; transform/opacity only; reverses cleanly mid-hover.
+- [ ] Case studies: a full-bleed hero screenshot; a click-to-zoom gallery (keyboard operable, Escape closes, focus returns); the animated architecture diagram; short muted recordings (≤ 8 s, MP4 + poster) that play only while in view, pause off-screen, never loop forever in peripheral vision unless paused off-screen, and show the poster under reduced motion.
+- [ ] All images go through `next/image` (AVIF/WebP), lazy below the fold; **only the hero image is prioritised**. Fixed aspect ratios: zero CLS from media. Videos `preload="none"` or `metadata`, muted, `playsInline`.
+- [ ] No personal data in any image or OG image: no emails, tokens, student numbers. AutoStyler dashboards have the student tables cropped or the student-ID column blurred.
+- [ ] Numbers visible in screenshots are never turned into copy unless they're in CONTENT.md.
+- [ ] The CLAUDE.md Lighthouse budgets still pass on `/` and `/work/meterflow` with all media in place.
+- [ ] Nothing is used on the site before Michał approves the contact sheet.
+
+### 5.2 Captures *(visuals)*
+- 1440 px wide at 2× DPR, browser UI cropped, no personal data, saved to `public/projects/<slug>/`.
+- **Hardware Hub:** the live demo, signed in with the README's published read-only demo account. Main views only; no admin actions.
+- **Ile zostaje:** cloned to `~/dev/_captures` (outside this repo) and run locally; the PL and EN states, plus one 6–8 s recording of the gross → net calculation.
+- **MeterFlow:** the React dashboard (meter day chart + data-quality table), only if Michał allows installing the .NET 11 SDK; otherwise diagrams only.
+- **AutoStyler++:** the repo's own screenshots in `pipeline/docs/img/`: `mech_dash.png` and `sem_dash.png` (hero/gallery, student tables cropped or IDs blurred), `gating-flow.png` (architecture figure), optionally `codegrade-*.png`. Never `cogniti-credentials.png`; skip the other `cogniti-agent-config-*.png` unless they add something.
+- **EasyDev:** a short terminal recording of a pipeline run, or our own animated diagram.
+- A **contact sheet** of every processed capture (AutoStyler included) goes to Michał for approval before anyone uses them.
 
 ---
 
@@ -253,12 +278,16 @@ Finish the remaining content TODOs and update your LinkedIn and GitHub profile l
 
 | Teammate (agent type in `.claude/agents/`) | Model | Owns (may edit) | Delivers |
 |---|---|---|---|
-| **lead** (main session) | opus | `src/app/layout.tsx`, `page.tsx`, `globals.css`, `components/ui/*` (except `ui/ripple/`), `lib/motion/*`, `lib/events.ts`, `lib/analytics.ts`, `content/profile.ts`, footer, SEO files, `DESIGN.md` | Contracts, integration, daily build, decisions |
-| **hero-motion** | opus | `components/nav/`, `hero/`, `preloader/`, `cursor/` | §4.1, nav, hero, cursor |
-| **ripple-grid** | opus | `components/activity/`, `components/ui/ripple/`, `lib/github/`, `content/github-snapshot.json` | §4.2, §4.3 |
-| **case-studies** | sonnet | `app/work/`, `app/writing/`, `components/work/`, `diagrams/`, `writing/`, `sections/experience.tsx`, `sections/about.tsx`, `content/projects/`, `content/posts/` | §4.4, Work, Experience, About, Writing, case-study pages |
-| **ai-contact** | sonnet | `app/api/`, `contact/`, `command-palette/` | §4.5 (intent slider), Contact, ⌘K |
+| **lead** (main session) | opus | `src/app/layout.tsx`, `page.tsx`, `globals.css`, `not-found.tsx`, `progress/` page, `sitemap.ts`, `robots.ts`, `components/ui/*` (except `ui/ripple/`), `components/footer/`, `lib/motion/*`, `lib/events.ts`, `lib/analytics.ts`, `lib/progress.ts`, `lib/utils.ts`, `content/profile.ts`, `scripts/`, `next.config.ts`, `package.json`, the spec docs (`CONTENT.md`, `DESIGN.md`, `PLAN.md`, `NOTES.md`, …), `.claude/agents/` | Contracts, integration, daily build, decisions, pushes (with Michał's OK) |
+| **hero-motion** | opus | `components/nav/`, `hero/`, `preloader/`, `cursor/` | §4.1, nav, hero + git-log card + row preview, cursor |
+| **ripple-grid** | opus | `components/activity/`, `components/ui/ripple/`, `lib/github/` (contributions **and** latest commits), `content/github-snapshot.json` | §4.2, §4.3, GitHub data layer |
+| **case-studies** | sonnet | `app/work/` (except OG image files), `components/work/` (except the two projects-more files), `components/case-study/`, `diagrams/meterflow*`, `diagrams/hardware-hub*`, `content/projects/{meterflow,hardware-hub}.*`; post-launch: `app/writing/`, `components/writing/`, `content/posts/` | Bento, case-study template, MeterFlow + Hardware Hub studies, §4.4 transition |
+| **projects-more** | sonnet | `diagrams/autostyler*`, `diagrams/easydev*`, `content/projects/{autostyler,easydev}.*`, `components/work/project-card-small.tsx`, `components/work/more-projects.tsx`, `sections/experience.tsx`, `sections/about.tsx` | AutoStyler++ + EasyDev studies, Ile zostaje card, More projects, Experience, About |
+| **contact** | sonnet | `app/api/`, `components/contact/`, `components/command-palette/` | §4.5 (intent slider), Contact, ⌘K |
+| **visuals** | sonnet | `public/projects/**`, `components/media/**`, every `opengraph-image.*` / `twitter-image.*` under `src/app/`, `~/dev/_captures/` (outside the repo) | §5.1, §5.2: captures, contact sheet, media components, OG images |
 | **qa-verifier** | sonnet | `tests/`, `playwright.config.ts`, `lighthouserc.json`, `.github/workflows/` | §8 gates; reports bugs to owners, **never edits their code** |
+
+Every teammate also owns its own `progress/<name>.json`. No path is owned by two teammates; where a folder is split (`components/work/`, `diagrams/`, `content/projects/`, `app/work/`), ownership is by the file patterns above.
 
 Rules:
 - Only edit files you own. To change a shared contract (`Button`, the event bus, tokens), message **lead**.
@@ -269,7 +298,7 @@ Rules:
 
 ### How to run it
 
-**Option A (recommended): an agent team.** `.claude/settings.json` in this kit already sets `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. Agent teams are experimental: they use more tokens, resuming a session doesn't bring in-process teammates back, and task status can lag. Start 3–5 teammates. If you hit usage limits, merge case-studies into ai-contact and run 4. For split panes, run `claude` inside tmux or iTerm2 with `"teammateMode": "auto"` in `~/.claude/settings.json`.
+**Option A (recommended): an agent team.** `.claude/settings.json` in this kit already sets `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. Agent teams are experimental: they use more tokens, resuming a session doesn't bring in-process teammates back, and task status can lag. Start 3–7 teammates. If you hit usage limits, merge projects-more into case-studies. For split panes, run `claude` inside tmux or iTerm2 with `"teammateMode": "auto"` in `~/.claude/settings.json`.
 
 **Option B (fallback): parallel worktree sessions.** Run one terminal per workstream: `claude --worktree hero-motion`, `claude --worktree ripple-grid`, and so on. Each session starts with "You are the `<name>` workstream; read `.claude/agents/<name>.md` and PLAN.md §4–§5." Each opens a PR, and the lead session merges. `.worktreeinclude` copies `.env.local` into each worktree.
 
@@ -288,7 +317,7 @@ checkpoint, screenshot it with the Playwright MCP at 1440 and 375, and stop for 
 **Day 1 afternoon (lead, after the foundations are merged and green):**
 ```
 Create an agent team. Spawn five teammates using the agent types hero-motion, ripple-grid,
-case-studies, ai-contact and qa-verifier from .claude/agents, with exactly those names.
+case-studies, contact and qa-verifier from .claude/agents, with exactly those names.
 Turn PLAN.md §4 and §5 into tasks with acceptance criteria and dependencies, assigned by the
 ownership table in §7 (5–6 tasks per teammate). Before implementing, each teammate sends you
 a short plan. Review it against the ownership rules and acceptance criteria. Don't implement
@@ -324,7 +353,7 @@ On every PR:
    - `cmdk.spec`: opens with ⌘K and Ctrl+K, filters, "Copy email" writes to the clipboard
    - `visual.spec`: screenshots at 375, 768 and 1440 for home and one case study (the grid is masked)
 3. `npx impeccable detect src/`: fails the build on findings (exit code 2)
-4. Lighthouse CI (`lighthouserc.json`) on `/` and `/work/incident-investigator` with the budgets from CLAUDE.md
+4. Lighthouse CI (`lighthouserc.json`) on `/` and `/work/meterflow` with the budgets from CLAUDE.md
 
 The footer badge links to this workflow. These are the "verification gates" for the site itself.
 

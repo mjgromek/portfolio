@@ -32,7 +32,9 @@ export const WORKSTREAMS = [
   "hero-motion",
   "ripple-grid",
   "case-studies",
-  "ai-contact",
+  "projects-more",
+  "contact",
+  "visuals",
   "qa-verifier",
 ] as const;
 

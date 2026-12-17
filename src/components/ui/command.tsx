@@ -1,7 +1,7 @@
 "use client"
 
 /*
- * Command (shadcn + cmdk), restyled to DESIGN.md tokens. Used by ai-contact's ⌘K palette.
+ * Command (shadcn + cmdk), restyled to DESIGN.md tokens. Used by contact's ⌘K palette.
  * The palette's open/close motion comes from DialogContent; list filtering never animates
  * (it's keyboard-driven and repeated: Emil's "never animate keyboard actions").
  */

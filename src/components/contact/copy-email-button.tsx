@@ -1,6 +1,6 @@
 "use client";
 
-/** Day 1 stub. Owner: ai-contact (adds the morphing ✓ "Copied" state). */
+/** Day 1 stub. Owner: contact (adds the morphing ✓ "Copied" state). */
 
 import { useState } from "react";
 

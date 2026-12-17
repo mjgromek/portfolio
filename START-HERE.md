@@ -9,7 +9,7 @@ bash scripts/setup-tooling.sh      # installs the skills + Playwright and 21st M
 ```
 
 **Why `claude-config/`?** For safety, Claude can't write into a `.claude` folder on your computer remotely, so these files arrived under `claude-config/` and you move them yourself. They contain:
-- `agents/`: the five teammate definitions (hero-motion, ripple-grid, case-studies, ai-contact, qa-verifier)
+- `agents/`: the seven teammate definitions (hero-motion, ripple-grid, case-studies, projects-more, contact, visuals, qa-verifier)
 - `settings.json`: turns on Claude Code's experimental **agent teams**, pre-approves routine commands (`npm run`, `npm install`, `npx shadcn add`, `npx playwright`, `git status/diff/log/add/commit`, the Playwright MCP), and **blocks** reading `.env` files, `git push --force` and `rm -rf`. Read it before moving it, and edit it if you'd rather approve those commands by hand.
 
 The Day 0 accounts and keys are listed in `PLAN.md` §1. You can start Day 1 morning without them; the parallel build (from Day 1 afternoon) needs the keys.

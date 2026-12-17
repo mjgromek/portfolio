@@ -1,5 +1,5 @@
 /**
- * Contact: Day 1 STUB by the lead. Owner: ai-contact (PLAN.md §5.8).
+ * Contact: Day 1 STUB by the lead. Owner: contact (PLAN.md §5.8).
  * To build: copy-email with morphing check, the contact form, Cal.com, socials, CV.
  */
 

@@ -2,7 +2,7 @@
 
 /**
  * Tiny typed event bus: lets sections talk without importing each other.
- *   nav            ── openPalette() ──▶ ⌘K palette (ai-contact)
+ *   nav            ── openPalette() ──▶ ⌘K palette (contact)
  *   hero / contact ── copyEmail() ────▶ clipboard + checkIn() ─▶ ripple grid wave (ripple-grid)
  *   contact form success ── checkIn() ─▶ ripple grid wave
  *

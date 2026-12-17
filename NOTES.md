@@ -1,0 +1,44 @@
+# NOTES.md: version gotchas and cross-cutting issues
+
+Read before using a Next.js, GSAP or Lenis API. The lead keeps this current; message the lead to add to it.
+
+## Versions (installed)
+Next 16.5.3 (App Router, Turbopack) · React 19.3 · Tailwind 4 (`@tailwindcss/turbopack`, no PostCSS config) · TypeScript 5.9 (not 7: breaks eslint-config-next) · ESLint 10 flat config · gsap 3.15 + @gsap/react · lenis 1.3 · motion 15 · zod 4 · Node 24 via fnm.
+
+Every Node command in a fresh shell needs: `eval "$(fnm env)" && fnm use 24 >/dev/null && <command>`.
+
+## Next.js 16.5 with Cache Components (on)
+- The version-matched docs are in `node_modules/next/dist/docs/`. Read them; don't trust memory.
+- **No** `export const revalidate | dynamic | runtime`, and no `fetch(…, { next: { revalidate } })`: they error.
+- Cached data: `'use cache: remote'` + `cacheLife({ revalidate: 21600 })` (see `src/lib/github/commits.ts`).
+- Request-time reads: `await connection()` first (see `src/app/progress/page.tsx`).
+- No `Date.now()` / `new Date()` during prerender or render (also a react-hooks `purity` lint error). For relative dates: render the absolute date on the server, switch to relative on the client after hydration via `useSyncExternalStore` (pattern in `src/components/hero/git-log-card.tsx`).
+- Visited routes stay mounted under `<Activity mode="hidden">`: effects clean up and re-run on show. Every GSAP/Lenis/observer setup must survive hide → show.
+- View Transitions are stable: `import { ViewTransition } from "react"` + `<Link transitionTypes>`; browser Back doesn't animate.
+- `next lint` is gone: `npm run lint` = `eslint .`. react-hooks v7 errors on `set-state-in-effect` and impure render.
+- Server-safe helpers must not live in `"use client"` files (e.g. `buttonClasses` is in `ui/button-classes.ts`, not `ui/button.tsx`).
+- `cn()` (from the `cn` package, configured in `src/lib/utils.ts`) knows our `text-display|h2|body|label` and `rounded-card|cell` tokens. Register any new custom utility there via the lead.
+
+## GSAP + Lenis
+- All plugins are free in `gsap`; import them from `@/lib/motion/gsap` (registered once, with CustomEase `ds.out|inOut|drawer`).
+- Every setup: `useGSAP(fn, { scope })` + `gsap.matchMedia()` with `motionQueries` (reduced-motion branch). Eases and durations from `src/lib/motion/tokens.ts`; no ad-hoc cubic-beziers.
+- SplitText defaults to `tag: "div"`, which is invalid inside `<h1>`/`<p>`: pass `tag: "span"`.
+- Lenis runs on the GSAP ticker and is **not mounted** under reduced motion. Never set `scroll-behavior: smooth` / `scroll-smooth` on `<html>`. Use `scrollToId()` from `@/lib/motion/scroll`.
+- Content is never hidden by CSS before JS runs.
+
+## Skills
+`review-animations`, `prototype`, `learn-taste` and other Emil skills marked non-invocable can't be run with the Skill tool: read `.claude/skills/<name>/SKILL.md` and apply it by hand.
+
+## Shared resources
+- **Dev server:** one, at http://localhost:3000, run by the lead. Never start another; never `npm run build` (lead and qa-verifier only).
+- **Playwright MCP browser is shared:** open your own tab; don't close or navigate others' tabs; resize back when done.
+- **Git:** path-scoped commits (`git commit -m "…" -- <your paths>`). If `.git/index.lock` exists, another teammate is committing: wait and retry, never delete it. Nobody pushes except the lead, with Michał's OK.
+- **Facts:** only from `CONTENT.md` via `src/content/profile.ts`; `npm run check:content` verifies. Unknown → `TODO(michal)` (`<Todo>` from `ui/todo.tsx`, visible in dev and on previews, hidden in production).
+
+## Open decisions (Michał)
+- Project lineup facts in CONTENT.md/profile.ts: pending approval (case-studies and projects-more start after it).
+- (a) naming Booksy for Hardware Hub · (b) Incident Investigator: More projects line or removed · (c) Ile zostaje live demo · (d) .NET 11 SDK for MeterFlow captures.
+- CV PDF: on disk, deliberately not committed until Michał confirms it's the public version.
+
+## Cross-cutting issues log
+- (empty)
