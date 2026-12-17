@@ -1,7 +1,7 @@
 {
   "agent": "lead",
   "status": "working",
-  "current": "Day 1 morning: profile.ts from CONTENT.md (step 5)",
+  "current": "Day 1 morning: shell, contracts and section stubs (step 6)",
   "done": [
     "Node 24 LTS via fnm",
     "git init + spec kit committed",
@@ -11,10 +11,10 @@
     "Dependencies + shadcn (Radix)",
     "Design tokens, Geist, restyled primitives",
     "/progress board (live, 10 s refresh)",
-    "Motion infra: tokens, GSAP plugins + eases, Lenis on the GSAP ticker, reduced motion, reveal-once, scrollToId"
+    "Motion infra: GSAP, Lenis on the GSAP ticker, reduced motion, reveal-once, scrollToId",
+    "profile.ts: 39 citable facts, all verbatim from CONTENT.md (npm run check:content)"
   ],
   "next": [
-    "Shell, contracts and section stubs",
     "/lab design checkpoint → Michał chooses"
   ],
   "blockers": [],
@@ -28,5 +28,5 @@
       "href": "/progress"
     }
   ],
-  "updatedAt": "2026-12-17T23:09:51.339Z"
+  "updatedAt": "2026-12-17T23:11:28.168Z"
 }
