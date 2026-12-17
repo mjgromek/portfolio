@@ -15,7 +15,7 @@ import {
 import { ProgressRefresher } from "./refresher";
 
 export const metadata: Metadata = {
-  title: "Progress · Michał Gromek",
+  title: "Progress",
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ export default function ProgressPage() {
   if (process.env.VERCEL_ENV === "production") notFound();
 
   return (
-    <main className="container-page py-16 sm:py-24">
+    <main id="main" tabIndex={-1} className="container-page py-16 sm:py-24">
       <header className="mb-10 flex flex-col gap-3 sm:mb-14">
         <p className="label-mono">Build status</p>
         <h1 className="text-h2 text-fg">Progress</h1>

@@ -1,14 +1,19 @@
-import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
+import type { Metadata, Viewport } from "next";
+
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { profile } from "@/content/profile";
 import { SmoothScroll } from "@/lib/motion/lenis-provider";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Michał Gromek",
-  description:
-    "Software engineer building AI systems that stay reliable under real conditions.",
+  // TODO(michal): metadataBase once the domain is chosen (Day 3).
+  title: { default: profile.name, template: `%s · ${profile.name}` },
+  description: profile.positioning.text,
 };
 
 export const viewport: Viewport = {
@@ -18,13 +23,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-accent="signal"
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
-    >
+    <html lang="en" data-accent="signal" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
-        <SmoothScroll>{children}</SmoothScroll>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <SmoothScroll>
+          <TooltipProvider>{children}</TooltipProvider>
+        </SmoothScroll>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

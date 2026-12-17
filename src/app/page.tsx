@@ -1,11 +1,27 @@
+import { Activity } from "@/components/activity/activity";
+import { Contact } from "@/components/contact/contact";
+import { Footer } from "@/components/footer/footer";
+import { Hero } from "@/components/hero/hero";
+import { Nav } from "@/components/nav/nav";
+import { About } from "@/components/sections/about";
+import { Experience } from "@/components/sections/experience";
+import { SelectedWork } from "@/components/work/selected-work";
+import { WritingList } from "@/components/writing/writing-list";
+
 export default function Home() {
   return (
-    <main className="container-page flex min-h-dvh flex-col justify-center gap-4">
-      <p className="label-mono">00 / Foundations</p>
-      <h1 className="text-display">Michał Gromek</h1>
-      <p className="max-w-[68ch] text-fg-muted">
-        Foundations in progress. Live status at <a className="underline underline-offset-4" href="/progress">/progress</a>.
-      </p>
-    </main>
+    <>
+      <Nav />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <SelectedWork />
+        <Activity />
+        <Experience />
+        <About />
+        <WritingList />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
