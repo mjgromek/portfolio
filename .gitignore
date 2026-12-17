@@ -47,3 +47,6 @@ yarn-error.log*
 
 # Vendored skill too large for git (120 MB of assets); restore with scripts/setup-tooling.sh (see skills-lock.json)
 .claude/skills/design-taste-frontend/
+
+# Playwright MCP output (screenshots, snapshots, console logs)
+.playwright-mcp/

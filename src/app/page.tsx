@@ -1,7 +1,11 @@
 export default function Home() {
   return (
-    <main className="flex min-h-dvh items-center justify-center p-8 font-mono text-sm">
-      <p>Michał Gromek · portfolio · foundations in progress</p>
+    <main className="container-page flex min-h-dvh flex-col justify-center gap-4">
+      <p className="label-mono">00 / Foundations</p>
+      <h1 className="text-display">Michał Gromek</h1>
+      <p className="max-w-[68ch] text-fg-muted">
+        Foundations in progress. Live status at <a className="underline underline-offset-4" href="/progress">/progress</a>.
+      </p>
     </main>
   );
 }

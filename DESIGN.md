@@ -31,7 +31,7 @@ Dark only. Neutral near-black with the faintest cool tint. Exactly one accent, u
 --border-strong: rgb(255 255 255 / 0.14);
 --text:        #EDEDED;
 --text-muted:  #A1A1AA;   /* second line of the two-tone headline */
---text-faint:  #71717A;   /* mono labels, metadata */
+--text-faint:  #7C7C85;   /* mono labels, metadata (≈4.8:1 on --bg; was #71717A ≈4.06:1, failed AA). Not for text on --surface-2. */
 --accent:      TBD;       /* chosen at the Day 1 checkpoint from the three below */
 ```
 
