@@ -1,0 +1,49 @@
+# secrets: never commit
+.env*
+!.env.example
+
+# Claude Code (machine-local)
+.claude/settings.local.json
+.claude/worktrees/
+
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+
+# Next.js / build
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# testing and audits
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+.lighthouseci/
+
+# Impeccable runtime state (config.json and design.json stay committed)
+.impeccable/config.local.json
+.impeccable/live/
+.impeccable/build/
+.impeccable/review/
+.impeccable/mocks/
+
+# Vercel
+.vercel
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vendored skill too large for git (120 MB of assets); restore with scripts/setup-tooling.sh (see skills-lock.json)
+.claude/skills/design-taste-frontend/
