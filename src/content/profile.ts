@@ -349,6 +349,36 @@ export const projects: Record<ProjectSlug, Project> = {
 
 export const projectOrder: ProjectSlug[] = ["incident-investigator", "easydev", "autostyler"];
 
+// ── featured (hero "git log" card) ───────────────────────────────────────────
+
+export type FeaturedSlug = "meterflow" | "hardware-hub" | "autostyler" | "easydev" | "ile-zostaje";
+
+/** A curated one-liner in conventional-commit style. Copy, not a real commit: SHA and date come from GitHub. */
+export type CommitLine = {
+  type: "feat" | "fix" | "test" | "docs" | "refactor" | "perf" | "build";
+  scope?: string;
+  subject: string;
+};
+
+export type Featured = {
+  slug: FeaturedSlug;
+  title: string;
+  /** Repo name under github.com/mjgromek. */
+  repo: string;
+  commit: Maybe<CommitLine>;
+  /** Case study route, or the Work section for projects without one. */
+  href: string;
+};
+
+/** Hero card rows, in order (lineup decided by Michał on Day 1). One-liners need his approval. */
+export const featured: Featured[] = [
+  { slug: "meterflow", title: "MeterFlow", repo: "meterflow", commit: { todo: "approve the git-log one-liner" }, href: "/work/meterflow" },
+  { slug: "hardware-hub", title: "Hardware Hub", repo: "AI_Native_Hardware_Hub", commit: { todo: "approve the git-log one-liner" }, href: "/work/hardware-hub" },
+  { slug: "autostyler", title: "AutoStyler++", repo: "AutoStyler_CodeGrade_AutoGrader", commit: { todo: "approve the git-log one-liner" }, href: "/work/autostyler" },
+  { slug: "easydev", title: "EasyDev", repo: "easydev-agentic-pipeline", commit: { todo: "approve the git-log one-liner" }, href: "/work/easydev" },
+  { slug: "ile-zostaje", title: "Ile zostaje", repo: "ile-zostaje", commit: { todo: "approve the git-log one-liner" }, href: "/#work" },
+];
+
 // ── skills, languages, activities ────────────────────────────────────────────
 
 /** Plain grouped lists or tags. Never progress bars or percentages. */

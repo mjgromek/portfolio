@@ -32,10 +32,10 @@ Dark only. Neutral near-black with the faintest cool tint. Exactly one accent, u
 --text:        #EDEDED;
 --text-muted:  #A1A1AA;   /* second line of the two-tone headline */
 --text-faint:  #7C7C85;   /* mono labels, metadata (≈4.8:1 on --bg; was #71717A ≈4.06:1, failed AA). Not for text on --surface-2. */
---accent:      TBD;       /* chosen at the Day 1 checkpoint from the three below */
+--accent:      #8B8BFF;   /* Iris, chosen at the Day 1 checkpoint (2026-12-18) */
 ```
 
-Accent candidates to prototype side by side on Day 1 (Emil `prototype` skill):
+**Chosen on Day 1: Iris.** The candidates that were prototyped side by side in `/lab` (Signal and Ember stay defined in `globals.css` but unused; Ember sat too close to `--danger`):
 - **Signal**: phosphor green `#3DDC97` ("systems healthy", pairs naturally with the contribution grid)
 - **Iris**: soft violet `#8B8BFF` (Inkflow and Ripples feel, reads as "AI")
 - **Ember**: warm orange-red `#FF6A3D` (Dharmesh warmth, the most distinctive)
@@ -93,7 +93,7 @@ Rules:
 
 ## Components inventory
 
-Floating pill nav (with ⌘K hint) · Hero (two-tone headline, status line, two pill CTAs) · Project bento cards with mini diagram previews · Live incident-feed card (mono) · Contribution ripple grid with tooltip and legend · Experience timeline · About block (photo, education, languages, activities) · Writing list · Contact block (copy-email with morphing check, intent slider + adaptive form, Cal.com popup, socials, CV) · ⌘K palette · Cursor follower (desktop only) · Footer with "verified build" badge.
+Floating pill nav (with ⌘K hint) · Hero, **Anchored layout** chosen on Day 1 (left-aligned two-tone headline with the status line above it, subline and CTAs directly below it, and a mono "~/projects · git log" card on the right aligned with that column) · Project bento cards with real screenshots in a light browser frame · Contribution ripple grid with tooltip and legend · Experience timeline · About block (photo, education, languages, activities) · Writing list · Contact block (copy-email with morphing check, intent slider + adaptive form, Cal.com popup, socials, CV) · ⌘K palette · Cursor follower (desktop only) · Footer with "verified build" badge.
 
 ## Candidate React Bits / 21st components (evaluate, restyle, never use raw)
 

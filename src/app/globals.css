@@ -27,7 +27,7 @@
   --accent-signal: #3ddc97;
   --accent-iris: #8b8bff;
   --accent-ember: #ff6a3d;
-  --accent: var(--accent-signal);
+  --accent: var(--accent-iris); /* Iris, chosen on Day 1 */
   --accent-ink: #0a0a0b; /* text on a filled accent */
 
   /* Contribution-grid levels: perceptually even steps from surface-2 to the accent. */

@@ -19,9 +19,9 @@ Michał: edit this file freely. It's the one place to change what the site says 
 - **Résumé PDF:** TODO(michal): provide a *general* CV PDF. The current one is tailored to a specific application and shouldn't be the public download.
 - **Photo:** TODO(michal): portrait, at least 1600 px on the long side, neutral or dark background works best
 
-## Hero copy (options; pick one in the Day 1 checkpoint)
+## Hero copy (option 1 chosen at the Day 1 checkpoint)
 
-1. Two-tone: **"Software engineer."** / *muted:* "Building AI systems that stay reliable."
+1. **Chosen.** Two-tone: **"Software engineer."** / *muted:* "Building AI systems that stay reliable."
 2. **"I build AI systems that stay reliable under real conditions."**
 3. **"Systems that don't make claims they can't back up."** / *muted:* "Software engineer · MSc CS, TU Delft"
 

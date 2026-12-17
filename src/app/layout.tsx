@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-accent="signal" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" data-accent="iris" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

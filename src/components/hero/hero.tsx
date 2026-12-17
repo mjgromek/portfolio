@@ -1,35 +1,63 @@
 /**
- * Hero: Day 1 STUB by the lead. Owner: hero-motion (PLAN.md §4.1, §5.2).
- * Server-rendered text (LCP element). The chosen /lab layout and headline replace this after the checkpoint.
+ * Hero: Anchored layout, Iris accent, headline option 1 (chosen at the Day 1 /lab checkpoint).
+ * Promoted by the lead; owner: hero-motion (PLAN.md §4.1, §5.2). The text is server-rendered
+ * (it's the LCP element). hero-motion adds the resolve, the intro and the live-dot pulses.
  */
 
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { buttonClasses } from "@/components/ui/button-classes";
-import { profile } from "@/content/profile";
+import { featured, profile } from "@/content/profile";
+import { getLatestCommits, getSnapshotCommits, type RepoCommit } from "@/lib/github/commits";
 
+import { GitLogCard, type GitLogRow } from "./git-log-card";
 import { HeroSecondaryCta } from "./hero-cta";
+
+const repos = featured.map((f) => f.repo);
+
+function toRows(commits: RepoCommit[]): GitLogRow[] {
+  const byRepo = new Map(commits.map((c) => [c.repo, c]));
+  return featured.flatMap((f) => {
+    const c = byRepo.get(f.repo);
+    return c ? [{ ...f, sha: c.sha, date: c.date, commitUrl: c.url }] : [];
+  });
+}
+
+async function LiveGitLog() {
+  return <GitLogCard rows={toRows(await getLatestCommits(repos))} />;
+}
 
 export function Hero() {
   const headline = profile.heroOptions[0];
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative overflow-hidden">
-      <div aria-hidden className="dot-grid pointer-events-none absolute inset-0" />
-      <div className="container-page relative flex min-h-[88svh] flex-col justify-end pt-32 pb-16 sm:pb-24">
-        <p className="mb-6 inline-flex items-center gap-2.5 font-mono text-xs text-fg-muted">
-          <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-          {profile.status.text}
+      <div
+        aria-hidden
+        className="dot-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]"
+      />
+      <div className="container-page relative pt-36 pb-20 sm:pt-40 lg:pb-28">
+        <p className="mb-6 flex w-fit max-w-full items-start gap-2.5 font-mono text-xs leading-relaxed text-fg-muted">
+          <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-accent" />
+          <span className="text-balance">{profile.status.text}</span>
         </p>
-        <h1 id="hero-heading" className="max-w-[16ch] text-display text-fg">
-          {headline.line1}
+        <h1 id="hero-heading" className="max-w-[20ch] text-display text-fg">
+          <span className="block">{headline.line1}</span>
           {headline.line2 ? <span className="block text-fg-muted">{headline.line2}</span> : null}
         </h1>
-        <p className="mt-8 max-w-[58ch] text-fg-muted">{profile.subline.text}</p>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/#work" className={buttonClasses({ variant: "primary" })}>
-            See the work
-          </Link>
-          <HeroSecondaryCta />
+        <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16">
+          <div>
+            <p className="max-w-[52ch] text-fg-muted">{profile.subline.text}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/#work" className={buttonClasses({ variant: "primary" })}>
+                See the work
+              </Link>
+              <HeroSecondaryCta />
+            </div>
+          </div>
+          <Suspense fallback={<GitLogCard rows={toRows(getSnapshotCommits(repos))} />}>
+            <LiveGitLog />
+          </Suspense>
         </div>
       </div>
     </section>
