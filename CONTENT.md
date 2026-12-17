@@ -119,4 +119,3 @@ After launch (not needed for v1): one post, written by Michał. Claude may outli
 Seed ideas:
 1. "Why my incident agent is allowed to say 'insufficient evidence'"
 2. "Gating an LLM with boring deterministic checks"
-3. "How this site's AI chat cites its sources, and why it doesn't use RAG"

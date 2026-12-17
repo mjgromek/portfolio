@@ -17,7 +17,7 @@ Read these before doing anything substantial:
 
 1. **Facts come only from `CONTENT.md`** (and the typed content files generated from it). Never invent metrics, titles, dates, employers, testimonials, quotes, user counts or "results". If a section needs a fact that isn't there, write `TODO(michal): <what's needed>` and keep going. This site's story is about *systems that don't make unsupported claims*, so the site must not make any either.
 2. **Dark theme only.** Precision and restraint in the style of Emil Kowalski, applied to a near-black canvas. No light mode.
-3. **Motion has a budget.** A few signature moments are rich: intro, hero text resolve, the ripple grid, project-to-case-study transition and the AI chat. Everything else is fast and quiet. Every animation must earn its place, and if in doubt, remove it.
+3. **Motion has a budget.** A few signature moments are rich: intro, hero text resolve, the ripple grid, project-to-case-study transition and the contact intent slider. Everything else is fast and quiet. Every animation must earn its place, and if in doubt, remove it.
 4. **`prefers-reduced-motion` is respected everywhere.** Lenis is off, waves and staggers become simple opacity fades, and the cursor follower and preloader are off. Test this.
 5. **Performance budget:** Lighthouse mobile Performance ≥ 90 and desktop ≥ 95; Accessibility, Best Practices and SEO = 100; LCP < 2.0 s on a Fast 4G profile. No Three.js or WebGL on the home page above the fold.
 6. **Stay in your lane.** When working as part of an agent team, only edit files your workstream owns (see the ownership table in `PLAN.md` §7). Need something from another area? Message its owner or the lead; don't edit it.
@@ -33,8 +33,7 @@ Read these before doing anything substantial:
   - **CSS transitions** for hover and press states.
 - Component sources: **React Bits** (via `npx shadcn@latest add @react-bits/<Name>-TS-TW`) and **21st.dev MCP**. These are starting points only: always restyle to our tokens and strip anything off-brand.
 - Fonts: Geist Sans and Geist Mono via `next/font` or the `geist` package.
-- AI chat: Vercel AI SDK (`ai`, `@ai-sdk/react`, `@ai-sdk/anthropic`), model `claude-haiku-5-5`.
-- Email: Resend. Rate limiting: Upstash Redis plus `@upstash/ratelimit`. Scheduling: Cal.com embed. ⌘K: shadcn `Command` (cmdk).
+- Email: Resend (free plan, 100 emails a day). Form spam protection: honeypot + 3 s minimum fill time + server-side zod (no rate-limit service). Scheduling: Cal.com embed. ⌘K: shadcn `Command` (cmdk).
 - Tests: Playwright (`@playwright/test`, `@axe-core/playwright`), plus the Playwright MCP for in-the-loop visual checks.
 
 ## Commands
@@ -44,7 +43,7 @@ npm run dev          # local dev server (one shared server; don't start extras o
 npm run typecheck    # tsc --noEmit
 npm run lint
 npm run test:e2e     # Playwright
-npm run eval:chat    # AI chat eval (needs ANTHROPIC_API_KEY)
+npm run check:content  # every fact in profile.ts is verbatim from CONTENT.md
 npm run build        # only the lead or qa-verifier runs this, never two at once
 npx impeccable detect src/   # anti-pattern detector, part of CI
 ```

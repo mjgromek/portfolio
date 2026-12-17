@@ -14,9 +14,9 @@ Mood words: *calm, exact, technical, warm-under-the-surface.* Not: neon, cyberpu
 |---|---|---|
 | **Ripples check-in ripple** (designspells.com spell 271) | A grid of rounded cells. A tap sends a wave radiating from the tapped cell, with cells lifting and brightening in sequence. A counter morphs on the button ("✓ × 6"). | Mobile-app chrome |
 | **GitHub Halloween graph** (Design Spells) | Seasonal palettes for the contribution grid (Halloween orange, winter frost, King's Day orange, a birthday). Small, delightful, discoverable. | GitHub's exact greens |
-| **ChatGPT effort slider** (Design Spells) | A slider whose fill has a faint particle shimmer, label morph and hue shift by level. Use it as the chat's *answer depth* control (Brief ↔ Deep dive). | Bright saturated blue/purple |
+| **ChatGPT effort slider** (Design Spells) | A slider whose fill has a faint particle shimmer, label morph and a colour shift by level. Use it as the contact form's *intent* control (Just saying hi → Freelance project). Our version shifts only the accent's lightness and chroma, never to a second hue. | Bright saturated blue/purple |
 | **Dharmesh Nayak** (dharmeshnayak.com) | Near-black canvas, a resolve-in hero headline, a floating pill nav, large-radius project cards, round icon buttons | Serif headlines (we're sans + mono), red sun glow |
-| **Inkflow** (Dribbble) | A dot-matrix field as background texture; an "ask me anything" chat bubble as a hero affordance; centred hero with a compact CTA row | Big 3D dot shape (too heavy) |
+| **Inkflow** (Dribbble) | A dot-matrix field as background texture; centred hero with a compact CTA row | Big 3D dot shape (too heavy); the chat bubble (no chat in v1) |
 | **Nyxgate cybersecurity SaaS** (Dribbble) | Two-tone headline (white + muted grey); a monospace "● live" event feed card; a monospace keyword marquee; white-filled plus outline pill CTAs | Photo backgrounds |
 
 ## Colour *(start)*
@@ -68,7 +68,7 @@ Tokens live in `src/lib/motion/tokens.ts` and as CSS variables.
 |---|---|---|
 | `ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Default for anything entering or responding |
 | `ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Things moving on screen from A to B |
-| `ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | Sheets, chat panel, ⌘K |
+| `ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | Sheets, mobile menu, ⌘K |
 | `dur-press` | 120 ms | Press scale (0.97) |
 | `dur-fast` | 180 ms | Hover, tooltip, colour change |
 | `dur-base` | 240 ms | Small enters and exits |
@@ -88,12 +88,12 @@ Rules:
 1. **Intro and hero resolve:** a first-visit name reveal (≤ 1.2 s), then the headline resolves from mono glyphs to Geist (GSAP ScrambleText or React Bits `DecryptedText`, restyled). Returning visitors get the resolve only.
 2. **Ripple contribution grid:** Michał's real GitHub contributions; clicking a cell sends a distance-staggered wave; seasonal palettes.
 3. **Project → case study:** the card expands into the case-study header (View Transitions if stable in our Next version, otherwise a GSAP Flip-style transition).
-4. **Ask-my-CV chat:** streamed answers with citation chips that scroll to the source section; an answer-depth slider with shimmer fill.
+4. **Contact intent slider:** a four-stop "What's this about?" slider whose shimmer fill intensifies by stop, with a morphing label and a form that adapts (fields, submit label, subject tag).
 5. **Button ripples:** a soft ripple from the pointer on primary CTAs and cards (from the centre for keyboard activation).
 
 ## Components inventory
 
-Floating pill nav (with ⌘K hint) · Hero (two-tone headline, status line, two pill CTAs, chat bubble affordance) · Project bento cards with mini diagram previews · Live incident-feed card (mono) · Contribution ripple grid with tooltip and legend · Experience timeline · About block (photo, education, languages, activities) · Writing list · Contact block (copy-email with morphing check, form, Cal.com popup, socials, CV) · ⌘K palette · Chat panel (drawer) · Cursor follower (desktop only) · Footer with "verified build" badge.
+Floating pill nav (with ⌘K hint) · Hero (two-tone headline, status line, two pill CTAs) · Project bento cards with mini diagram previews · Live incident-feed card (mono) · Contribution ripple grid with tooltip and legend · Experience timeline · About block (photo, education, languages, activities) · Writing list · Contact block (copy-email with morphing check, intent slider + adaptive form, Cal.com popup, socials, CV) · ⌘K palette · Cursor follower (desktop only) · Footer with "verified build" badge.
 
 ## Candidate React Bits / 21st components (evaluate, restyle, never use raw)
 

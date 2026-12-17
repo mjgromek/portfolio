@@ -15,16 +15,16 @@ The personal portfolio of Michał Gromek, a software engineer (MSc CS, TU Delft;
 
 ## Jobs the site must do
 
-- In under 10 seconds: name, positioning line, current role or study, and one clear next action (see work, ask my CV, contact).
+- In under 10 seconds: name, positioning line, current role or study, and one clear next action (see work, copy email, contact).
 - In under 60 seconds: three projects, each with a one-line *why it's interesting*, plus the through-line ("only claims what it can verify").
 - Within 2 clicks: a deep case study, GitHub, CV PDF, email copied, call booked.
-- Be memorable: two or three signature interactions people mention afterwards (the ripple grid, the citing AI chat, the hero resolve).
+- Be memorable: two or three signature interactions people mention afterwards (the ripple grid, the hero resolve, the contact intent slider).
 
 ## Success measures
 
 - Recruiters can get the CV and email with no friction (copy-email works, the CV link is in the nav and ⌘K).
 - Case study pages get read: average scroll depth > 60% (Vercel Analytics custom events).
-- The AI chat answers stay grounded: 100% of factual answers carry citations in the eval set, and 100% of out-of-scope questions return "insufficient evidence".
+- Contact messages arrive already tagged with what they're about (`[Internship]`, `[Freelance]`, …), and bot submissions are dropped (honeypot + minimum fill time) without ever blocking a person.
 - Lighthouse budgets from CLAUDE.md are met on every deploy.
 
 ## Voice and tone
@@ -35,7 +35,7 @@ Plain, precise, a little dry. First person in About and Writing; third-person fa
 
 1. **Proof over claims.** Every project statement links to code, a diagram or a write-up.
 2. **Restraint is the flex.** A few perfect interactions beat many good ones.
-3. **The site practises what it preaches.** The chat cites sources and admits ignorance. The build passes visible verification gates (shown in the footer).
+3. **The site practises what it preaches.** Every fact on the site comes from CONTENT.md, and a check fails the build if one doesn't. The build passes visible verification gates (shown in the footer).
 4. **Fast and accessible first.** Motion is a layer on top of a site that already works without it.
 
 ## Out of scope (v1)

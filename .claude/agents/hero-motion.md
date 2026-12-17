@@ -14,7 +14,7 @@ Use the shared contracts from the lead (`Button`, `Section`, motion tokens, `lib
 
 **Deliver:**
 1. Floating pill nav: compacts on scroll down and returns on scroll up; ⌘K hint button calls the palette via the event bus; mobile sheet menu.
-2. Hero, both Day 1 variants until Michał chooses, then only the chosen one: two-tone headline resolve, status line with a live dot (3 pulses, then rest), CTAs (See the work / Ask my CV → `openChat()`), dot-grid texture, the chat bubble affordance.
+2. Hero, both Day 1 variants until Michał chooses, then only the chosen one: two-tone headline resolve, status line with a live dot (3 pulses, then rest), CTAs (See the work / Copy email → `copyEmail("hero")`, which also sends the grid check-in wave), dot-grid texture.
 3. First-visit intro (≤ 1.2 s, skippable, session-only, off with reduced motion).
 4. Cursor follower (desktop `pointer: fine` only, `gsap.quickTo`, native cursor stays visible, hidden over inputs).
 
