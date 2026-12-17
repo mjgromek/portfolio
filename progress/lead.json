@@ -1,7 +1,7 @@
 {
   "agent": "lead",
   "status": "working",
-  "current": "Day 1 morning: motion infrastructure (step 4)",
+  "current": "Day 1 morning: profile.ts from CONTENT.md (step 5)",
   "done": [
     "Node 24 LTS via fnm",
     "git init + spec kit committed",
@@ -10,10 +10,10 @@
     "Shared dev server on :3000",
     "Dependencies + shadcn (Radix)",
     "Design tokens, Geist, restyled primitives",
-    "/progress board (live, 10 s refresh)"
+    "/progress board (live, 10 s refresh)",
+    "Motion infra: tokens, GSAP plugins + eases, Lenis on the GSAP ticker, reduced motion, reveal-once, scrollToId"
   ],
   "next": [
-    "profile.ts with citation IDs",
     "Shell, contracts and section stubs",
     "/lab design checkpoint → Michał chooses"
   ],
@@ -28,5 +28,5 @@
       "href": "/progress"
     }
   ],
-  "updatedAt": "2026-12-17T23:07:38.434Z"
+  "updatedAt": "2026-12-17T23:09:51.339Z"
 }

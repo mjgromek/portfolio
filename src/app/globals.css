@@ -305,3 +305,21 @@ html[data-accent="ember"] {
     animation: fade-out 120ms ease;
   }
 }
+
+/* ── scroll targets ───────────────────────────────────────── */
+:root {
+  --nav-offset: 88px; /* mirrors NAV_OFFSET in src/lib/motion/scroll.ts */
+}
+section[id] {
+  scroll-margin-top: var(--nav-offset);
+}
+/* scrollToId(..., { highlight: true }): brief accent ring on the cited source. */
+[data-highlight] {
+  outline: 1px solid color-mix(in oklch, var(--accent) 70%, transparent);
+  outline-offset: 8px;
+  border-radius: 12px;
+  transition: outline-color 600ms var(--ease-out);
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
