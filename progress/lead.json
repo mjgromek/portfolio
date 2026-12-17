@@ -1,7 +1,7 @@
 {
   "agent": "lead",
-  "status": "working",
-  "current": "Day 1 morning: /lab design checkpoint (step 7)",
+  "status": "blocked",
+  "current": "Waiting at the /lab design checkpoint (step 7)",
   "done": [
     "Node 24 LTS via fnm",
     "git init + spec kit committed",
@@ -14,13 +14,22 @@
     "Motion infra: GSAP, Lenis on the GSAP ticker, reduced motion, reveal-once, scrollToId",
     "profile.ts: 39 citable facts, all verbatim from CONTENT.md",
     "Shell + contracts + section stubs; axe 0 violations",
-    "Scope change: AI chat dropped from v1 (spec + code), contact intent slider specced (PLAN §4.5)"
+    "Scope change: AI chat dropped from v1, contact intent slider specced (PLAN §4.5)",
+    "/lab: 2 layouts × 3 accents × 3 headlines, rough ScrambleText resolve, axe clean"
   ],
   "next": [
-    "/lab → Michał chooses layout, accent, headline"
+    "7b: record choices in DESIGN.md / CONTENT.md, promote the hero, delete /lab",
+    "8: /impeccable init + shape, NOTES.md",
+    "9: CI skeleton, GitHub repo (with your OK), Vercel preview"
   ],
-  "blockers": [],
+  "blockers": [
+    "Michał picks hero layout (Centered / Anchored), accent (Signal / Iris / Ember) and headline (H1–H3) at http://localhost:3000/lab"
+  ],
   "links": [
+    {
+      "label": "Lab",
+      "href": "/lab"
+    },
     {
       "label": "Home",
       "href": "/"
@@ -30,5 +39,5 @@
       "href": "/progress"
     }
   ],
-  "updatedAt": "2026-12-17T23:20:35.783Z"
+  "updatedAt": "2026-12-17T23:28:25.453Z"
 }
