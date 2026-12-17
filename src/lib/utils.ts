@@ -1,6 +1,17 @@
 import type { Ref, RefCallback } from "react";
 
-export { cn } from "cn";
+import { createCn } from "cn/config";
+
+/**
+ * Class merge with our design tokens registered. Without this, `cn("text-h2 text-fg")` drops
+ * `text-h2`: the merger reads unknown `text-*` classes as colours, so the later colour wins.
+ */
+export const cn = createCn({
+  extend: {
+    theme: { radius: ["card", "cell"] },
+    classGroups: { "font-size": [{ text: ["display", "h2", "body", "label"] }] },
+  },
+});
 
 /**
  * Merge several refs (object or callback) into one callback ref.
