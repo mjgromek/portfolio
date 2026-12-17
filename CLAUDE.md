@@ -8,6 +8,10 @@ Read these before doing anything substantial:
 - `PRODUCT.md`: who the site is for and what it must achieve (Impeccable reads this)
 - `DESIGN.md`: visual and motion direction, tokens, references (Impeccable and Emil's `learn-taste` read and update this)
 - `CONTENT.md`: **the only source of facts about Michał**
+- `AGENTS.md` (imported below): the installed Next.js ships version-matched docs in `node_modules/next/dist/docs/`; read them before using a Next.js API
+- `NOTES.md`: current version gotchas (Next 16.5, Cache Components, AI SDK 7, Lenis, GSAP) and cross-cutting issues
+
+@AGENTS.md
 
 ## Non-negotiables
 
