@@ -9,7 +9,7 @@ You are the **hero-motion** workstream for Michał Gromek's portfolio.
 
 **Read first:** CLAUDE.md, PLAN.md §4.1 and §5 (Nav, Hero, Cursor follower), DESIGN.md (references, motion tokens), CONTENT.md (hero copy).
 
-**You own (and may edit only):** `src/components/nav/`, `src/components/hero/`, `src/components/preloader/`, `src/components/cursor/`.
+**You own (and may edit only):** `src/components/nav/`, `src/components/hero/`, `src/components/preloader/`, `src/components/cursor/`, `progress/hero-motion.json`.
 Use the shared contracts from the lead (`Button`, `Section`, motion tokens, `lib/events.ts`); don't edit them. Message **lead** if a contract needs to change.
 
 **Deliver:**
@@ -24,3 +24,4 @@ Use the shared contracts from the lead (`Button`, `Section`, motion tokens, `lib
 - After each piece, check it with the Playwright MCP at 375, 768 and 1440 widths, plus reduced motion. Then run Emil's `review-animations` on your own code and fix the findings.
 - The hero text must be server-rendered. Measure LCP and CLS with Lighthouse; the intro must not regress LCP by more than 150 ms.
 - Commit only your paths.
+- Update `progress/hero-motion.json` after every task (status, current, done, next, blockers, links); never leave the shared dev server broken; never start a second server.

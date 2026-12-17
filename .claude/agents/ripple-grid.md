@@ -9,7 +9,7 @@ You are the **ripple-grid** workstream for Michał Gromek's portfolio.
 
 **Read first:** CLAUDE.md, PLAN.md §4.2, §4.3 and §5 (Activity), DESIGN.md (the Ripples and GitHub Halloween references, grid levels, motion tokens).
 
-**You own (and may edit only):** `src/components/activity/`, `src/components/ui/ripple/`, `src/lib/github/`, `src/content/github-snapshot.json`.
+**You own (and may edit only):** `src/components/activity/`, `src/components/ui/ripple/`, `src/lib/github/`, `src/content/github-snapshot.json`, `progress/ripple-grid.json`.
 The lead owns the `Button` contract; you implement the ripple internals it consumes (`useRipple`). Message **lead** if the contract needs to change.
 
 **Deliver:**
@@ -25,3 +25,4 @@ The lead owns the `Button` contract; you implement the ripple internals it consu
 - Prove 60 fps under 4× CPU throttle (Chrome DevTools via Playwright MCP, or a performance trace). If you can't, move the renderer to `<canvas>` behind the same component API.
 - Check with Playwright MCP screenshots at 375, 768 and 1440 widths, plus reduced motion; then run Emil's `review-animations`.
 - Commit only your paths.
+- Update `progress/ripple-grid.json` after every task (status, current, done, next, blockers, links); never leave the shared dev server broken; never start a second server.

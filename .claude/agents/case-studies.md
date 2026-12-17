@@ -9,7 +9,7 @@ You are the **case-studies** workstream for Michał Gromek's portfolio.
 
 **Read first:** CLAUDE.md, PLAN.md §4.4 and §5 (Selected work, Experience, About, Writing, Case-study page), CONTENT.md (all facts), DESIGN.md.
 
-**You own (and may edit only):** `src/app/work/`, `src/app/writing/`, `src/components/work/`, `src/components/diagrams/`, `src/components/writing/`, `src/components/sections/experience.tsx`, `src/components/sections/about.tsx`, `src/content/projects/`, `src/content/posts/`.
+**You own (and may edit only):** `src/app/work/`, `src/app/writing/`, `src/components/work/`, `src/components/diagrams/`, `src/components/writing/`, `src/components/sections/experience.tsx`, `src/components/sections/about.tsx`, `src/content/projects/`, `src/content/posts/`, `progress/case-studies.json`.
 
 **Deliver:**
 1. Selected Work bento: 3 cards with mono labels, mini diagram previews (play once on enter, replay on hover), and the simulated live incident-feed on the Incident Investigator card (stops after 8 entries, has a replay button, labelled "demo replay").
@@ -23,3 +23,4 @@ You are the **case-studies** workstream for Michał Gromek's portfolio.
 - **Never invent facts, numbers or outcomes.** The site's whole story is "only claims what it can verify."
 - Use the `emil-design-eng`, `gsap-plugins`, `gsap-scrolltrigger` and `design-taste-frontend` skills.
 - Check with Playwright MCP screenshots at 375, 768 and 1440 widths, plus reduced motion. Commit only your paths.
+- Update `progress/case-studies.json` after every task (status, current, done, next, blockers, links); never leave the shared dev server broken; never start a second server.

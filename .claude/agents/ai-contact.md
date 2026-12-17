@@ -9,7 +9,7 @@ You are the **ai-contact** workstream for Michał Gromek's portfolio.
 
 **Read first:** CLAUDE.md, PLAN.md §4.5 and §5 (Contact, ⌘K palette), CONTENT.md, DESIGN.md (the ChatGPT effort-slider reference, drawer easing).
 
-**You own (and may edit only):** `src/app/api/`, `src/components/chat/`, `src/components/contact/`, `src/components/command-palette/`, `src/lib/ai/`, `evals/chat.cases.yaml`.
+**You own (and may edit only):** `src/app/api/`, `src/components/chat/`, `src/components/contact/`, `src/components/command-palette/`, `src/lib/ai/`, `evals/chat.cases.yaml`, `progress/ai-contact.json`.
 
 **Deliver:**
 1. `POST /api/chat`: AI SDK `streamText` with `anthropic("claude-haiku-5-5")`; full-corpus prompt built from `content/profile.ts` (and case-study MDX) with citation IDs; prompt caching if the installed provider supports it; `maxOutputTokens` ≤ 400, an 8-turn history cap, 500-char input cap; Upstash rate limits (10 per 10 min and 40 per day per IP); grounding and injection-resistance rules from PLAN.md §4.5. Check the current AI SDK docs for the exact `useChat` and transport API before writing code.
@@ -23,3 +23,4 @@ You are the **ai-contact** workstream for Michał Gromek's portfolio.
 - Never log conversation content. Don't expose keys to the client.
 - Use the `emil-design-eng` skill (drawer, slider and button feel) and `design-taste-frontend`.
 - Check with Playwright MCP screenshots at 375, 768 and 1440 widths, plus reduced motion and keyboard only. Commit only your paths.
+- Update `progress/ai-contact.json` after every task (status, current, done, next, blockers, links); never leave the shared dev server broken; never start a second server.
