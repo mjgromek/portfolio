@@ -11,7 +11,7 @@ export const ease = {
   out: [0.23, 1, 0.32, 1],
   /** Things moving on screen from A to B. */
   inOut: [0.77, 0, 0.175, 1],
-  /** Sheets, the chat panel, ⌘K. */
+  /** Sheets, the mobile menu, ⌘K. */
   drawer: [0.32, 0.72, 0, 1],
 } as const satisfies Record<string, Bezier>;
 

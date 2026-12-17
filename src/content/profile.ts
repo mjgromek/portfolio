@@ -3,7 +3,7 @@
  *
  * Rules (CLAUDE.md non-negotiable #1):
  * - Nothing here may go beyond CONTENT.md. Wording is kept verbatim wherever it's prose.
- * - Every fact block has a stable citation ID; the Ask-my-CV chat cites these as [[id]].
+ * - Every fact block has a stable citation ID (kept as anchors; the post-launch chat in PLAN.md §10 would cite them).
  * - Every `TODO(michal)` in CONTENT.md is a `Todo` value, so the UI can't print it as a fact.
  *   Render it with <Todo> (visible in dev/preview, hidden in production).
  * If CONTENT.md changes, change this file to match, and nothing else.
@@ -417,12 +417,11 @@ export const activities: (Fact & { title: string })[] = [
 export const postSeeds: string[] = [
   "Why my incident agent is allowed to say 'insufficient evidence'",
   "Gating an LLM with boring deterministic checks",
-  "How this site's AI chat cites its sources, and why it doesn't use RAG",
 ];
 
 // ── citation index ───────────────────────────────────────────────────────────
 
-/** Where each citation's source lives on the site (chat chips scroll/navigate here). */
+/** Where each citation's source lives on the site. */
 const projectAnchor: Record<string, ProjectSlug> = {
   incident: "incident-investigator",
   easydev: "easydev",

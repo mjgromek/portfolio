@@ -2,9 +2,9 @@
 
 /**
  * Tiny typed event bus: lets sections talk without importing each other.
- *   hero / ⌘K  ── openChat(prefill) ──▶ chat drawer (ai-contact)
- *   nav        ── openPalette() ─────▶ ⌘K palette (ai-contact)
- *   contact    ── copyEmail() ───────▶ clipboard + checkIn() ─▶ ripple grid wave (ripple-grid)
+ *   nav            ── openPalette() ──▶ ⌘K palette (ai-contact)
+ *   hero / contact ── copyEmail() ────▶ clipboard + checkIn() ─▶ ripple grid wave (ripple-grid)
+ *   contact form success ── checkIn() ─▶ ripple grid wave
  *
  * Contract owned by the lead. Need a new event? Message the lead.
  */
@@ -15,7 +15,6 @@ import { track, type AnalyticsEvents } from "@/lib/analytics";
 import { profile } from "@/content/profile";
 
 export type AppEvents = {
-  "chat:open": { prefill?: string; from: AnalyticsEvents["chat_opened"]["from"] };
   "palette:open": undefined;
   "email:copied": { from: AnalyticsEvents["email_copied"]["from"] };
   "grid:checkin": { origin: "today" };
@@ -54,11 +53,6 @@ export function useAppEvent<K extends keyof AppEvents>(type: K, handler: Handler
 }
 
 // ── actions ──────────────────────────────────────────────────────────────────
-
-export function openChat(prefill?: string, from: AppEvents["chat:open"]["from"] = "hero"): void {
-  track("chat_opened", { from });
-  emit("chat:open", { prefill, from });
-}
 
 export function openPalette(): void {
   emit("palette:open", undefined);

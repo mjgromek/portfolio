@@ -3,7 +3,7 @@
 import type Lenis from "lenis";
 
 /**
- * Programmatic scrolling for the nav, ⌘K and chat citation chips.
+ * Programmatic scrolling for the nav and ⌘K.
  * Uses Lenis when it's mounted (motion allowed), otherwise native scrolling: smooth with motion,
  * instant under prefers-reduced-motion. Moves keyboard focus to the target afterwards.
  */

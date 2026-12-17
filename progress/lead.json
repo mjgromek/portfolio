@@ -1,7 +1,7 @@
 {
   "agent": "lead",
   "status": "working",
-  "current": "Applying scope change: drop AI chat from v1, add contact intent slider",
+  "current": "Day 1 morning: /lab design checkpoint (step 7)",
   "done": [
     "Node 24 LTS via fnm",
     "git init + spec kit committed",
@@ -13,11 +13,11 @@
     "/progress board (live, 10 s refresh)",
     "Motion infra: GSAP, Lenis on the GSAP ticker, reduced motion, reveal-once, scrollToId",
     "profile.ts: 39 citable facts, all verbatim from CONTENT.md",
-    "Shell + contracts (Button, Section, Tag, Todo, events, analytics, useRipple stub) + section stubs; axe 0 violations"
+    "Shell + contracts + section stubs; axe 0 violations",
+    "Scope change: AI chat dropped from v1 (spec + code), contact intent slider specced (PLAN §4.5)"
   ],
   "next": [
-    "Spec diff for review → docs commit",
-    "/lab design checkpoint → Michał chooses"
+    "/lab → Michał chooses layout, accent, headline"
   ],
   "blockers": [],
   "links": [
@@ -30,5 +30,5 @@
       "href": "/progress"
     }
   ],
-  "updatedAt": "2026-12-17T23:16:54.121Z"
+  "updatedAt": "2026-12-17T23:20:35.783Z"
 }
