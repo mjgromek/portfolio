@@ -1,18 +1,19 @@
 {
   "agent": "lead",
-  "status": "done",
-  "current": "End of day 2026-12-18: main pushed (bd40ac2)",
+  "status": "waiting",
+  "current": "Impeccable critique of home (20/32) and the P0/P1 fixes are committed locally; waiting on Michał's approval of the heading copy and the EasyDev card crop before pushing",
   "done": [
-    "Lineup, CONTENT and profile approved; all captures approved and on the site",
-    "Cursor v2, quiet card hover with zoom-out and receding siblings, corner tints",
-    "Full CI sequence on a clean worktree: typecheck, lint, content, impeccable, build and Playwright pass"
+    "Impeccable critique of home: 41 findings (1 P0, 5 P1); report in .impeccable/critique/",
+    "Footer: honest CI status line replaces 'verified build' + badge",
+    "Section shell: claim headings, no numbers or eyebrows; card indices removed",
+    "Activity: full-width grid, total as heading, GitHub link, compact padding",
+    "EasyDev card image (crop of approved poster); Ile zostaje clip held back until hover",
+    "Hero CLS fix committed (0.006 locally, was 0.308)"
   ],
   "next": [
-    "Home mobile Lighthouse: Perf median 81, LCP 2086 ms (budget 90 and 2000); see qa-verifier progress",
-    "Desktop home CLS spike 0.308 from the hero H1 resolve (hero-motion)",
-    "Card-to-study view-transition morph verification on a prod build (case-studies 05b0c78)",
-    "Step 8: /impeccable critique of the home page",
-    "Deferred until Michał provides logins: Vercel connect, Hub redeploy, domain"
+    "Michał approves heading copy (CONTENT.md 'Home section headings') and EasyDev card crop, then push",
+    "Mobile Lighthouse perf 0.89 vs 0.90 budget (CI red)",
+    "Critique P2s: About empty column, Contact layout, link consistency, tap targets, skill pills, slider default, cropped captures"
   ],
   "blockers": [],
   "links": [
@@ -21,5 +22,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T01:41:56.287Z"
+  "updatedAt": "2026-12-18T16:41:01.747Z"
 }
