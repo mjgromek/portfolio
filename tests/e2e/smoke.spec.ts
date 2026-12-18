@@ -23,7 +23,8 @@ test("unknown route renders the 404 page with status 404", async ({ page, consol
   expect(consoleErrors.filter((e) => !/404/.test(e))).toEqual([]);
 });
 
-test("skip link is first in tab order and targets main", async ({ page }) => {
+test("skip link is first in tab order and targets main", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Safari only tabs to links with Option+Tab by default");
   await page.goto("/");
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to content" });

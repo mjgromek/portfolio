@@ -29,9 +29,11 @@ test.describe("ripple grid", () => {
     await expect.poll(focusedI).not.toBe(afterLeft);
   });
 
+  /** The wave is drawn on a canvas that carries `data-waving` while it plays. */
+  const canvas = (page: import("@playwright/test").Page) => page.locator("canvas").first();
   /** Records whether `data-waving` was ever set (the wave can be shorter than a poll interval). */
   const watchWaving = (page: import("@playwright/test").Page) =>
-    page.getByRole("grid", { name: /GitHub contributions/i }).evaluate((grid) => {
+    canvas(page).evaluate((grid) => {
       const w = window as unknown as { __waved: boolean };
       w.__waved = grid.hasAttribute("data-waving");
       new MutationObserver(() => {
@@ -45,11 +47,11 @@ test.describe("ripple grid", () => {
     test.skip(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), "covered by reduced-motion.spec");
     const grid = page.getByRole("grid", { name: /GitHub contributions/i });
     await watchWaving(page);
-    const cell = grid.locator('[role="gridcell"]').nth(120);
+    const cell = grid.locator('[role="gridcell"]:visible').nth(60);
     await cell.scrollIntoViewIfNeeded();
     await cell.click();
     await expect.poll(() => waved(page)).toBe(true);
-    await expect(grid).not.toHaveAttribute("data-waving", /.*/, { timeout: 5_000 });
+    await expect(canvas(page)).not.toHaveAttribute("data-waving", /.*/, { timeout: 5_000 });
   });
 
   test("Enter on a focused cell also sends a wave", async ({ page }) => {

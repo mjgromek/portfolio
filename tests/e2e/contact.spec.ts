@@ -57,11 +57,13 @@ test.describe("contact intent slider and form", () => {
     expect(await hp.evaluate((el) => el.closest("[aria-hidden='true']") !== null)).toBe(true);
   });
 
-  test("an empty submit shows field errors and does not claim success", async ({ page }) => {
+  test("an empty submit is blocked by validation and does not claim success", async ({ page }) => {
     const form = page.locator("form").filter({ has: page.getByRole("slider") });
     await form.locator('button[type="submit"]').click();
-    await expect(form.locator('[aria-invalid="true"]').first()).toBeVisible();
-    await expect(form.getByRole("status")).not.toContainText(/thanks/i);
+    // Required fields use native validation: the form stays invalid and focus lands on the first bad field.
+    expect(await form.evaluate((f: HTMLFormElement) => f.checkValidity())).toBe(false);
+    await expect(form.getByRole("status")).not.toContainText(/thanks|sent/i);
+    await expect(form.locator("input:invalid, textarea:invalid").first()).toBeFocused();
   });
 
   test.fixme("[Intent] subject prefix and checkIn() on success", () => {

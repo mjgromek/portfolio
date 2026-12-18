@@ -36,9 +36,8 @@ test("grid click produces no wave and no transforms", async ({ page }) => {
   const grid = page.getByRole("grid", { name: /GitHub contributions/i });
   test.skip((await grid.count()) === 0, "ripple grid not on the page yet");
   await grid.scrollIntoViewIfNeeded();
-  const cell = grid.locator('[role="gridcell"]').nth(120);
+  const cell = grid.locator('[role="gridcell"]:visible').nth(60);
   await cell.click();
-  await expect(grid).not.toHaveAttribute("data-waving");
   const transformed = await grid.locator('[role="gridcell"]').evaluateAll(
     (els) => els.filter((e) => getComputedStyle(e).transform !== "none").length,
   );

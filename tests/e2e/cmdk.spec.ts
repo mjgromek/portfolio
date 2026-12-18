@@ -1,25 +1,28 @@
 import { expect, test } from "../support/fixtures";
 
+/** The palette dialog, never the Next.js dev error overlay (also role=dialog). */
+const dialog = (page: import("@playwright/test").Page) => page.locator('[role="dialog"]:not([data-nextjs-dialog])');
+
 test.describe("command palette", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     // The palette is unbuilt until a dialog opens on the shortcut.
     await page.keyboard.press("Control+k");
-    const dialog = page.getByRole("dialog");
-    const built = await dialog.waitFor({ state: "visible", timeout: 1_500 }).then(() => true, () => false);
+    const d = dialog(page);
+    const built = await d.waitFor({ state: "visible", timeout: 1_500 }).then(() => true, () => false);
     test.skip(!built, "command palette not built yet");
     await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
+    await expect(d).toBeHidden();
   });
 
   for (const combo of ["Control+k", "Meta+k"]) {
     test(`opens with ${combo} and closes with Escape`, async ({ page }) => {
       await page.keyboard.press(combo);
-      await expect(page.getByRole("dialog")).toBeVisible();
+      await expect(dialog(page)).toBeVisible();
       await expect(page.getByRole("combobox")).toBeFocused();
       await page.keyboard.press("Escape");
-      await expect(page.getByRole("dialog")).toBeHidden();
+      await expect(dialog(page)).toBeHidden();
     });
   }
 
