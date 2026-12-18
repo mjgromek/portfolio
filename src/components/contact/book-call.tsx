@@ -29,6 +29,15 @@ function loadCal() {
   return calReady;
 }
 
+/** Opens the Cal.com modal (⌘K action). Returns false when no link is configured. */
+export async function openBookCall(): Promise<boolean> {
+  if (!CAL_LINK) return false;
+  const cal = await loadCal();
+  cal("modal", { calLink: CAL_LINK, config: { theme: "dark", layout: "month_view" } });
+  track("cal_opened");
+  return true;
+}
+
 export function BookCall({
   children,
   className,
@@ -58,9 +67,7 @@ export function BookCall({
       onPointerEnter={preload}
       onFocus={preload}
       onClick={async () => {
-        const cal = await loadCal();
-        cal("modal", { calLink: CAL_LINK, config: { theme: "dark", layout: "month_view" } });
-        track("cal_opened");
+        await openBookCall();
       }}
       className={cn(
         "rounded-sm text-sm text-fg underline decoration-hairline underline-offset-4 transition-colors duration-(--dur-fast) ease-(--ease-out) hover:decoration-fg",

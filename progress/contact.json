@@ -1,24 +1,26 @@
 {
   "agent": "contact",
-  "status": "working",
-  "current": "Slider + form + action done; next: copy-email morph, socials, CV, then palette",
+  "status": "waiting",
+  "current": "Palette built; needs mounting by lead",
   "done": [
-    "Intent slider (native range, shimmer, morph)",
-    "Adaptive form + server action (zod, honeypot, 3s, Resend, mocked tests)",
-    "Cal.com popup component"
+    "Intent slider",
+    "Adaptive form + server action",
+    "Cal.com",
+    "Copy-email morph, CV, socials",
+    "cmd+K palette component"
   ],
   "next": [
-    "Copy-email morphing check",
-    "Socials + CV placeholder polish",
-    "cmd+K palette",
-    "Playwright contact spec (qa)"
+    "Verify palette in browser once mounted",
+    "Await Resend/Cal env from Michal"
   ],
-  "blockers": [],
+  "blockers": [
+    "Lead: mount <CommandPalette /> (src/components/command-palette/command-palette.tsx) in layout or page"
+  ],
   "links": [
     {
       "label": "Contact",
       "href": "/#contact"
     }
   ],
-  "updatedAt": "2026-12-18T00:12:52.065Z"
+  "updatedAt": "2026-12-18T00:29:19.747Z"
 }
