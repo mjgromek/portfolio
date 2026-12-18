@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { CaseStudyPage, loadStudy } from "@/components/case-study";
-import { Footer } from "@/components/footer/footer";
-import { Nav } from "@/components/nav/nav";
 import { projectOrder, projects, type ProjectSlug } from "@/content/profile";
 
 export function generateStaticParams() {
@@ -22,15 +20,9 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 export default function WorkPage({ params }: PageProps<"/work/[slug]">) {
   return (
-    <>
-      <Nav />
-      <main id="main" tabIndex={-1}>
-        <Suspense fallback={null}>
-          <StudyBody params={params} />
-        </Suspense>
-      </main>
-      <Footer />
-    </>
+    <Suspense fallback={null}>
+      <StudyBody params={params} />
+    </Suspense>
   );
 }
 
