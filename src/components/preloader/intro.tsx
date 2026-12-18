@@ -11,6 +11,9 @@
  * Without JS (or on a client-side navigation back home, where the script isn't rendered at all)
  * the overlay stays display: none.
  * The hero is never hidden or delayed: it paints under the overlay, so LCP doesn't move.
+ *
+ * Mount it as the FIRST child of the home page (app/page.tsx, before <Nav />) so its inline script
+ * runs before anything else paints. The hero finds it by id (#intro), wherever it is.
  */
 
 import { profile } from "@/content/profile";
