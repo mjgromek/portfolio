@@ -84,6 +84,11 @@ for (const [key, line] of Object.entries(profile.sectionHeadings)) {
   if (!inContent(line)) errors.push(`section heading ${key}: not in CONTENT.md → "${line}"`);
 }
 
+// 4c. hero greeting
+for (const [key, line] of Object.entries(profile.greeting)) {
+  if (!inContent(line)) errors.push(`greeting ${key}: not in CONTENT.md → "${line}"`);
+}
+
 // 5. git-log one-liners
 for (const f of featured) {
   if (isTodo(f.commit)) continue;

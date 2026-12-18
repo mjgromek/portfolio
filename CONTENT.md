@@ -14,7 +14,7 @@ Michał: edit this file freely. It's the one place to change what the site says 
 - **Email:** michaljakubgromek@gmail.com
 - **Phone:** do not publish
 - **GitHub:** https://github.com/mjgromek
-- **LinkedIn:** TODO(michal): profile URL
+- **LinkedIn:** https://www.linkedin.com/in/micha%C5%82-gromek-8bb8a3281/ (Michał, 2026-12-18)
 - **Status line:** Open to Summer 2027 software engineering internships. (Not shown in the hero: Michał, Day 1. Used only as a sentence in Contact.)
 - **Résumé PDF:** `public/michal-gromek-cv.pdf`: the public version (no phone), meant to be downloadable (confirmed by Michał on Day 1).
 - **Birthday (month and day only):** 05-26. Used only to switch the contribution grid to its birthday palette; never shown as text. The year is deliberately not recorded here.
@@ -172,6 +172,14 @@ Each heading is a claim, not a label, and reuses wording that already appears in
 - Experience: "Building production Python services on PostgreSQL and Azure."
 - About: "Focused on distributed systems and data management."
 - Contact: "Open to Summer 2027 software engineering internships." (the status line, used as the heading)
+
+### Hero greeting (drafted by Claude; approved by Michał on 2026-12-18)
+A chat-style message under the hero buttons. The opening follows the visitor's local time.
+- Morning (05:00–11:59): "Good morning!"
+- Afternoon (12:00–17:59): "Good afternoon!"
+- Evening (18:00–04:59): "Good evening!"
+- Message: "I'm Michał, an MSc CS student at TU Delft. Have a look around, and say hi below."
+- Sender: "mjgromek" (GitHub handle), with the portrait.
 
 ### Hero git-log one-liners (copy in conventional-commit style, not real commits; the SHA and date beside each are real)
 - MeterFlow: `feat(mcp): read-only tools for AI agents`

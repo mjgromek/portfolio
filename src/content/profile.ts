@@ -62,6 +62,8 @@ export interface Profile {
   throughLine: Fact;
   /** Home section headings (claims, not labels). Copy recorded in CONTENT.md; checked verbatim. */
   sectionHeadings: { work: string; experience: string; about: string; contact: string };
+  /** Hero chat greeting: the opening follows the visitor's local time (CONTENT.md, approved). */
+  greeting: { sender: string; morning: string; afternoon: string; evening: string; message: string };
 }
 
 export interface Experience {
@@ -102,6 +104,8 @@ export interface Project {
   openSource?: boolean;
   stack: string[];
   oneLiner: Fact;
+  /** This project's sentence of the through-line (verbatim): the Selected Work row leads with it. */
+  claim: Fact;
   context?: Maybe<Fact[]>;
   decisions: Fact[];
   /** EasyDev: the test run folded into its case study. */
@@ -122,6 +126,8 @@ export interface ProjectCard {
   license: "MIT";
   stack: string[];
   oneLiner: Fact;
+  /** This project's sentence of the through-line (verbatim). */
+  claim: Fact;
   facts: Fact[];
   live: Maybe<string>;
 }
@@ -148,7 +154,7 @@ export const profile: Profile = {
   location: { id: "id.location", text: "Delft, the Netherlands" },
   email: { id: "id.email", text: "michaljakubgromek@gmail.com" },
   github: { id: "id.github", text: "https://github.com/mjgromek" },
-  linkedin: { todo: "LinkedIn profile URL" },
+  linkedin: "https://www.linkedin.com/in/micha%C5%82-gromek-8bb8a3281/",
   cv: { href: "/michal-gromek-cv.pdf" },
   photo: { src: "/images/michal.jpg", alt: "Portrait of Michał Gromek" },
   status: { id: "id.status", text: "Open to Summer 2027 software engineering internships." },
@@ -182,6 +188,13 @@ export const profile: Profile = {
     experience: "Building production Python services on PostgreSQL and Azure.",
     about: "Focused on distributed systems and data management.",
     contact: "Open to Summer 2027 software engineering internships.",
+  },
+  greeting: {
+    sender: "mjgromek",
+    morning: "Good morning!",
+    afternoon: "Good afternoon!",
+    evening: "Good evening!",
+    message: "I'm Michał, an MSc CS student at TU Delft. Have a look around, and say hi below.",
   },
 };
 
@@ -320,11 +333,12 @@ const todoSections = { problem: { todo: "Problem context" }, constraints: { todo
 export const projects: Record<ProjectSlug, Project> = {
   meterflow: {
     slug: "meterflow",
-    index: 1,
+    index: 3,
     title: "MeterFlow",
     short: "MeterFlow",
     repo: "https://github.com/mjgromek/meterflow",
     stack: meterflowStack,
+    claim: { id: "proj.meterflow.claim", text: "MeterFlow gives AI agents a read-only MCP server and no write path." },
     oneLiner: { id: "proj.meterflow.one-liner", text: "An energy-metering pipeline in C# on .NET 11." },
     decisions: meterflowDecisions,
     diagramIdea: "Simulator → API → bounded channel → background processor → SQLite; reads fan out to REST (15-min quarters), Parquet export, the React dashboard and a read-only MCP server (write tools bounce off).",
@@ -340,12 +354,13 @@ export const projects: Record<ProjectSlug, Project> = {
   },
   "hardware-hub": {
     slug: "hardware-hub",
-    index: 2,
+    index: 4,
     title: "Hardware Hub",
     short: "Hardware Hub",
     repo: "https://github.com/mjgromek/AI_Native_Hardware_Hub",
     // live: the Railway demo is offline; redeploy is deferred (needs Michał's login). Re-add the link only once it's up.
     stack: hubStack,
+    claim: { id: "proj.hub.claim", text: "In Hardware Hub, whoever writes the tests never writes the code." },
     oneLiner: { id: "proj.hub.one-liner", text: "AI-assisted equipment management, rental, and maintenance platform" },
     /** Michał, Day 1: never name the company on the site. */
     context: [{ id: "proj.hub.context", text: "An internal equipment-management tool for a booking platform's employees." }],
@@ -370,11 +385,12 @@ export const projects: Record<ProjectSlug, Project> = {
   },
   autostyler: {
     slug: "autostyler",
-    index: 3,
+    index: 1,
     title: "AutoStyler++: LLM Code Review in a Live Course",
     short: "AutoStyler++",
     repo: "https://github.com/mjgromek/AutoStyler_CodeGrade_AutoGrader",
     stack: [],
+    claim: { id: "proj.autostyler.claim", text: "AutoStyler gates the LLM with deterministic checks." },
     oneLiner: {
       id: "proj.autostyler.one-liner",
       text: "Deployed into CodeGrade, the platform a first-year C++ course already used, giving students style feedback in under a minute.",
@@ -395,13 +411,14 @@ export const projects: Record<ProjectSlug, Project> = {
   },
   easydev: {
     slug: "easydev",
-    index: 4,
+    index: 2,
     title: "EasyDev: Verification Gates for AI Coding Agents",
     short: "EasyDev",
     repo: "https://github.com/mjgromek/easydev-agentic-pipeline",
     license: "MIT",
     openSource: true,
     stack: [],
+    claim: { id: "proj.easydev.claim", text: "EasyDev won't accept code without passing gates." },
     oneLiner: {
       id: "proj.easydev.one-liner",
       text: "A pipeline in which generated code cannot be accepted on its author's say-so: every change passes deterministic gates in version control first.",
@@ -431,7 +448,7 @@ export const projects: Record<ProjectSlug, Project> = {
   },
 };
 
-export const projectOrder: ProjectSlug[] = ["meterflow", "hardware-hub", "autostyler", "easydev"];
+export const projectOrder: ProjectSlug[] = ["autostyler", "easydev", "meterflow", "hardware-hub"];
 
 /** Smaller cards in Selected Work: no case study. */
 export const projectCards: ProjectCard[] = [
@@ -441,6 +458,7 @@ export const projectCards: ProjectCard[] = [
     repo: "https://github.com/mjgromek/ile-zostaje",
     license: "MIT",
     stack: ["TypeScript", "Vite", "React"],
+    claim: { id: "proj.ile.claim", text: "Ile zostaje cites an official source for every rate." },
     oneLiner: { id: "proj.ile.one-liner", text: "Ile zostaje (\"what's left\") is a salary calculator for young people and students in Poland." },
     facts: [
       { id: "proj.ile.private", text: "Your data never leaves the browser — no backend, no account, no analytics; entries live in localStorage and the interface says so." },
@@ -619,7 +637,7 @@ function collectFacts(): Fact[] {
   ];
   const seen = new Set<string>();
   for (const p of Object.values(projects)) {
-    facts.push(p.oneLiner, ...(p.context && !isTodo(p.context) ? p.context : []));
+    facts.push(p.oneLiner, p.claim, ...(p.context && !isTodo(p.context) ? p.context : []));
     if (p.testRun) facts.push(p.testRun.objective);
     for (const section of Object.values(p.sections)) {
       if (isTodo(section)) continue;
