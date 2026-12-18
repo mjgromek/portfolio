@@ -1,7 +1,7 @@
 {
   "agent": "hero-motion",
   "status": "waiting",
-  "current": "Waiting for approved captures (meterflow/dashboard.webp, hardware-hub/inventory.webp, easydev/hook-tests-poster.webp) to land, then filling previews.ts",
+  "current": "All five row previews live; waiting on lead to mount <Intro /> and on the cursor row-overlap decision",
   "done": [
     "Floating pill nav: compact on scroll, hover/focus expand, ⌘K → openPalette, mobile sheet; keyboard section links jump instantly",
     "Hero: SSR two-tone headline resolve (≤750ms, CLS 0); status line + dot removed per Michał (7220366)",
@@ -10,14 +10,14 @@
     "Verified lead fix 2fbac06: #about at 375 with motion lands exactly 88px below top (y 6440 = target; page grew since 5090)",
     "qa fixes: nav side-tab (full-border caps), faint-on-surface-2 contrast",
     "Row previews: real captures for AutoStyler++ and Ile zostaje (9820fca)",
-    "Intro moved out of the Hero for mounting first on the page (95be6ab)"
+    "Intro moved out of the Hero for mounting first on the page (95be6ab)",
+    "Row previews for all five projects (MeterFlow, Hardware Hub, EasyDev added)"
   ],
   "next": [
-    "Fill MeterFlow, Hardware Hub (no company name in alt), EasyDev previews as soon as their files are committed",
     "Confirm intro LCP delta ≤150ms on a production build (qa-verifier)"
   ],
   "blockers": [
-    "Lead: mount <Intro /> as first child of app/page.tsx",
+    "Lead: mount <Intro /> as first child of app/page.tsx (95be6ab)",
     "Cursor: difference-blend morph inverts git-log rows (asked how they want to opt out)"
   ],
   "links": [
@@ -26,5 +26,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T01:12:07.100Z"
+  "updatedAt": "2026-12-18T01:16:09.834Z"
 }
