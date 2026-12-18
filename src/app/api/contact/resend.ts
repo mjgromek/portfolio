@@ -4,6 +4,9 @@ import { Resend } from "resend";
 
 import type { Sender } from "./handle";
 
+// TODO(michal): swap for a domain-verified sender when the domain is set up (Day 3).
+const FROM = "Portfolio contact <onboarding@resend.dev>";
+
 /** Real sender. Needs RESEND_API_KEY and CONTACT_TO_EMAIL; throws (caught upstream) when unset. */
 export function resendSender(): { send: Sender; to: string } {
   const key = process.env.RESEND_API_KEY;
@@ -14,8 +17,7 @@ export function resendSender(): { send: Sender; to: string } {
     to,
     send: async (mail) => {
       const { error } = await resend.emails.send({
-        // Resend's shared test sender until a domain is verified; replies go to the visitor.
-        from: "Portfolio contact <onboarding@resend.dev>",
+        from: FROM,
         to: mail.to,
         replyTo: mail.replyTo,
         subject: mail.subject,

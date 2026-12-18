@@ -58,3 +58,12 @@ test("subject can't carry newlines", () => {
   const s = subjectFor({ intent: "hi", name: "A\r\nBcc: x", email: "a@b.co", message: "m" });
   assert.ok(!/[\r\n]/.test(s));
 });
+
+test("bots get ok even when mail is not configured", async () => {
+  const unconfigured = () => {
+    throw new Error("not configured");
+  };
+  assert.deepEqual(await handleContact({ ...good, website: "x" }, unconfigured), { ok: true });
+  assert.deepEqual(await handleContact({ ...good, elapsed: "100" }, unconfigured), { ok: true });
+  assert.deepEqual(await handleContact(good, unconfigured), { ok: false, error: "failed" });
+});

@@ -33,9 +33,12 @@ export function bodyFor(input: ContactInput): string {
   return `${lines.join("\n")}\n\n${input.message}`;
 }
 
+export type Mailer = { send: Sender; to: string };
+
+/** `mailer` may be a factory so configuration is only checked after the bot checks pass. */
 export async function handleContact(
   raw: RawContact,
-  { send, to }: { send: Sender; to: string },
+  mailer: Mailer | (() => Mailer),
 ): Promise<ContactResult> {
   // Honeypot: any value means a bot. Pretend success.
   if (str(raw.website) !== "") return { ok: true };
@@ -63,6 +66,7 @@ export async function handleContact(
 
   const input = normalise(parsed.data);
   try {
+    const { send, to } = typeof mailer === "function" ? mailer() : mailer;
     await send({ to, replyTo: input.email, subject: subjectFor(input), text: bodyFor(input) });
     return { ok: true };
   } catch {
