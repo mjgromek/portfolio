@@ -1,9 +1,10 @@
 {
   "agent": "cursor",
   "status": "done",
-  "current": "Cursor follower mounted and verified",
+  "current": "Three-state cursor (idle blend disc, snap rect, labelled disc)",
   "done": [
-    "Cursor follower"
+    "Cursor follower",
+    "Cursor v2 per PLAN 16dbda6"
   ],
   "next": [],
   "blockers": [],
@@ -13,5 +14,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T00:58:08.663Z"
+  "updatedAt": "2026-12-18T01:11:40.567Z"
 }
