@@ -1,0 +1,11 @@
+/* Typing dots: a short rise-and-fade wave. The element only exists for the 2 s typing phase. */
+@keyframes greet-dot {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+.greet-dot {
+  animation: greet-dot 900ms var(--ease-in-out, ease-in-out) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .greet-dot { animation: none; }
+}

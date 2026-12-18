@@ -8,20 +8,31 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { buttonClasses } from "@/components/ui/button-classes";
-import { featured, profile } from "@/content/profile";
+import { featured, profile, projectCards, projects, type FeaturedSlug } from "@/content/profile";
 import { getLatestCommits, getSnapshotCommits, type RepoCommit } from "@/lib/github/commits";
 
 import { GitLogCard, type GitLogRow } from "./git-log-card";
 import { HeroSecondaryCta } from "./hero-cta";
+import { HeroGreeting } from "./hero-greeting";
 import { HeroHeadline } from "./hero-headline";
 
 const repos = featured.map((f) => f.repo);
+
+/** What the row's hover preview shows: name, claim (verbatim) and stack. Computed here, on the server. */
+function previewFor(slug: FeaturedSlug) {
+  if (slug === "ile-zostaje") {
+    const c = projectCards[0];
+    return { name: c.title, claim: c.claim.text, stack: c.stack };
+  }
+  const p = projects[slug];
+  return { name: p.short, claim: p.claim.text, stack: p.stack.slice(0, 4) };
+}
 
 function toRows(commits: RepoCommit[]): GitLogRow[] {
   const byRepo = new Map(commits.map((c) => [c.repo, c]));
   return featured.flatMap((f) => {
     const c = byRepo.get(f.repo);
-    return c ? [{ ...f, sha: c.sha, date: c.date, commitUrl: c.url }] : [];
+    return c ? [{ ...f, sha: c.sha, date: c.date, commitUrl: c.url, preview: previewFor(f.slug) }] : [];
   });
 }
 
@@ -48,6 +59,7 @@ export function Hero() {
               </Link>
               <HeroSecondaryCta />
             </div>
+            <HeroGreeting className="mt-10" />
           </div>
           <Suspense fallback={<GitLogCard rows={toRows(getSnapshotCommits(repos))} />}>
             <LiveGitLog />

@@ -24,12 +24,18 @@ import { SHOW_TODOS, Todo } from "@/components/ui/todo";
 import { isTodo, type Featured } from "@/content/profile";
 import { gsap, motionQueries, useGSAP } from "@/lib/motion/gsap";
 import { dur, gsapEase, reveal, staggerFor } from "@/lib/motion/tokens";
+import { Claim, Wordmark } from "@/components/work/wordmark";
 import { cn } from "@/lib/utils";
 
 import styles from "./git-log-card.module.css";
-import { rowPreviews } from "./previews";
 
-export type GitLogRow = Featured & { sha: string; date: string; commitUrl: string };
+export type GitLogRow = Featured & {
+  sha: string;
+  date: string;
+  commitUrl: string;
+  /** Hover preview: the project's name, its claim (verbatim, CONTENT.md) and stack. */
+  preview: { name: string; claim: string; stack: string[] };
+};
 
 const noopSubscribe = () => () => {};
 // One clock reading per page load, taken on the client only, so relative dates never touch the
@@ -213,8 +219,10 @@ export function GitLogCard({ rows, className }: { rows: GitLogRow[]; className?:
 }
 
 function RowPreview({ row, active }: { row: GitLogRow; active: Active }) {
-  const preview = rowPreviews[row.slug];
+  const { name, claim, stack } = row.preview;
   const caseStudy = row.href.startsWith("/work/");
+  // AutoStyler++ is "AutoStyler" inside its claim sentence.
+  const inClaim = name.replace(/\+\+$/, "");
 
   return (
     <div
@@ -223,31 +231,18 @@ function RowPreview({ row, active }: { row: GitLogRow; active: Active }) {
       data-fresh={active.fresh ? "" : undefined}
       data-instant={active.via === "focus" ? "" : undefined}
       style={{ "--preview-y": `${active.y}px` } as React.CSSProperties}
-      className={cn(styles.preview, "pointer-events-none absolute top-0 right-full z-10 mr-4 hidden w-[300px] lg:block")}
+      className={cn(styles.preview, "pointer-events-none absolute top-0 right-full z-10 mr-4 hidden w-[320px] lg:block")}
     >
-      <div className="edge-highlight overflow-hidden rounded-card border border-hairline bg-surface-1 p-2">
-        {preview ? (
-          <Image
-            src={preview.src}
-            alt={preview.alt}
-            width={preview.width}
-            height={preview.height}
-            sizes="284px"
-            className="aspect-[16/10] w-full rounded-xl border border-hairline object-cover object-top"
-          />
-        ) : SHOW_TODOS ? (
-          <div className="flex aspect-[16/10] w-full items-center justify-center rounded-xl border border-dashed border-[rgb(255_200_80/0.45)] px-4 text-center font-mono text-[11px] leading-relaxed text-[#f5c46b]">
-            TODO(visuals): approved screenshot of {row.title}
-          </div>
-        ) : null}
-        <div className="px-2 pt-3 pb-1.5">
-          <p className="font-mono text-xs leading-relaxed text-pretty text-fg-muted">
-            <CommitLineText commit={row.commit} />
-          </p>
-          <p className="mt-1.5 flex items-center justify-between gap-3 text-sm text-fg">
-            {row.title}
-            <span className="font-mono text-xs text-fg-faint">{caseStudy ? "Case study ↵" : "Selected work ↵"}</span>
-          </p>
+      <div className="edge-highlight rounded-card border border-hairline bg-surface-1 p-6 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.8)]">
+        <p className="text-[32px] leading-none font-[560] tracking-[-0.04em] text-fg">
+          <Wordmark slug={row.slug} name={name} />
+        </p>
+        <p className="mt-4 text-[17px] leading-snug font-medium tracking-[-0.01em] text-balance text-fg">
+          <Claim text={claim} name={inClaim} />
+        </p>
+        <div className="mt-5 flex items-end justify-between gap-4 border-t border-hairline pt-4">
+          <p className="text-xs leading-relaxed text-fg-faint">{stack.join(" · ")}</p>
+          <span className="shrink-0 font-mono text-xs text-accent">{caseStudy ? "Case study ↵" : "Selected work ↵"}</span>
         </div>
       </div>
     </div>
