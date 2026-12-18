@@ -15,6 +15,9 @@
   justify-content: center;
   background: var(--bg);
 }
+/* The head script marks <html> on a first visit, so the curtain is up from the first paint,
+   before the body script hands the state to data-intro. */
+:root[data-intro-first] .intro:not([data-intro]),
 .intro[data-intro="play"],
 .intro[data-intro="exit"],
 .intro[data-intro="skip"] {

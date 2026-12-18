@@ -6,6 +6,8 @@ import type { Metadata, Viewport } from "next";
 
 import { CommandPalette } from "@/components/command-palette/command-palette";
 import { CursorFollower } from "@/components/cursor/cursor-follower";
+import { FirstLoadScript } from "@/components/preloader/first-load-script";
+import { introHeadScript } from "@/components/preloader/intro";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { profile } from "@/content/profile";
 import { SmoothScroll } from "@/lib/motion/lenis-provider";
@@ -26,6 +28,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-accent="iris" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <head>
+        {/* First-visit intro decision, before <body> is parsed (owner: hero-motion; see preloader/intro.tsx). */}
+        <FirstLoadScript html={introHeadScript} />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

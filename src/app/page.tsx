@@ -3,7 +3,7 @@ import { Contact } from "@/components/contact/contact";
 import { Footer } from "@/components/footer/footer";
 import { Hero } from "@/components/hero/hero";
 import { Nav } from "@/components/nav/nav";
-import { Intro } from "@/components/preloader/intro";
+import { Intro, IntroScript } from "@/components/preloader/intro";
 import { About } from "@/components/sections/about";
 import { Experience } from "@/components/sections/experience";
 import { SelectedWork } from "@/components/work/selected-work";
@@ -25,6 +25,8 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      {/* The intro's body script, last so it can't make the browser paint the intro before the hero. */}
+      <IntroScript />
     </>
   );
 }

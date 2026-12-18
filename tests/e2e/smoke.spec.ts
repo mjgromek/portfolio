@@ -40,3 +40,16 @@ test("hero headline is in the server HTML (no JS needed)", async ({ browser, bas
   expect((await page.getByRole("heading", { level: 1 }).innerText()).trim().length).toBeGreaterThan(0);
   await ctx.close();
 });
+
+// LCP guard: a parser-blocking inline script between <body> and the hero let the browser paint the
+// first-visit intro a frame before the hero, and Lighthouse's simulation then put LCP at ~2 s.
+// The intro decides in <head> and its body script runs after the footer (preloader/intro.tsx).
+test("no script runs between <body> and the hero headline", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  const body = html.indexOf("<body");
+  const hero = html.indexOf('id="hero-heading"');
+  expect(body).toBeGreaterThan(-1);
+  expect(hero).toBeGreaterThan(body);
+  expect(html.slice(body, hero)).not.toMatch(/<script/i);
+  expect(html.slice(0, body)).toContain("data-intro-first");
+});
