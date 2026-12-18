@@ -12,6 +12,15 @@ const testRun = projects.easydev.testRun;
 
 /** EasyDev case-study extras. The warsaw-air test run is part of the study, not its own project. */
 export const study: Study = {
+  media: {
+    // Bento card only: a 16:10 crop (top-left) of the approved hook-tests poster. The study page keeps the full clip.
+    card: {
+      src: "/projects/easydev/card.webp",
+      alt: "Start of a run of the EasyDev hook test suite: REFUSED and ALLOWED cases, each marked PASS.",
+      width: 1440,
+      height: 900,
+    },
+  },
   diagram: <EasyDevDiagram />,
   after: {
     outcome: (

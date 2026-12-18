@@ -36,7 +36,7 @@ export function ProjectCardSmall({
   const live = card.live && !isTodo(card.live) ? card.live : null;
   return (
     <article
-      className={`edge-highlight grid gap-6 rounded-card border border-hairline bg-surface-1 p-5 sm:grid-cols-[1fr_1.1fr] sm:items-center sm:p-6 ${className}`}
+      className={`group/small edge-highlight grid gap-6 rounded-card border border-hairline bg-surface-1 p-5 sm:grid-cols-[1.25fr_1fr] sm:items-center sm:p-6 ${className}`}
     >
       <div className="flex flex-col gap-4">
         <p className="label-mono">Also built</p>
@@ -68,7 +68,9 @@ export function ProjectCardSmall({
         {!live && isTodo(card.live) ? <Todo note={card.live.todo} /> : null}
       </div>
       {clip ? (
-        <div className="overflow-hidden rounded-xl border border-hairline">
+        // A light-theme capture on a dark page: held back (dimmed, desaturated) so this secondary
+        // card doesn't outshine the case studies; full colour on hover or keyboard focus.
+        <div className="overflow-hidden rounded-xl border border-hairline opacity-70 saturate-[.55] transition-[opacity,filter] duration-(--dur-base) ease-(--ease-out) group-focus-within/small:opacity-100 group-focus-within/small:saturate-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/small:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:group-hover/small:saturate-100">
           <InViewVideo {...clip} />
         </div>
       ) : image ? (
