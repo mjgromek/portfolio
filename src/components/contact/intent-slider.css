@@ -1,78 +1,78 @@
-/* Contact intent slider (PLAN.md §4.5). Native range restyled; the fill, ticks and shimmer sit behind it. */
+/*
+ * Contact intent slider (PLAN.md §4.5). The native range sits invisibly on top; the canvas lattice,
+ * the thumb and the rolling level name are drawn underneath. The accent shifts only in lightness and
+ * chroma (per stop, --s = 0..3), never in hue.
+ */
 
 .intent-slider {
-  --thumb: 22px;
-  --track-h: 8px;
-  position: relative;
-  height: 32px;
+  --thumb-w: 16px;
+  --track-h: 22px;
+  --control-h: 40px;
+  touch-action: pan-y;
+  overflow: clip;
 }
 
-/* Inset by half a thumb so tick and fill positions match the thumb centre at each stop. */
-.intent-slider__rail {
-  position: absolute;
-  inset: 0 calc(var(--thumb) / 2);
-  pointer-events: none;
+.intent-slider__control {
+  position: relative;
+  height: var(--control-h);
+  margin-top: 6px;
 }
 
 .intent-slider__track {
   position: absolute;
-  inset-inline: calc(var(--thumb) / -2);
+  inset-inline: 0;
   top: 50%;
   height: var(--track-h);
   translate: 0 -50%;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--surface-2);
   box-shadow: inset 0 0 0 1px var(--border-hairline);
+  pointer-events: none;
 }
 
-/* Accent shifts only in lightness and chroma per stop (--s = 0..3), never in hue. */
-.intent-slider__fill {
+.intent-slider__canvas {
   position: absolute;
-  left: calc(var(--thumb) / -2);
-  top: 50%;
-  height: var(--track-h);
-  width: calc(var(--thumb) / 2 + var(--pct) * 1%);
-  translate: 0 -50%;
-  border-radius: 999px;
-  overflow: hidden;
-  background: oklch(
-    from var(--accent) calc(l - 0.16 + var(--s) * 0.055) calc(c * (0.5 + var(--s) * 0.17)) h
-  );
-  transition: width var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+  pointer-events: none;
+  max-width: none;
 }
 
-.intent-slider__dots {
+/* Pill thumb: the wrapper is positioned by the engine (transform), the <i> gets the visual state. */
+.intent-slider__thumb {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--thumb-w);
+  height: 26px;
+  margin-top: -13px;
+  opacity: 0;
+  pointer-events: none;
+}
+.intent-slider__thumb[data-ready="true"] {
+  opacity: 1;
+}
+.intent-slider__thumb > i {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transition: opacity 600ms var(--ease-out);
+  border-radius: 6px;
+  background: var(--text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 3px 10px rgb(0 0 0 / 0.45);
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
-.intent-slider__dots[data-on="true"] {
-  opacity: 1;
-  transition-duration: var(--dur-fast);
+.intent-slider[data-press="true"] .intent-slider__thumb > i {
+  transform: scale(0.9, 0.94);
 }
-
-.intent-slider__dot {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 999px;
-  background: oklch(from var(--accent) calc(l + 0.2) calc(c * 0.6) h);
-  opacity: 0;
+/* Top stop: a steady glow (it never pulses). */
+.intent-slider[data-top="true"] .intent-slider__thumb > i {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 3px 10px rgb(0 0 0 / 0.45),
+    0 0 14px 1px oklch(from var(--accent) calc(l + 0.06) calc(c * 0.9) h / 0.55);
 }
-
-.intent-slider__tick {
-  position: absolute;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  translate: -50% -50%;
-  border-radius: 999px;
-  background: var(--border-strong);
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-.intent-slider__tick[data-passed="true"] {
-  background: oklch(from var(--accent) calc(l + 0.18) calc(c * 0.5) h);
+.intent-slider:has(.intent-slider__input:focus-visible) .intent-slider__thumb > i {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .intent-slider__input {
@@ -85,12 +85,12 @@
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
-  touch-action: pan-y;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .intent-slider__input:focus-visible {
   outline: none;
 }
-
 .intent-slider__input::-webkit-slider-runnable-track {
   height: 100%;
   background: transparent;
@@ -99,73 +99,85 @@
   height: 100%;
   background: transparent;
 }
-
 .intent-slider__input::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: var(--thumb);
-  height: var(--thumb);
-  margin-top: calc((32px - var(--thumb)) / 2);
-  border-radius: 999px;
+  width: var(--thumb-w);
+  height: var(--control-h);
   border: 0;
-  background: var(--text);
-  box-shadow: 0 0 0 4px var(--bg), 0 1px 6px rgb(0 0 0 / 0.5);
-  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  background: transparent;
 }
 .intent-slider__input::-moz-range-thumb {
-  width: var(--thumb);
-  height: var(--thumb);
-  border-radius: 999px;
+  width: var(--thumb-w);
+  height: var(--control-h);
   border: 0;
-  background: var(--text);
-  box-shadow: 0 0 0 4px var(--bg), 0 1px 6px rgb(0 0 0 / 0.5);
-  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
-}
-.intent-slider__input:active::-webkit-slider-thumb {
-  transform: scale(0.94);
-}
-.intent-slider__input:active::-moz-range-thumb {
-  transform: scale(0.94);
-}
-.intent-slider__input:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent);
-}
-.intent-slider__input:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent);
+  background: transparent;
 }
 
-/* Crossfading labels share one grid cell, so width never changes. */
+/* Tick marks, one per stop, under the track. */
+.intent-slider__ticks {
+  position: relative;
+  height: 6px;
+  margin-top: 2px;
+}
+.intent-slider__ticks > span {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 5px;
+  translate: -50% 0;
+  background: var(--border-strong);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.intent-slider__ticks > span[data-passed="true"] {
+  background: oklch(from var(--accent) calc(l + 0.1) calc(c * 0.55) h);
+}
+
+/*
+ * The level name rolls like a picker wheel. Words share one grid cell so the width never changes;
+ * a word before the current one has rolled up and out, one after it waits below.
+ */
 .morph {
   display: inline-grid;
 }
+.roll {
+  perspective: 180px;
+  mask-image: linear-gradient(to bottom, transparent, #000 6px, #000 calc(100% - 6px), transparent);
+  padding-block: 4px;
+  margin-block: -4px;
+}
 .morph > * {
   grid-area: 1 / 1;
-  justify-self: center;
+  justify-self: end;
+  white-space: nowrap;
   opacity: 0;
-  filter: blur(3px);
-  transform: translateY(4px);
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
   transition:
-    opacity var(--dur-fast) var(--ease-out),
-    filter var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+    transform var(--dur-panel) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
 }
-.morph > [data-active="true"] {
+.morph > [data-pos="active"] {
   opacity: 1;
-  filter: none;
   transform: none;
-  transition-delay: 60ms;
 }
-.morph--start > * {
-  justify-self: start;
+.morph > [data-pos="before"] {
+  transform: translateY(-6px) rotateX(88deg);
+}
+.morph > [data-pos="after"] {
+  transform: translateY(6px) rotateX(-88deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intent-slider__fill,
-  .intent-slider__dots,
-  .intent-slider__tick,
+  .intent-slider__thumb > i,
+  .intent-slider__ticks > span,
   .morph > * {
     transition: none !important;
   }
-  .intent-slider__dots {
-    display: none;
+  .roll {
+    mask-image: none;
+  }
+  .morph > [data-pos="before"],
+  .morph > [data-pos="after"] {
+    transform: none;
   }
 }

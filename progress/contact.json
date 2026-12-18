@@ -1,17 +1,12 @@
 {
   "agent": "contact",
   "status": "done",
-  "current": "Contact + palette verified",
+  "current": "Intent slider rebuilt (ChatGPT effort anatomy)",
   "done": [
-    "Intent slider",
-    "Adaptive form + server action",
-    "Cal.com",
-    "Copy-email morph, CV, socials",
-    "cmd+K palette component"
+    "Intent slider rebuild: canvas lattice, spring thumb, rolling name, top-stop burst"
   ],
   "next": [
-    "Await qa contact.spec",
-    "Real test send only if Michal OKs"
+    "Await lead review of slider"
   ],
   "blockers": [],
   "links": [
@@ -20,5 +15,5 @@
       "href": "/#contact"
     }
   ],
-  "updatedAt": "2026-12-18T00:55:58.823Z"
+  "updatedAt": "2026-12-18T17:53:23.788Z"
 }

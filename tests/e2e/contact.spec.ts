@@ -105,14 +105,29 @@ test.describe("contact intent slider and form", () => {
 
 test.describe("contact under reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
-  test("label swap is instant and shimmer dots are not displayed", async ({ page }) => {
+  test("label swap, thumb and ticks are instant; the roll is flat; no loop keeps running", async ({ page }) => {
     await page.goto("/");
     const slider = page.getByRole("slider", { name: /what.s this about/i });
     test.skip((await slider.count()) === 0, "contact intent slider not on the page yet");
     await slider.scrollIntoViewIfNeeded();
-    const durations = await page.locator(".morph > *").evaluateAll((els) => els.map((e) => getComputedStyle(e).transitionDuration));
-    for (const d of durations) expect(d.split(",").every((x) => parseFloat(x) === 0), `transition ${d}`).toBe(true);
-    const dots = page.locator(".intent-slider__dots");
-    for (let i = 0; i < (await dots.count()); i++) await expect(dots.nth(i)).toHaveCSS("display", "none");
+    const instant = async (selector: string) => {
+      const durations = await page.locator(selector).evaluateAll((els) => els.map((e) => getComputedStyle(e).transitionDuration));
+      for (const d of durations) expect(d.split(",").every((x) => parseFloat(x) === 0), `${selector} transition ${d}`).toBe(true);
+    };
+    await instant(".morph > *");
+    await instant(".intent-slider__thumb > i");
+    await instant(".intent-slider__ticks > span");
+    // The level name doesn't roll: inactive words sit flat, and only the active one is visible.
+    for (const pos of ["before", "after"]) {
+      const transforms = await page.locator(`.morph > [data-pos="${pos}"]`).evaluateAll((els) => els.map((e) => getComputedStyle(e).transform));
+      for (const t of transforms) expect(t).toBe("none");
+    }
+    // The thumb jumps to the last stop at once and nothing keeps animating it.
+    await slider.focus();
+    await page.keyboard.press("End");
+    const thumb = page.locator(".intent-slider__thumb").first();
+    const first = await thumb.evaluate((e) => (e as HTMLElement).style.transform);
+    await page.waitForTimeout(150);
+    expect(await thumb.evaluate((e) => (e as HTMLElement).style.transform)).toBe(first);
   });
 });
