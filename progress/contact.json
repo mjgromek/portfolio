@@ -1,0 +1,21 @@
+{
+  "agent": "contact",
+  "status": "working",
+  "current": "Contact intent slider + adaptive form",
+  "done": [],
+  "next": [
+    "Plan: schema.ts (zod, shared) + action.ts (server action, honeypot, 3s, Resend via injectable sender)",
+    "intent-slider.tsx: native range, 4 stops, shimmer, grid-cell label morph",
+    "contact-form.tsx: adaptive fields (Motion layout), morphing submit, success/failure",
+    "Unit-ish tests for action with mocked sender; no real sends",
+    "Then copy-email/Cal/socials/CV, then cmd+K palette"
+  ],
+  "blockers": [],
+  "links": [
+    {
+      "label": "Contact",
+      "href": "/#contact"
+    }
+  ],
+  "updatedAt": "2026-12-18T00:00:36.157Z"
+}
