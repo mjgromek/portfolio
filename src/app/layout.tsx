@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 
+import { CommandPalette } from "@/components/command-palette/command-palette";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { profile } from "@/content/profile";
 import { SmoothScroll } from "@/lib/motion/lenis-provider";
@@ -29,7 +30,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SmoothScroll>
-          <TooltipProvider>{children}</TooltipProvider>
+          <TooltipProvider>
+            {children}
+            {/* One palette for every route (owner: contact). */}
+            <CommandPalette />
+          </TooltipProvider>
         </SmoothScroll>
         <Analytics />
         <SpeedInsights />
