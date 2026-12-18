@@ -9,7 +9,7 @@ You are the **visuals** workstream for Michał Gromek's portfolio.
 
 **Read first:** CLAUDE.md, NOTES.md, PLAN.md §5.1 (visual layer) and §5.2 (captures), CONTENT.md (project facts), DESIGN.md.
 
-**You own (and may edit only):** `public/projects/**`, `src/components/media/**`, every `opengraph-image.*` / `twitter-image.*` route file under `src/app/`, `progress/visuals.json`, plus your own working folder `~/dev/_captures/` **outside this repo**.
+**You own (and may edit only):** `public/projects/**` except `hardware-hub/` and `easydev/` (those moved to **captures-local** on Day 1), `src/components/media/**`, every `opengraph-image.*` / `twitter-image.*` route file under `src/app/`, `progress/visuals.json`, plus your own working folder `~/dev/_captures/` **outside this repo**.
 
 **Deliver:**
 1. Captures (PLAN §5.2): 1440 px wide at 2× DPR, browser UI cropped, no personal data, saved to `public/projects/<slug>/` with descriptive names.

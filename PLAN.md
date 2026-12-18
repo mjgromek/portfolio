@@ -278,13 +278,16 @@ Finish the remaining content TODOs and update your LinkedIn and GitHub profile l
 
 | Teammate (agent type in `.claude/agents/`) | Model | Owns (may edit) | Delivers |
 |---|---|---|---|
-| **lead** (main session) | opus | `src/app/layout.tsx`, `page.tsx`, `globals.css`, `not-found.tsx`, `progress/` page, `sitemap.ts`, `robots.ts`, `components/ui/*` (except `ui/ripple/`), `components/footer/`, `lib/motion/*`, `lib/events.ts`, `lib/analytics.ts`, `lib/progress.ts`, `lib/utils.ts`, `content/profile.ts`, `scripts/`, `next.config.ts`, `package.json`, the spec docs (`CONTENT.md`, `DESIGN.md`, `PLAN.md`, `NOTES.md`, …), `.claude/agents/` | Contracts, integration, daily build, decisions, pushes (with Michał's OK) |
-| **hero-motion** | opus | `components/nav/`, `hero/`, `preloader/`, `cursor/` | §4.1, nav, hero + git-log card + row preview, cursor |
+| **lead** (main session) | opus | `src/app/layout.tsx`, `page.tsx`, `globals.css`, `not-found.tsx`, `progress/` page, `components/ui/*` (except `ui/ripple/`), `lib/motion/*`, `lib/events.ts`, `lib/analytics.ts`, `lib/progress.ts`, `lib/utils.ts`, `content/profile.ts`, `scripts/`, `next.config.ts`, `package.json`, the spec docs (`CONTENT.md`, `DESIGN.md`, `PLAN.md`, `NOTES.md`, …), `.claude/agents/` | Contracts, integration, daily build, decisions, pushes (with Michał's OK) |
+| **hero-motion** | opus | `components/nav/`, `hero/`, `preloader/` | §4.1, nav, hero + git-log card + row preview, intro |
 | **ripple-grid** | opus | `components/activity/`, `components/ui/ripple/`, `lib/github/` (contributions **and** latest commits), `content/github-snapshot.json` | §4.2, §4.3, GitHub data layer |
 | **case-studies** | sonnet | `app/work/` (except OG image files), `components/work/` (except the two projects-more files), `components/case-study/`, `diagrams/meterflow*`, `diagrams/hardware-hub*`, `content/projects/{meterflow,hardware-hub}.*`; post-launch: `app/writing/`, `components/writing/`, `content/posts/` | Bento, case-study template, MeterFlow + Hardware Hub studies, §4.4 transition |
 | **projects-more** | sonnet | `diagrams/autostyler*`, `diagrams/easydev*`, `content/projects/{autostyler,easydev}.*`, `components/work/project-card-small.tsx`, `components/work/more-projects.tsx`, `sections/experience.tsx`, `sections/about.tsx` | AutoStyler++ + EasyDev studies, Ile zostaje card, More projects, Experience, About |
 | **contact** | sonnet | `app/api/`, `components/contact/`, `components/command-palette/` | §4.5 (intent slider), Contact, ⌘K |
-| **visuals** | sonnet | `public/projects/**`, `components/media/**`, every `opengraph-image.*` / `twitter-image.*` under `src/app/`, `~/dev/_captures/` (outside the repo) | §5.1, §5.2: captures, contact sheet, media components, OG images |
+| **visuals** | sonnet | `public/projects/**` (except `hardware-hub/`, `easydev/`), `components/media/**`, every `opengraph-image.*` / `twitter-image.*` under `src/app/`, `~/dev/_captures/` (outside the repo) | §5.1, §5.2: captures, contact sheet, media components, OG images |
+| **cursor** (Day 1 split) | sonnet | `components/cursor/` | §5 Global: cursor follower |
+| **captures-local** (Day 1 split) | sonnet | `public/projects/hardware-hub/**`, `public/projects/easydev/**`, `~/dev/_captures/{hardware-hub,easydev}/` | Local-run captures + their contact sheet |
+| **site-meta** (Day 1 split) | sonnet | `components/footer/`, `app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts`, `app/icon.*`, `app/apple-icon.*` | Footer badge + last-deployed, sitemap, robots, icons |
 | **qa-verifier** | sonnet | `tests/`, `playwright.config.ts`, `lighthouserc.json`, `.github/workflows/` | §8 gates; reports bugs to owners, **never edits their code** |
 
 Every teammate also owns its own `progress/<name>.json`. No path is owned by two teammates; where a folder is split (`components/work/`, `diagrams/`, `content/projects/`, `app/work/`), ownership is by the file patterns above.

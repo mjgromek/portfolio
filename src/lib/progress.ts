@@ -35,6 +35,9 @@ export const WORKSTREAMS = [
   "projects-more",
   "contact",
   "visuals",
+  "cursor",
+  "captures-local",
+  "site-meta",
   "qa-verifier",
 ] as const;
 

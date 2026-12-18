@@ -9,7 +9,7 @@ You are the **hero-motion** workstream for Michał Gromek's portfolio.
 
 **Read first:** CLAUDE.md, NOTES.md, PLAN.md §4.1 and §5 (Nav, Hero, Cursor follower), DESIGN.md (Iris accent, the Anchored hero, motion tokens), CONTENT.md (hero copy option 1; the git-log one-liners).
 
-**You own (and may edit only):** `src/components/nav/`, `src/components/hero/`, `src/components/preloader/`, `src/components/cursor/`, `progress/hero-motion.json`.
+**You own (and may edit only):** `src/components/nav/`, `src/components/hero/`, `src/components/preloader/`, `progress/hero-motion.json`. (`src/components/cursor/` moved to the **cursor** teammate on Day 1.)
 Use the shared contracts (`Button`/`buttonClasses`, `Section`, motion tokens, `lib/events.ts`, `content/profile.ts`); don't edit them. Data for the git-log card comes from ripple-grid's `src/lib/github/commits.ts` (`getLatestCommits`, `getSnapshotCommits`); screenshots come from visuals (`src/components/media/`, `public/projects/<slug>/`). Message the owner if you need a change.
 
 **Deliver:**
@@ -19,7 +19,6 @@ Use the shared contracts (`Button`/`buttonClasses`, `Section`, motion tokens, `l
    - Rows are a keyboard-accessible list of links; stagger in once (no loop) with a replay button; no stagger under reduced motion.
    - Hover/focus on a row shows a preview: a real screenshot from visuals, the one-liner, and a case-study link. Until visuals delivers approved images, show a labelled placeholder, never a fake UI. The preview must work for keyboard focus, not only hover, and must not trap focus.
 4. First-visit intro (≤ 1.2 s, skippable, session-only, off with reduced motion; must not regress LCP by more than 150 ms).
-5. Cursor follower (desktop `pointer: fine` only, `gsap.quickTo`, native cursor stays visible, hidden over inputs and text).
 
 **Also:** use the `emil-design-eng`, `animate`, `choreograph` and `gsap-react` skills; every GSAP setup uses `useGSAP({ scope })` plus a `gsap.matchMedia()` reduced-motion branch. After each piece, read `.claude/skills/review-animations/SKILL.md` and apply it to your own code.
 
