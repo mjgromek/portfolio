@@ -1,21 +1,24 @@
 {
   "agent": "hero-motion",
   "status": "working",
-  "current": "Floating pill nav",
-  "done": [],
+  "current": "Hero: headline resolve + status dot",
+  "done": [
+    "Floating pill nav: compact on scroll (transform/opacity only), hover/focus expand, ⌘K → openPalette, mobile sheet; checked 375/768/1440, reduced motion, keyboard"
+  ],
   "next": [
-    "Plan: (1) nav: fixed pill, CSS-transform compact on scroll-down via Lenis/scroll dir, ⌘K → openPalette(), Dialog sheet on mobile",
-    "(2) hero: SplitText two-tone resolve on server text ≤800ms, status dot 3 pulses then rest, matchMedia reduced-motion fade",
+    "(2) hero: two-tone headline resolve on server text ≤800ms, status dot 3 pulses then rest, reduced-motion fade",
     "(3) git-log card: meta reads \"latest <sha> · <date>\", link list, one-shot stagger + replay, focus/hover preview with labelled placeholder",
     "(4) first-visit intro ≤1.2s, sessionStorage, skippable, off under reduced motion, LCP-checked",
     "(5) cursor follower: pointer:fine only, gsap.quickTo, hidden over inputs/text"
   ],
-  "blockers": [],
+  "blockers": [
+    "Lead: scrollToId double-applies the nav offset with Lenis (lands 176px below top, not 88)"
+  ],
   "links": [
     {
       "label": "Home",
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T00:00:31.455Z"
+  "updatedAt": "2026-12-18T00:19:43.766Z"
 }
