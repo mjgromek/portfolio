@@ -6,8 +6,12 @@
 import Image from "next/image";
 import { Section } from "@/components/ui/section";
 import { Tag } from "@/components/ui/tag";
-import { Todo } from "@/components/ui/todo";
+import { SHOW_TODOS, Todo } from "@/components/ui/todo";
 import { activities, education, isTodo, profile, skills, spokenLanguages } from "@/content/profile";
+
+/** First-person draft of profile.summary (same facts, no additions). Shown on dev/previews only until Michał approves. */
+const DRAFT_FIRST_PERSON =
+  "I'm an MSc Computer Science student at TU Delft, graduating in 2028, focused on distributed systems and data management. I work part-time as a full stack developer, building production Python services on PostgreSQL and Azure, with external API integrations and document-processing pipelines. My projects are about systems that stay reliable under real conditions: an agent that diagnoses failing distributed services from logs and metrics, and verification gates that stop AI-generated code from being accepted unchecked.";
 
 export function About() {
   return (
@@ -32,8 +36,9 @@ export function About() {
 
         <div className="flex flex-col gap-12">
           <p data-reveal className="max-w-[62ch] text-lg leading-relaxed text-fg">
-            {profile.summary.text}
+            {SHOW_TODOS ? DRAFT_FIRST_PERSON : profile.summary.text}
           </p>
+          <Todo note="About paragraph: first-person draft, awaiting approval (production shows the approved third-person summary)" className="-mt-8 self-start" />
 
           <div data-reveal className="flex flex-col gap-4">
             <h3 className="label-mono">Education</h3>
