@@ -1,21 +1,24 @@
 {
   "agent": "hero-motion",
   "status": "waiting",
-  "current": "Feedback pass done; waiting on prod-build LCP check and visuals screenshots",
+  "current": "Waiting: lead mounts <Intro /> first in app/page.tsx (95be6ab); cursor teammate decides on git-log row overlap",
   "done": [
     "Floating pill nav: compact on scroll, hover/focus expand, ⌘K → openPalette, mobile sheet; keyboard section links jump instantly",
     "Hero: SSR two-tone headline resolve (≤750ms, CLS 0); status line + dot removed per Michał (7220366)",
     "git-log card: \"latest commit <sha> · date\", hover/focus preview at lg+ (TODO(visuals) placeholder), readable meta on hover, stacked meta on mobile",
     "First-visit intro: CSS + inline script (server-only, no client script-tag error), 1.1s, session-only, skippable, off under reduced motion",
     "Verified lead fix 2fbac06: #about at 375 with motion lands exactly 88px below top (y 6440 = target; page grew since 5090)",
-    "qa fixes: nav side-tab (full-border caps), faint-on-surface-2 contrast"
+    "qa fixes: nav side-tab (full-border caps), faint-on-surface-2 contrast",
+    "Row previews: real captures for AutoStyler++ and Ile zostaje (9820fca)",
+    "Intro moved out of the Hero for mounting first on the page (95be6ab)"
   ],
   "next": [
-    "Swap approved screenshots into src/components/hero/previews.ts when visuals delivers",
-    "Confirm intro LCP delta ≤150ms on a production build (lead/qa)"
+    "Real previews for MeterFlow, Hardware Hub, EasyDev once Michał approves their captures",
+    "Confirm intro LCP delta ≤150ms on a production build (qa-verifier)"
   ],
   "blockers": [
-    "Visuals: approved screenshots for hero/previews.ts"
+    "Lead: mount <Intro /> as first child of app/page.tsx",
+    "Cursor: difference-blend morph inverts git-log rows (asked how they want to opt out)"
   ],
   "links": [
     {
@@ -23,5 +26,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T01:07:58.982Z"
+  "updatedAt": "2026-12-18T01:11:46.202Z"
 }
