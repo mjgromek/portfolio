@@ -1,0 +1,25 @@
+/*
+ * Project → case-study transition (PLAN.md §4.4). The card's media and title share names with the
+ * study's hero and h1 (`work-<slug>-media` / `work-<slug>-title`, class "morph").
+ * Timing uses the design tokens; reduced motion swaps instantly (the root keeps its default short fade).
+ */
+::view-transition-group(.morph) {
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease-in-out);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  /* Same-aspect crops morph cleanly; mixed aspects crossfade without stretching. */
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.morph) {
+    animation-duration: 1ms;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--dur-base);
+  }
+}

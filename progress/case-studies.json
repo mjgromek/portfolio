@@ -1,23 +1,29 @@
 {
   "agent": "case-studies",
   "status": "working",
-  "current": "Case-study page template (app/work/[slug] + components/case-study)",
-  "done": [],
+  "current": "Waiting on captures; polish",
+  "done": [
+    "Case-study template + registry (loadStudy)",
+    "Selected Work bento with browser frames, hover zoom + glow, projects-more slots",
+    "MeterFlow + Hardware Hub content and DrawSVG diagrams",
+    "ViewTransition card to study, reduced-motion swap, focus to h1"
+  ],
   "next": [
-    "1 Template: registry plug-in point, header, hero, sticky TOC scroll-spy, sections, Key decision callout, gallery",
-    "2 Selected Work bento (4 large cards, BrowserFrame, hover zoom + Iris glow, slots for projects-more)",
-    "3 MeterFlow + Hardware Hub content and DrawSVG diagrams",
-    "4 ViewTransition card to case-study header, reduced-motion fade",
-    "5 Verify 375/768/1440, reduced motion, keyboard"
+    "Wire real captures when visuals delivers approved ones",
+    "Keyboard-only pass and 768 width check"
   ],
   "blockers": [
     "Real captures wait on visuals + Michal approving the contact sheet"
   ],
   "links": [
     {
-      "label": "Work",
-      "href": "/#work"
+      "label": "MeterFlow",
+      "href": "/work/meterflow"
+    },
+    {
+      "label": "Hardware Hub",
+      "href": "/work/hardware-hub"
     }
   ],
-  "updatedAt": "2026-12-18T00:15:05.963Z"
+  "updatedAt": "2026-12-18T00:30:47.431Z"
 }

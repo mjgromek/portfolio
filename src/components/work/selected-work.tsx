@@ -1,12 +1,98 @@
 /**
- * Selected work: Day 1 STUB by the lead. Owner: case-studies (PLAN.md §5.3).
- * To build: the bento with real screenshots (PLAN.md §5.3); the Ile zostaje card and More projects belong to projects-more.
+ * Selected work (PLAN.md §5.3, §5.1). Owner: case-studies.
+ * Four large cards for the case studies, in `projectOrder`, each with its real capture in a light
+ * browser frame (from `study.media.card ?? study.media.hero`; a labelled placeholder until visuals
+ * delivers an approved capture: never a fake UI).
+ * Hover (hover:hover + pointer:fine only): the image zooms slightly inside the frame and a soft Iris glow
+ * fades in: transform and opacity only, both reverse cleanly.
+ * Card → study: shared <ViewTransition> names (components/case-study/names.ts) morph media and title.
+ *
+ * SLOTS (projects-more): the "Also built" card (<ProjectCardSmall>) and <MoreProjects> sit below the grid.
  */
 
+import Image from "next/image";
+import Link from "next/link";
+import { ViewTransition } from "react";
+
+import { loadStudy, vtName } from "@/components/case-study";
+import "@/components/case-study/transitions.css";
+import { BrowserFrame } from "@/components/media";
+import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { Section } from "@/components/ui/section";
 import { Tag } from "@/components/ui/tag";
-import { Todo } from "@/components/ui/todo";
-import { profile, projectOrder, projects } from "@/content/profile";
+import { profile, projectCards, projectOrder, projects, type ProjectSlug } from "@/content/profile";
+
+import { MoreProjects } from "./more-projects";
+import { ProjectCardSmall } from "./project-card-small";
+
+const hoverFine = "[@media(hover:hover)_and_(pointer:fine)]";
+
+async function WorkCard({ slug }: { slug: ProjectSlug }) {
+  const p = projects[slug];
+  const study = await loadStudy(slug);
+  const img = study.media?.card ?? study.media?.hero;
+  return (
+    <article className="group edge-highlight relative flex h-full flex-col gap-5 rounded-card border border-hairline bg-surface-1 p-4 sm:p-5">
+      {/* Iris glow: a static shadow whose opacity fades in on hover. */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute -inset-px rounded-card opacity-0 shadow-[0_0_64px_-12px_var(--accent)] ring-1 ring-accent/30 transition-opacity duration-(--dur-base) ease-(--ease-out) ${hoverFine}:group-hover:opacity-100`}
+      />
+      <ViewTransition name={vtName.media(slug)} share="morph" default="none">
+        <BrowserFrame>
+          <div className="aspect-[16/10] overflow-hidden">
+            {img ? (
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className={`h-full w-full object-cover object-top transition-transform duration-(--dur-panel) ease-(--ease-out) ${hoverFine}:group-hover:scale-[1.035]`}
+              />
+            ) : (
+              <MediaPlaceholder note={`capture of ${p.short} (visuals, awaiting approved contact sheet)`} aspect="16 / 10" className="h-full border-0" />
+            )}
+          </div>
+        </BrowserFrame>
+      </ViewTransition>
+      <div className="flex flex-1 flex-col gap-4 px-2 pb-2 sm:px-3">
+        <p className="label-mono">
+          {String(p.index).padStart(2, "0")} / {p.short}
+        </p>
+        <ViewTransition name={vtName.title(slug)} share="morph" default="none">
+          <h3 className="text-2xl leading-tight font-medium tracking-tight text-fg">
+            <Link
+              href={`/work/${slug}`}
+              className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-3 focus-visible:after:outline-accent"
+            >
+              {p.title}
+              <span className="sr-only">: read the case study</span>
+            </Link>
+          </h3>
+        </ViewTransition>
+        <p className="text-fg-muted">{p.oneLiner.text}</p>
+        {p.stack.length > 0 ? (
+          <ul className="flex flex-wrap gap-2" aria-label="Stack">
+            {p.stack.slice(0, 6).map((s) => (
+              <li key={s}>
+                <Tag>{s}</Tag>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm">
+          <span aria-hidden="true" className="font-mono text-xs text-accent">
+            Case study →
+          </span>
+          <a href={p.repo} className="text-fg-muted underline decoration-hairline underline-offset-4 hover:text-fg hover:decoration-fg">
+            Source on GitHub<span className="sr-only">: {p.title}</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export function SelectedWork() {
   return (
@@ -14,40 +100,20 @@ export function SelectedWork() {
       <p className="mb-12 max-w-[62ch] text-fg-muted" data-reveal>
         {profile.throughLine.text}
       </p>
-      <ul className="grid gap-4 lg:grid-cols-2">
-        {projectOrder.map((slug, i) => {
-          const p = projects[slug];
-          return (
-            <li key={slug} data-reveal className={i === 0 ? "lg:row-span-2" : undefined}>
-              <article className="edge-highlight flex h-full flex-col gap-5 rounded-card border border-hairline bg-surface-1 p-6 sm:p-8">
-                <p className="label-mono">
-                  {String(p.index).padStart(2, "0")} / {p.short}
-                </p>
-                <h3 className="text-2xl leading-tight font-medium tracking-tight text-fg">{p.title}</h3>
-                <p className="text-fg-muted">{p.oneLiner.text}</p>
-                {p.stack.length > 0 ? (
-                  <ul className="flex flex-wrap gap-2" aria-label="Stack">
-                    {p.stack.map((s) => (
-                      <li key={s}>
-                        <Tag>{s}</Tag>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm">
-                  <a
-                    href={p.repo}
-                    className="text-fg underline decoration-hairline underline-offset-4 hover:decoration-fg"
-                  >
-                    Source on GitHub<span className="sr-only">: {p.title}</span>
-                  </a>
-                  <Todo inline note="case-study page (case-studies, Day 1 afternoon)" />
-                </div>
-              </article>
-            </li>
-          );
-        })}
+      <ul className="grid gap-5 lg:grid-cols-2">
+        {projectOrder.map((slug) => (
+          <li key={slug} data-reveal>
+            <WorkCard slug={slug} />
+          </li>
+        ))}
       </ul>
+      {/* ── projects-more slots ── */}
+      {projectCards.map((card) => (
+        <div key={card.slug} className="mt-5" data-reveal>
+          <ProjectCardSmall card={card} />
+        </div>
+      ))}
+      <MoreProjects className="mt-12" />
     </Section>
   );
 }
