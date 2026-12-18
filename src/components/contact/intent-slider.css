@@ -1,0 +1,171 @@
+/* Contact intent slider (PLAN.md §4.5). Native range restyled; the fill, ticks and shimmer sit behind it. */
+
+.intent-slider {
+  --thumb: 22px;
+  --track-h: 8px;
+  position: relative;
+  height: 32px;
+}
+
+/* Inset by half a thumb so tick and fill positions match the thumb centre at each stop. */
+.intent-slider__rail {
+  position: absolute;
+  inset: 0 calc(var(--thumb) / 2);
+  pointer-events: none;
+}
+
+.intent-slider__track {
+  position: absolute;
+  inset-inline: calc(var(--thumb) / -2);
+  top: 50%;
+  height: var(--track-h);
+  translate: 0 -50%;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
+}
+
+/* Accent shifts only in lightness and chroma per stop (--s = 0..3), never in hue. */
+.intent-slider__fill {
+  position: absolute;
+  left: calc(var(--thumb) / -2);
+  top: 50%;
+  height: var(--track-h);
+  width: calc(var(--thumb) / 2 + var(--pct) * 1%);
+  translate: 0 -50%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: oklch(
+    from var(--accent) calc(l - 0.16 + var(--s) * 0.055) calc(c * (0.5 + var(--s) * 0.17)) h
+  );
+  transition: width var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+
+.intent-slider__dots {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+.intent-slider__dots[data-on="true"] {
+  opacity: 1;
+  transition-duration: var(--dur-fast);
+}
+
+.intent-slider__dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: oklch(from var(--accent) calc(l + 0.2) calc(c * 0.6) h);
+  opacity: 0;
+}
+
+.intent-slider__tick {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  translate: -50% -50%;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.intent-slider__tick[data-passed="true"] {
+  background: oklch(from var(--accent) calc(l + 0.18) calc(c * 0.5) h);
+}
+
+.intent-slider__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.intent-slider__input:focus-visible {
+  outline: none;
+}
+
+.intent-slider__input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+.intent-slider__input::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.intent-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((32px - var(--thumb)) / 2);
+  border-radius: 999px;
+  border: 0;
+  background: var(--text);
+  box-shadow: 0 0 0 4px var(--bg), 0 1px 6px rgb(0 0 0 / 0.5);
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.intent-slider__input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 999px;
+  border: 0;
+  background: var(--text);
+  box-shadow: 0 0 0 4px var(--bg), 0 1px 6px rgb(0 0 0 / 0.5);
+  transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.intent-slider__input:active::-webkit-slider-thumb {
+  transform: scale(0.94);
+}
+.intent-slider__input:active::-moz-range-thumb {
+  transform: scale(0.94);
+}
+.intent-slider__input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent);
+}
+.intent-slider__input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent);
+}
+
+/* Crossfading labels share one grid cell, so width never changes. */
+.morph {
+  display: inline-grid;
+}
+.morph > * {
+  grid-area: 1 / 1;
+  justify-self: center;
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    filter var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.morph > [data-active="true"] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition-delay: 60ms;
+}
+.morph--start > * {
+  justify-self: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intent-slider__fill,
+  .intent-slider__dots,
+  .intent-slider__tick,
+  .morph > * {
+    transition: none !important;
+  }
+  .intent-slider__dots {
+    display: none;
+  }
+}

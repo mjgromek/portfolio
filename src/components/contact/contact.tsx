@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/section";
 import { Todo } from "@/components/ui/todo";
 import { isTodo, profile } from "@/content/profile";
 
+import { ContactForm } from "./contact-form";
 import { CopyEmailButton } from "./copy-email-button";
 
 export function Contact() {
@@ -40,9 +41,9 @@ export function Contact() {
           </li>
           <li>{isTodo(profile.cv) ? <Todo inline note={profile.cv.todo} /> : null}</li>
         </ul>
-        <p className="rounded-card border border-dashed border-hairline p-5 label-mono">
-          Placeholder · contact form in progress
-        </p>
+        <div className="max-w-xl">
+          <ContactForm />
+        </div>
       </div>
     </Section>
   );

@@ -1,14 +1,17 @@
 {
   "agent": "contact",
   "status": "working",
-  "current": "Contact intent slider + adaptive form",
-  "done": [],
+  "current": "Slider + form + action done; next: copy-email morph, socials, CV, then palette",
+  "done": [
+    "Intent slider (native range, shimmer, morph)",
+    "Adaptive form + server action (zod, honeypot, 3s, Resend, mocked tests)",
+    "Cal.com popup component"
+  ],
   "next": [
-    "Plan: schema.ts (zod, shared) + action.ts (server action, honeypot, 3s, Resend via injectable sender)",
-    "intent-slider.tsx: native range, 4 stops, shimmer, grid-cell label morph",
-    "contact-form.tsx: adaptive fields (Motion layout), morphing submit, success/failure",
-    "Unit-ish tests for action with mocked sender; no real sends",
-    "Then copy-email/Cal/socials/CV, then cmd+K palette"
+    "Copy-email morphing check",
+    "Socials + CV placeholder polish",
+    "cmd+K palette",
+    "Playwright contact spec (qa)"
   ],
   "blockers": [],
   "links": [
@@ -17,5 +20,5 @@
       "href": "/#contact"
     }
   ],
-  "updatedAt": "2026-12-18T00:00:36.157Z"
+  "updatedAt": "2026-12-18T00:12:52.065Z"
 }
