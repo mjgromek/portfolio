@@ -1,19 +1,17 @@
 {
   "agent": "qa-verifier",
   "status": "done",
-  "current": "First task complete: config, specs, CI, Lighthouse config",
+  "current": "Prod-build verification of 1007198 reported to lead",
   "done": [
-    "playwright.config.ts",
-    "smoke/a11y/reduced-motion/ripple/contact/cmdk/visual/media specs",
-    "ci.yml (impeccable, Playwright vs next start, Lighthouse job)",
-    "lighthouserc.json + lighthouserc.desktop.json",
-    "defects reported: nav border-left/right, key-decision border-l"
+    "Full CI sequence on clean worktree: typecheck/lint/content/impeccable/build/Playwright pass; Lighthouse fails (analytics 404 best-practices 96, home mobile perf 81, desktop CLS spike from H1 scramble)",
+    "gates.spec, contact spec extended",
+    "view-transition morph not running (reported to case-studies)",
+    "intro LCP delta 0 ms",
+    "CLS on case studies 0"
   ],
   "next": [
-    "Run Lighthouse once a prod build is safe",
-    "Generate visual baselines when design settles",
-    "Re-run impeccable detect daily",
-    "contact: need Resend mock seam for [Intent] subject test"
+    "Re-run Lighthouse after fixes land",
+    "Generate visual baselines when design settles"
   ],
   "blockers": [],
   "links": [
@@ -22,5 +20,5 @@
       "href": "/progress"
     }
   ],
-  "updatedAt": "2026-12-18T01:05:47.264Z"
+  "updatedAt": "2026-12-18T01:36:04.657Z"
 }
