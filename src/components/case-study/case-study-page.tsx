@@ -211,7 +211,8 @@ function Hero({ project, study }: { project: Project; study: Study }) {
               alt={hero.alt}
               width={hero.width}
               height={hero.height}
-              priority
+              preload
+              fetchPriority="high"
               sizes="(min-width: 1480px) 1456px, 100vw"
               className="block h-auto w-full"
             />
@@ -282,7 +283,7 @@ export function CaseStudyPage({ slug, study }: { slug: ProjectSlug; study: Study
                 </div>
               ) : null}
               {key === "outcome" && gallery.length > 0 ? <ZoomGallery images={gallery} className="mt-8" /> : null}
-              {key === "outcome" && gallery.length === 0 && videos.length === 0 ? (
+              {key === "outcome" && gallery.length === 0 && videos.length === 0 && !study.media?.hero ? (
                 <MediaPlaceholder note={`gallery captures of ${project.short} (visuals)`} aspect="21 / 9" className="mt-8 rounded-lg" />
               ) : null}
             </section>

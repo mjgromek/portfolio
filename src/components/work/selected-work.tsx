@@ -41,7 +41,7 @@ async function WorkCard({ slug }: { slug: ProjectSlug }) {
                 width={img.width}
                 height={img.height}
                 sizes="(min-width: 1024px) 560px, 100vw"
-                className={`h-full w-full object-cover object-top transition-transform duration-(--dur-panel) ease-(--ease-out) [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.035]`}
+                className={`h-full w-full object-cover object-top transition-transform duration-(--dur-panel) ease-(--ease-out) [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.02] group-has-[a:focus-visible]:scale-[1.02]`}
               />
             ) : (
               <MediaPlaceholder note={`capture of ${p.short} (visuals, awaiting approved contact sheet)`} aspect="16 / 10" className="h-full border-0" />
