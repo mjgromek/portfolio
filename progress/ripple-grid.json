@@ -3,7 +3,7 @@
   "status": "done",
   "current": "All five deliverables done; available for follow-ups",
   "done": [
-    "GitHub data layer: calendar (GraphQL, 6 h remote cache, real snapshot) + hardened commits.ts + refresh-snapshots.mjs",
+    "GitHub data layer: calendar (GraphQL, 6 h remote cache, real snapshot) + hardened commits.ts + refresh-snapshot.mjs",
     "Contribution grid: ARIA grid, roving tabindex, tooltip, CountUp, 53w desktop / 20w mobile",
     "Wave: canvas renderer, 60 fps under 4x CPU throttle (DOM renderers measured and rejected), interruptible, reduced motion",
     "Seasons + ?season= preview; grid:checkin from today (expires after 20 s off-screen)",
@@ -11,6 +11,7 @@
     "review-animations pass: touch taps, scale(0.1) start, no CountUp reflow, OKLAB season ramps"
   ],
   "next": [
+    "Lead: npm script github:snapshot -> node src/lib/github/refresh-snapshot.mjs",
     "Lead: consider motion-safe:active:scale-[0.97] in buttonClasses (reduced motion = colour press only)",
     "case-studies: project cards can use useRipple + rippleHostClasses"
   ],
@@ -31,5 +32,5 @@
       "href": "/?wave-speed=0.1#activity"
     }
   ],
-  "updatedAt": "2026-12-18T01:17:57.514Z"
+  "updatedAt": "2026-12-18T01:20:24.883Z"
 }
