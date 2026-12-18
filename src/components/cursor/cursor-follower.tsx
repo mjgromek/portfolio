@@ -43,6 +43,8 @@ const LAYER_H = 320;
 const DISC = 14;
 const LABEL_DISC = 88;
 const PAD = 6;
+/** Snap only to compact controls (nav links, buttons, pills); bigger links keep the idle disc. */
+const SNAP_MAX_H = 64;
 const FOLLOW_MAX = 4;
 
 export function CursorFollower() {
@@ -196,7 +198,7 @@ function Follower() {
       const el = t?.closest("[data-cursor-snap='off']") ? null : (t?.closest<HTMLElement>(INTERACTIVE) ?? null);
       if (el) {
         const rect = el.getBoundingClientRect();
-        if (rect.width + PAD * 2 <= LAYER_W && rect.height + PAD * 2 <= LAYER_H) return setMode("snapped", el);
+        if (rect.height <= SNAP_MAX_H && rect.width + PAD * 2 <= LAYER_W) return setMode("snapped", el);
       }
       setMode("idle");
     };
