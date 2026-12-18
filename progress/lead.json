@@ -1,37 +1,25 @@
 {
   "agent": "lead",
-  "status": "working",
-  "current": "Coordinating the 7-agent team; profile summary draft awaiting Michał",
+  "status": "done",
+  "current": "End of day 2026-12-18: main pushed (bd40ac2)",
   "done": [
-    "Day 1 steps 0-7 + 7b",
-    "Team setup + NOTES.md + CI skeleton",
-    "Repo mjgromek/portfolio public, main pushed, CI green",
-    "Lineup committed (dc6db8a) with verbatim repo facts",
-    "CV PDF committed and served",
-    "All 7 teammates spawned"
+    "Lineup, CONTENT and profile approved; all captures approved and on the site",
+    "Cursor v2, quiet card hover with zoom-out and receding siblings, corner tints",
+    "Full CI sequence on a clean worktree: typecheck, lint, content, impeccable, build and Playwright pass"
   ],
   "next": [
-    "Profile summary wording (Michał)",
-    "Step 8: impeccable shape for the home page",
-    "Integrate teammate work; npm run build at end of day",
-    "Relay visuals contact sheet to Michał"
+    "Home mobile Lighthouse: Perf median 81, LCP 2086 ms (budget 90 and 2000); see qa-verifier progress",
+    "Desktop home CLS spike 0.308 from the hero H1 resolve (hero-motion)",
+    "Card-to-study view-transition morph verification on a prod build (case-studies 05b0c78)",
+    "Step 8: /impeccable critique of the home page",
+    "Deferred until Michał provides logins: Vercel connect, Hub redeploy, domain"
   ],
-  "blockers": [
-    "Profile summary wording awaiting Michał"
-  ],
+  "blockers": [],
   "links": [
     {
       "label": "Home",
       "href": "/"
-    },
-    {
-      "label": "Progress",
-      "href": "/progress"
-    },
-    {
-      "label": "Repo",
-      "href": "https://github.com/mjgromek/portfolio"
     }
   ],
-  "updatedAt": "2026-12-18T00:18:24.014Z"
+  "updatedAt": "2026-12-18T01:41:56.287Z"
 }
