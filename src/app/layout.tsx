@@ -39,8 +39,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </SmoothScroll>
         {/* Desktop fine-pointer only; renders nothing on touch or reduced motion (owner: cursor). */}
         <CursorFollower />
-        <Analytics />
-        <SpeedInsights />
+        {/* Vercel's /_vercel/* scripts exist only on Vercel; elsewhere they 404 and log console errors. */}
+        {process.env.VERCEL ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );
