@@ -1,16 +1,32 @@
 "use client";
 
 /*
- * Verified-build badge: GitHub's own status badge for ci.yml on main (a plain <img> with an
- * explicit size, so no layout shift), linking to the workflow runs. The tooltip lists the gates.
- * The link text names what it opens; the image alt carries the live status.
+ * CI status line: the latest completed ci.yml run on main, in the site's own mono type (no
+ * third-party badge). It states what was checked and when, and says "failing" when it is:
+ * the word "verified" never appears next to a red run. Links to the workflow runs; the tooltip
+ * lists the gates. Data: getCiStatus() (lib/github/ci-status.ts), passed in by the server footer.
  */
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
+import type { CiStatus } from "@/lib/github/ci-status";
 
-import { CI_BADGE_URL, CI_RUNS_URL, gates } from "./gates";
+import { CI_RUNS_URL, gates } from "./gates";
 
-export function FooterBadge() {
+const TEXT: Record<CiStatus["state"], string> = {
+  passing: "ci passing",
+  failing: "ci failing",
+  unknown: "ci status unavailable",
+};
+
+const DOT: Record<CiStatus["state"], string> = {
+  passing: "bg-accent",
+  failing: "bg-danger",
+  unknown: "bg-fg-faint",
+};
+
+export function FooterBadge({ status }: { status: CiStatus }) {
+  const meta = status.state === "unknown" ? null : [status.date, status.sha].filter(Boolean).join(" · ");
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -18,11 +34,12 @@ export function FooterBadge() {
           href={CI_RUNS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-md py-1 text-fg-faint transition-colors duration-150 hover:text-fg-muted"
+          data-ci-state={status.state}
+          className="inline-flex min-h-11 items-center gap-2 text-fg-faint transition-colors duration-(--dur-fast) hover:text-fg-muted lg:min-h-0 lg:py-1"
         >
-          <span>verified build (GitHub Actions)</span>
-          {/* eslint-disable-next-line @next/next/no-img-element -- external SVG badge, fixed size */}
-          <img src={CI_BADGE_URL} alt="CI status" width={76} height={20} loading="lazy" decoding="async" className="h-5 w-[76px]" />
+          <span aria-hidden className={cn("size-1.5 rounded-full", DOT[status.state])} />
+          <span className={status.state === "failing" ? "text-fg-muted" : undefined}>{TEXT[status.state]}</span>
+          {meta ? <span>· {meta}</span> : null}
         </a>
       </TooltipTrigger>
       <TooltipContent side="top" align="start" className="max-w-sm">

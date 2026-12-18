@@ -1,9 +1,10 @@
 /**
- * Footer (site-meta). Credits, source link, verified-build badge and a "last deployed" stamp.
+ * Footer (site-meta). Credits, source link, CI status line and a "last deployed" stamp.
  * The stamp reads build-time env as plain strings (never `new Date()` in render, see NOTES.md).
  */
 
 import { Todo } from "@/components/ui/todo";
+import { getCiStatus } from "@/lib/github/ci-status";
 
 import { FooterBadge } from "./footer-badge";
 import { REPO_URL } from "./gates";
@@ -20,8 +21,9 @@ function deployStamp() {
   return null;
 }
 
-export function Footer() {
+export async function Footer() {
   const stamp = deployStamp();
+  const ci = await getCiStatus();
   return (
     <footer className="container-page flex flex-col gap-4 border-t border-hairline py-10 font-mono text-xs text-fg-faint lg:flex-row lg:items-center lg:justify-between">
       <p>
@@ -31,7 +33,7 @@ export function Footer() {
         </a>
       </p>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
-        <FooterBadge />
+        <FooterBadge status={ci} />
         <p data-deploy-stamp>
           {stamp ?? "local build"}
           {!stamp && <Todo inline className="ml-2" note="the stamp fills in on the first Vercel deploy (VERCEL_GIT_COMMIT_SHA)" />}
