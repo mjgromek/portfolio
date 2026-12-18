@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // CSS arrives inside the HTML instead of as 6 render-blocking stylesheets: on the CI mobile
+    // profile (562 ms request latency) those round trips put first paint and LCP at ~2.05 s.
+    // Tailwind keeps it small (~18 KB gz), and the audience is mostly first-time visitors.
+    inlineCss: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
