@@ -4,7 +4,8 @@
  * The two-tone headline and its resolve (PLAN.md §4.1). Owner: hero-motion.
  *
  * The text is in the server HTML (it's the LCP element) as PLAIN text, one block per line.
- * It is split into per-character spans only for the resolve, and only once the web font is in:
+ * It is split into per-character spans only for the resolve, and only once the web font is in
+ * (with its line breaks locked to where the plain text wrapped, see visualRows):
  * if character spans were in the HTML, a late Geist swap would move every one of them and count
  * as a huge layout shift (qa measured 0.308). Plain text only moves at line starts, which don't
  * move. After the resolve the line goes back to plain text.
@@ -44,36 +45,66 @@ function markDone(h1: HTMLElement) {
   h1.dataset.resolve = "done";
 }
 
-function Line({ text, tone, split }: { text: string; tone: "primary" | "secondary"; split: boolean }) {
+/**
+ * Where the plain text of a [data-line] wraps right now, as one string per visual line. The split
+ * render locks these breaks: Chrome's line breaking reacts to the absolutely positioned scramble
+ * glyphs, so a word near the edge ("stay" at 1350 px) wrapped and unwrapped mid-resolve (CLS 0.31).
+ */
+function visualRows(el: Element): string[] {
+  const node = el.firstChild;
+  const text = node?.nodeType === Node.TEXT_NODE ? (node.textContent ?? "") : "";
+  if (!node || !text) return [el.textContent ?? ""];
+  const range = document.createRange();
+  const rows: string[][] = [];
+  let lastTop: number | null = null;
+  let i = 0;
+  for (const word of text.split(" ")) {
+    range.setStart(node, i);
+    range.setEnd(node, i + word.length);
+    const top = Math.round(range.getBoundingClientRect().top);
+    if (lastTop === null || top !== lastTop) rows.push([]);
+    rows[rows.length - 1].push(word);
+    lastTop = top;
+    i += word.length + 1;
+  }
+  return rows.map((r) => r.join(" "));
+}
+
+function Line({ text, tone, rows }: { text: string; tone: "primary" | "secondary"; rows: string[] | null }) {
   const toneClass = tone === "primary" ? styles.toneFg : styles.toneMuted;
-  if (!split) {
+  if (!rows) {
     return (
       <span data-line className={cn("block", toneClass)}>
         {text}
       </span>
     );
   }
-  const words = text.split(" ");
+  // One nowrap row per measured visual line: the breaks can't move while the glyphs scramble.
   return (
     <span data-line className={cn("block", toneClass)}>
-      {words.map((word, w) => (
-        <span key={w}>
-          <span className="whitespace-nowrap">
-            {Array.from(word).map((ch, c) => (
-              <span key={c} data-c>
-                {ch}
+      {rows.map((row, r) => {
+        const words = row.split(" ");
+        return (
+          <span key={r} className="block whitespace-nowrap">
+            {words.map((word, w) => (
+              <span key={w}>
+                {Array.from(word).map((ch, c) => (
+                  <span key={c} data-c>
+                    {ch}
+                  </span>
+                ))}
+                {w < words.length - 1 ? " " : null}
               </span>
             ))}
           </span>
-          {w < words.length - 1 ? " " : null}
-        </span>
-      ))}
+        );
+      })}
     </span>
   );
 }
 
 /** Non-null while the resolve runs (the lines are split into characters only then). */
-type Run = { waited: boolean } | null;
+type Run = { waited: boolean; rows: string[][] } | null;
 
 export function HeroHeadline({ line1, line2, className }: { line1: string; line2?: string; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
@@ -98,7 +129,7 @@ export function HeroHeadline({ line1, line2, className }: { line1: string; line2
       void document.fonts.ready.then(() => {
         if (!live) return;
         if (performance.now() > LATE_MS) markDone(h1);
-        else setRun({ waited });
+        else setRun({ waited, rows: Array.from(h1.querySelectorAll("[data-line]"), visualRows) });
       });
     });
     return () => {
@@ -162,7 +193,7 @@ export function HeroHeadline({ line1, line2, className }: { line1: string; line2
   );
 
   const label = line2 ? `${line1} ${line2}` : line1;
-  const split = run !== null;
+  const rows = run?.rows ?? null;
   return (
     <>
       <h1
@@ -173,8 +204,8 @@ export function HeroHeadline({ line1, line2, className }: { line1: string; line2
         className={cn(styles.headline, className)}
       >
         <span aria-hidden>
-          <Line text={line1} tone="primary" split={split} />
-          {line2 ? <Line text={line2} tone="secondary" split={split} /> : null}
+          <Line text={line1} tone="primary" rows={rows?.[0] ?? null} />
+          {line2 ? <Line text={line2} tone="secondary" rows={rows?.[1] ?? null} /> : null}
         </span>
       </h1>
       <noscript>
