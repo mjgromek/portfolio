@@ -80,10 +80,10 @@ Only the bullets below are confirmed facts. Bullets quoted from a repo are **ver
 ### Case study 2. Hardware Hub
 - **Slug:** `hardware-hub`
 - **Repo:** https://github.com/mjgromek/AI_Native_Hardware_Hub
-- **Live demo:** https://booksy-hardware-hub.up.railway.app/ (the README publishes a read-only demo account)
+- **Live demo:** offline (the Railway app returns 404). Redeploying needs Michał's Railway login, which is deferred. Don't link it while it's down; captures come from a local run.
 - **Stack:** FastAPI, Vue 3, SQLite, Railway, Gemini, Claude Code
 - **One-liner:** AI-assisted equipment management, rental, and maintenance platform
-- **Context (Michał, Day 1):** An internal equipment-management tool for a booking platform's employees. Don't name the company on the site; link the repo and live demo as they are.
+- **Context (Michał, Day 1):** An internal equipment-management tool for a booking platform's employees. Don't name the company on the site; link the repo as it is.
 - **Key decisions (README):**
   - **whoever writes the tests never writes the code.** `test-author` can only touch `tests/`, the implementer can only touch `app/`, and the review agents have no write access at all. Without that split, one context writes a test and then quietly softens it to pass.
   - the model emits a filter, not an answer. It cannot hallucinate inventory, and the layer is unit testable against a mocked model.
@@ -98,9 +98,8 @@ Only the bullets below are confirmed facts. Bullets quoted from a repo are **ver
   - Five phases. Each one is a branch, a red test commit, a green commit, a deploy, and a review gate before merging.
   - 20 architectural decisions. Six carry dated amendments, appended rather than rewritten
   - `AI_LOG.md` has an entry for every commit, enforced by a pre-commit hook, and seven long-form corrections indexed at the top.
-  - Live demo: https://booksy-hardware-hub.up.railway.app/
 - **Diagram idea:** Natural-language query → model emits a schema-validated filter (never an answer) → SQLite returns rows; the auditor proposes findings, a human disposes; separate lanes for test-author, implementer and read-only reviewers.
-- TODO(michal): problem context, screenshots (from the live demo, read-only account)
+- TODO(michal): problem context
 
 ### Case study 3. AutoStyler++: LLM Code Review in a Live Course
 - **Slug:** `autostyler`

@@ -387,6 +387,12 @@ Domain about €10–15 a year · Resend (free plan: 100 emails a day), Cal.com 
 
 ## 11. Michał's TODO list (only you can supply these)
 
+**Deferred until Michał provides logins (Day 1: no logins during the build):**
+- [ ] Vercel: connect `mjgromek/portfolio` (previews, production, env vars). Until then: local dev server + GitHub CI only.
+- [ ] Railway: redeploy the Hardware Hub demo, then re-add its live link (profile.ts `projects["hardware-hub"].live` + the link fact).
+- [ ] Any capture that needs a hosted, logged-in app.
+- [ ] Domain + DNS (Day 3), Cal.com event length (the event is 15 min; the copy now says "Book a call").
+
 - [ ] LinkedIn URL
 - [ ] General CV PDF (not an application-specific one) → `public/michal-gromek-cv.pdf`
 - [ ] Portrait photo

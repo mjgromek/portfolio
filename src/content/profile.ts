@@ -330,7 +330,7 @@ export const projects: Record<ProjectSlug, Project> = {
     title: "Hardware Hub",
     short: "Hardware Hub",
     repo: "https://github.com/mjgromek/AI_Native_Hardware_Hub",
-    live: "https://booksy-hardware-hub.up.railway.app/",
+    // live: the Railway demo is offline; redeploy is deferred (needs Michał's login). Re-add the link only once it's up.
     stack: hubStack,
     oneLiner: { id: "proj.hub.one-liner", text: "AI-assisted equipment management, rental, and maintenance platform" },
     /** Michał, Day 1: never name the company on the site. */
@@ -347,12 +347,10 @@ export const projects: Record<ProjectSlug, Project> = {
         { id: "proj.hub.phases", text: "Five phases. Each one is a branch, a red test commit, a green commit, a deploy, and a review gate before merging." },
         { id: "proj.hub.adrs", text: "20 architectural decisions. Six carry dated amendments, appended rather than rewritten" },
         { id: "proj.hub.ai-log", text: "AI_LOG.md has an entry for every commit, enforced by a pre-commit hook, and seven long-form corrections indexed at the top." },
-        { id: "proj.hub.live-demo", text: "Live demo: https://booksy-hardware-hub.up.railway.app/" },
       ],
       stack: [{ id: "proj.hub.stack", text: hubStack.join(", ") }],
       links: [
         { id: "proj.hub.repo", text: "https://github.com/mjgromek/AI_Native_Hardware_Hub" },
-        { id: "proj.hub.live", text: "https://booksy-hardware-hub.up.railway.app/" },
       ],
     },
   },
