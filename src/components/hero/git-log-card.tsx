@@ -3,8 +3,9 @@
 /**
  * "~/projects · git log" (PLAN.md §5.2). Owner: hero-motion.
  * - One row per featured project. The one-liner is curated copy (profile.ts); the repo, SHA and
- *   date are the repo's real LATEST commit (lib/github/commits.ts). The meta line says "latest"
- *   so the SHA never reads as the one-liner's commit.
+ *   date are the repo's real LATEST commit (lib/github/commits.ts). The meta line says "latest
+ *   commit <sha>" (Michał's wording) so the SHA never reads as the one-liner's commit.
+ * - text-fg-faint is only for --surface-1: on the --surface-2 hover/focus row it becomes muted.
  * - Rows are a list of links. They stagger in once, only while the first-visit intro covers the
  *   page (otherwise they're already painted and must not flash out); ↻ replays it. No stagger
  *   under reduced motion.
@@ -181,14 +182,19 @@ export function GitLogCard({ rows, className }: { rows: GitLogRow[]; className?:
                     <CommitLineText commit={r.commit} />
                   </span>
                 </span>
-                <span className="flex min-w-0 items-center gap-2 pl-7 text-fg-faint">
-                  <span className="truncate">{r.repo}</span>
-                  <span aria-hidden>·</span>
-                  <span className="shrink-0 whitespace-nowrap" title={`Latest commit on ${r.repo}`}>
-                    latest<span className="sr-only"> commit</span> <span className="tabular">{r.sha.slice(0, 7)}</span>
+                {/* Below sm the repo gets its own line, so "latest commit" never squeezes it to "m…". */}
+                <span className="flex min-w-0 flex-col gap-0.5 pl-7 text-fg-faint transition-colors duration-(--dur-fast) group-hover/row:text-fg-muted group-focus-visible/row:text-fg-muted sm:flex-row sm:items-center sm:gap-2">
+                  <span className="truncate" title={r.repo}>
+                    {r.repo}
                   </span>
-                  <span aria-hidden>·</span>
-                  <span className="shrink-0 whitespace-nowrap">
+                  <span aria-hidden className="hidden sm:inline">
+                    ·
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+                    <span title={`Latest commit on ${r.repo}`}>
+                      latest commit <span className="tabular">{r.sha.slice(0, 7)}</span>
+                    </span>
+                    <span aria-hidden>·</span>
                     <CommitDate iso={r.date} />
                   </span>
                 </span>
