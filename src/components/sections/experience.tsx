@@ -6,11 +6,13 @@
 import { Section } from "@/components/ui/section";
 import { Tag } from "@/components/ui/tag";
 import { Todo } from "@/components/ui/todo";
-import { experience } from "@/content/profile";
+import { experience, profile } from "@/content/profile";
+
+const { sectionHeadings } = profile;
 
 export function Experience() {
   return (
-    <Section id="experience" index={3} label="Experience" heading="Experience">
+    <Section id="experience" label="Experience" heading={sectionHeadings.experience}>
       <ol className="relative flex flex-col gap-14">
         {experience.map((job, i) => {
           const current = job.end === "present";

@@ -60,6 +60,8 @@ export interface Profile {
   about: Fact;
   /** Use in section intros, not as a slogan. */
   throughLine: Fact;
+  /** Home section headings (claims, not labels). Copy recorded in CONTENT.md; checked verbatim. */
+  sectionHeadings: { work: string; experience: string; about: string; contact: string };
 }
 
 export interface Experience {
@@ -174,6 +176,12 @@ export const profile: Profile = {
   throughLine: {
     id: "id.through-line",
     text: "Every project shares one idea: a system should only claim what it can verify. Ile zostaje cites an official source for every rate. In Hardware Hub, whoever writes the tests never writes the code. MeterFlow gives AI agents a read-only MCP server and no write path. EasyDev won't accept code without passing gates. AutoStyler gates the LLM with deterministic checks.",
+  },
+  sectionHeadings: {
+    work: "A system should only claim what it can verify.",
+    experience: "Building production Python services on PostgreSQL and Azure.",
+    about: "Focused on distributed systems and data management.",
+    contact: "Open to Summer 2027 software engineering internships.",
   },
 };
 

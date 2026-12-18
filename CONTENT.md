@@ -165,6 +165,14 @@ Only the bullets below are confirmed facts. Bullets quoted from a repo are **ver
 ### Through-line (use in section intros, not as a slogan)
 Every project shares one idea: **a system should only claim what it can verify.** Ile zostaje cites an official source for every rate. In Hardware Hub, whoever writes the tests never writes the code. MeterFlow gives AI agents a read-only MCP server and no write path. EasyDev won't accept code without passing gates. AutoStyler gates the LLM with deterministic checks.
 
+### Home section headings (drafted by Claude on 2026-12-18 from the facts above; pending Michał's approval)
+Each heading is a claim, not a label, and reuses wording that already appears in this file. There are no section numbers or eyebrows.
+- Work: "A system should only claim what it can verify." The rest of the through-line is the intro under it.
+- Activity: the live GitHub total, "N contributions in the last year" (data, not copy).
+- Experience: "Building production Python services on PostgreSQL and Azure."
+- About: "Focused on distributed systems and data management."
+- Contact: "Open to Summer 2027 software engineering internships." (the status line, used as the heading)
+
 ### Hero git-log one-liners (copy in conventional-commit style, not real commits; the SHA and date beside each are real)
 - MeterFlow: `feat(mcp): read-only tools for AI agents`
 - Hardware Hub: `test: the test author never writes code`

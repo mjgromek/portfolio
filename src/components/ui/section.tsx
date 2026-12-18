@@ -2,9 +2,13 @@
 
 /**
  * Section: shared CONTRACT (lead). Every home section uses it.
- *   <Section id="work" index={1} label="Work" heading="Selected work">…</Section>
- * renders <section id aria-labelledby> with the mono label "01 / WORK", an h2, and reveal-once
- * on children marked [data-reveal] (or the whole block). Need a change? Message the lead.
+ *   <Section id="work" label="Work" heading={sectionHeadings.work} dek="…">…</Section>
+ * renders <section id aria-labelledby> with an h2 (a claim, not a label: copy lives in
+ * CONTENT.md → profile.sectionHeadings), an optional dek under it, and reveal-once on children
+ * marked [data-reveal] (or the whole block). No eyebrow and no section numbers: the heading
+ * carries the section (critique 2026-12-18, F1–F3).
+ * `label` names the section for assistive tech when there's no heading (e.g. Activity, whose
+ * heading is its live total and renders inside the section). Need a change? Message the lead.
  */
 
 import { useId, useRef } from "react";
@@ -17,12 +21,14 @@ export type { SectionId };
 
 export type SectionProps = {
   id: SectionId;
-  /** 1-based position on the page, rendered as "01". */
-  index: number;
-  /** Rendered uppercase after the index: "01 / WORK". */
+  /** Accessible name when the section renders its own heading (`heading` omitted). */
   label: string;
   heading?: React.ReactNode;
+  /** One or two sentences that belong to the heading, set under it. */
+  dek?: React.ReactNode;
   headingLevel?: 2 | 3;
+  /** Smaller vertical padding for a short band (Activity). */
+  compact?: boolean;
   /** Reveal once on scroll (default true). */
   reveal?: boolean;
   className?: string;
@@ -31,10 +37,11 @@ export type SectionProps = {
 
 export function Section({
   id,
-  index,
   label,
   heading,
+  dek,
   headingLevel = 2,
+  compact = false,
   reveal = true,
   className,
   children,
@@ -51,15 +58,19 @@ export function Section({
       id={id}
       aria-labelledby={heading ? headingId : undefined}
       aria-label={heading ? undefined : label}
-      className={cn("container-page py-(--section-pad)", className)}
+      className={cn(
+        "container-page",
+        compact ? "py-[calc(var(--section-pad)*0.6)]" : "py-(--section-pad)",
+        className,
+      )}
     >
-      <p className="label-mono mb-4" data-reveal>
-        <span className="tabular">{String(index).padStart(2, "0")}</span> / {label}
-      </p>
       {heading ? (
-        <H id={headingId} className="mb-10 max-w-[22ch] text-h2 text-fg sm:mb-14" data-reveal>
-          {heading}
-        </H>
+        <header className="mb-12 sm:mb-16" data-reveal>
+          <H id={headingId} className="max-w-[24ch] text-h2 text-balance text-fg">
+            {heading}
+          </H>
+          {dek ? <div className="mt-5 max-w-[60ch] text-lg text-pretty text-fg-muted">{dek}</div> : null}
+        </header>
       ) : null}
       {children}
     </section>

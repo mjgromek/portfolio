@@ -15,9 +15,8 @@ import { CvLink } from "./cv-link";
 
 export function Contact() {
   return (
-    <Section id="contact" index={5} label="Contact" heading="Get in touch">
+    <Section id="contact" label="Contact" heading={profile.sectionHeadings.contact}>
       <div data-reveal className="flex flex-col gap-8">
-        <p className="max-w-[56ch] text-fg-muted">{profile.status.text}</p>
         <div className="flex flex-wrap items-center gap-3">
           <CopyEmailButton />
           <BookCall className={buttonClasses({ variant: "outline", className: "no-underline" })}>

@@ -61,9 +61,6 @@ async function WorkCard({ slug }: { slug: ProjectSlug }) {
         </BrowserFrame>
       </ViewTransition>
       <div className="flex flex-1 flex-col gap-4 px-2 pb-2 sm:px-3">
-        <p className="label-mono">
-          {String(p.index).padStart(2, "0")} / {p.short}
-        </p>
         <ViewTransition name={vtName.title(slug)} share="morph" default="none">
           <h3 className="text-2xl leading-tight font-medium tracking-tight text-fg">
             <Link
@@ -105,12 +102,12 @@ async function WorkCard({ slug }: { slug: ProjectSlug }) {
   );
 }
 
+/** The through-line after its first sentence: that sentence is the heading (CONTENT.md). */
+const throughLineRest = profile.throughLine.text.slice(profile.throughLine.text.indexOf(". ") + 2);
+
 export function SelectedWork() {
   return (
-    <Section id="work" index={1} label="Work" heading="Selected work">
-      <p className="mb-12 max-w-[62ch] text-fg-muted" data-reveal>
-        {profile.throughLine.text}
-      </p>
+    <Section id="work" label="Selected work" heading={profile.sectionHeadings.work} dek={throughLineRest}>
       <div className="bento">
         <ul className="grid gap-5 lg:grid-cols-2">
           {projectOrder.map((slug) => (

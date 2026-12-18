@@ -11,7 +11,7 @@ import { activities, education, isTodo, profile, skills, spokenLanguages } from 
 
 export function About() {
   return (
-    <Section id="about" index={4} label="About" heading="About">
+    <Section id="about" label="About" heading={profile.sectionHeadings.about}>
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div data-reveal className="flex flex-col gap-4">
           {profile.photo && !isTodo(profile.photo) ? (
