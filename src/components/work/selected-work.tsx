@@ -25,8 +25,6 @@ import { profile, projectCards, projectOrder, projects, type ProjectSlug } from 
 import { MoreProjects } from "./more-projects";
 import { ProjectCardSmall } from "./project-card-small";
 
-const hoverFine = "[@media(hover:hover)_and_(pointer:fine)]";
-
 async function WorkCard({ slug }: { slug: ProjectSlug }) {
   const p = projects[slug];
   const study = await loadStudy(slug);
@@ -36,7 +34,7 @@ async function WorkCard({ slug }: { slug: ProjectSlug }) {
       {/* Iris glow: a static shadow whose opacity fades in on hover. */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute -inset-px rounded-card opacity-0 shadow-[0_0_64px_-12px_var(--accent)] ring-1 ring-accent/30 transition-opacity duration-(--dur-base) ease-(--ease-out) ${hoverFine}:group-hover:opacity-100`}
+        className={`pointer-events-none absolute -inset-px rounded-card opacity-0 shadow-[0_0_64px_-12px_var(--accent)] ring-1 ring-accent/30 transition-opacity duration-(--dur-base) ease-(--ease-out) [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100`}
       />
       <ViewTransition name={vtName.media(slug)} share="morph" default="none">
         <BrowserFrame>
@@ -48,7 +46,7 @@ async function WorkCard({ slug }: { slug: ProjectSlug }) {
                 width={img.width}
                 height={img.height}
                 sizes="(min-width: 1024px) 560px, 100vw"
-                className={`h-full w-full object-cover object-top transition-transform duration-(--dur-panel) ease-(--ease-out) ${hoverFine}:group-hover:scale-[1.035]`}
+                className={`h-full w-full object-cover object-top transition-transform duration-(--dur-panel) ease-(--ease-out) [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.035]`}
               />
             ) : (
               <MediaPlaceholder note={`capture of ${p.short} (visuals, awaiting approved contact sheet)`} aspect="16 / 10" className="h-full border-0" />
