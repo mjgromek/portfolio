@@ -1,4 +1,4 @@
-/* Hero: headline resolve and the status dot. See hero-headline.tsx for the sequence. */
+/* Hero: headline resolve. See hero-headline.tsx for the sequence. */
 
 .toneFg {
   --final: var(--text);
@@ -49,35 +49,5 @@
 @media (prefers-reduced-motion: reduce) {
   .headline [data-c] {
     transition: color var(--dur-panel) var(--ease-out);
-  }
-}
-
-/* ── status dot: three soft pulses, then it rests ─────────── */
-.dot {
-  position: relative;
-}
-.dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--accent);
-  opacity: 0;
-  /* Period = 2 × signature; starts once the headline has resolved. */
-  animation: hero-pulse calc(var(--dur-signature) * 2) var(--ease-out) var(--dur-signature) 3;
-}
-@keyframes hero-pulse {
-  from {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(3.2);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dot::after {
-    animation: none;
   }
 }
