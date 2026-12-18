@@ -226,9 +226,10 @@ function RowPreview({ row, active }: { row: GitLogRow; active: Active }) {
         {preview ? (
           <Image
             src={preview.src}
-            alt=""
-            width={600}
-            height={375}
+            alt={preview.alt}
+            width={preview.width}
+            height={preview.height}
+            sizes="284px"
             className="aspect-[16/10] w-full rounded-xl border border-hairline object-cover object-top"
           />
         ) : SHOW_TODOS ? (
