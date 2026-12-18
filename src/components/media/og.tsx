@@ -48,9 +48,9 @@ export async function ogImage({ eyebrow, title, body, chips = [] }: OgInput) {
         }}
       >
         <div style={{ display: "flex", fontSize: 26, color: t.muted, fontWeight: 500, letterSpacing: 1 }}>{eyebrow}</div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <div style={{ display: "flex", fontSize: 96, fontWeight: 600, lineHeight: 1.02, letterSpacing: -3 }}>{title}</div>
-          <div style={{ display: "flex", fontSize: 36, color: t.muted, fontWeight: 500, lineHeight: 1.3, maxWidth: 980 }}>{body}</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          <div style={{ display: "flex", fontSize: title.length <= 16 ? 96 : 60, fontWeight: 600, lineHeight: 1.05, letterSpacing: title.length <= 16 ? -3 : -2, maxWidth: 1000 }}>{title}</div>
+          <div style={{ display: "flex", fontSize: title.length <= 16 ? 36 : 30, color: t.muted, fontWeight: 500, lineHeight: 1.3, maxWidth: 980, maxHeight: 120, overflow: "hidden" }}>{body}</div>
         </div>
         <div style={{ display: "flex", gap: 12 }}>
           {chips.map((c) => (
