@@ -1,7 +1,7 @@
 {
   "agent": "hero-motion",
   "status": "waiting",
-  "current": "All five row previews live; waiting on lead to mount <Intro /> and on the cursor row-overlap decision",
+  "current": "All hero-motion work done; waiting only on qa-verifier’s production LCP check for the intro",
   "done": [
     "Floating pill nav: compact on scroll, hover/focus expand, ⌘K → openPalette, mobile sheet; keyboard section links jump instantly",
     "Hero: SSR two-tone headline resolve (≤750ms, CLS 0); status line + dot removed per Michał (7220366)",
@@ -11,20 +11,18 @@
     "qa fixes: nav side-tab (full-border caps), faint-on-surface-2 contrast",
     "Row previews: real captures for AutoStyler++ and Ile zostaje (9820fca)",
     "Intro moved out of the Hero for mounting first on the page (95be6ab)",
-    "Row previews for all five projects (MeterFlow, Hardware Hub, EasyDev added)"
+    "Row previews for all five projects (MeterFlow, Hardware Hub, EasyDev added)",
+    "Intro mounted first on the page (lead 5e96732): verified it covers before the nav is inserted; rows carry data-cursor Open/View"
   ],
   "next": [
     "Confirm intro LCP delta ≤150ms on a production build (qa-verifier)"
   ],
-  "blockers": [
-    "Lead: mount <Intro /> as first child of app/page.tsx (95be6ab)",
-    "Cursor: difference-blend morph inverts git-log rows (asked how they want to opt out)"
-  ],
+  "blockers": [],
   "links": [
     {
       "label": "Home",
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T01:16:09.834Z"
+  "updatedAt": "2026-12-18T01:18:17.461Z"
 }
