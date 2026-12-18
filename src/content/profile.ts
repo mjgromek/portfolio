@@ -25,7 +25,8 @@ export const isTodo = (v: unknown): v is Todo =>
   typeof v === "object" && v !== null && "todo" in v && typeof (v as Todo).todo === "string";
 
 export type SectionId = "top" | "work" | "activity" | "experience" | "about" | "writing" | "contact";
-export type ProjectSlug = "incident-investigator" | "easydev" | "autostyler";
+/** Projects with a case study at /work/<slug>. */
+export type ProjectSlug = "meterflow" | "hardware-hub" | "autostyler" | "easydev";
 export type CaseSection =
   | "problem"
   | "constraints"
@@ -86,21 +87,49 @@ export interface Education {
 
 export interface Project {
   slug: ProjectSlug;
-  index: 1 | 2 | 3;
+  index: 1 | 2 | 3 | 4;
   title: string;
+  /** Short name for labels, the hero card and the bento. */
+  short: string;
   repo: string;
+  /** Public live demo. */
+  live?: string;
   license?: "MIT";
   openSource?: boolean;
   stack: string[];
   oneLiner: Fact;
-  context?: Fact[];
+  context?: Maybe<Fact[]>;
   decisions: Fact[];
+  /** EasyDev: the test run folded into its case study. */
+  testRun?: { repo: string; objective: Fact };
   /** Design brief for the animated diagram, not a fact to cite. */
   diagramIdea: string;
   /** Design brief for the bento card, not a fact to cite. */
   cardIdea?: string;
   /** Case-study sections in CONTENT.md order. Unconfirmed sections are Todo. */
   sections: Record<CaseSection, Fact[] | Todo>;
+}
+
+/** A smaller Selected Work card, without a case study. */
+export interface ProjectCard {
+  slug: "ile-zostaje";
+  title: string;
+  repo: string;
+  license: "MIT";
+  stack: string[];
+  oneLiner: Fact;
+  facts: Fact[];
+  live: Maybe<string>;
+}
+
+/** One line in the compact "More projects" list. */
+export interface MoreProject {
+  slug: "incident-investigator";
+  title: string;
+  repo: string;
+  oneLiner: Fact;
+  /** Shown only once Michał decides; until then the renderer hides it. */
+  placement: Maybe<"more-projects">;
 }
 
 // ── identity ─────────────────────────────────────────────────────────────────
@@ -116,12 +145,8 @@ export const profile: Profile = {
   email: { id: "id.email", text: "michaljakubgromek@gmail.com" },
   github: { id: "id.github", text: "https://github.com/mjgromek" },
   linkedin: { todo: "LinkedIn profile URL" },
-  cv: {
-    todo: "General CV PDF (not an application-specific one) → public/michal-gromek-cv.pdf",
-  },
-  photo: {
-    todo: "Portrait, at least 1600 px on the long side, neutral or dark background",
-  },
+  cv: { href: "/michal-gromek-cv.pdf" },
+  photo: { src: "/images/michal.jpg", alt: "Portrait of Michał Gromek" },
   status: { id: "id.status", text: "Open to Summer 2027 software engineering internships." },
   heroOptions: [
     { id: 1, line1: "Software engineer.", line2: "Building AI systems that stay reliable." },
@@ -142,7 +167,7 @@ export const profile: Profile = {
   },
   throughLine: {
     id: "id.through-line",
-    text: "All three projects share one idea: a system should only claim what it can verify. The incident agent cites evidence or says it doesn't know. EasyDev won't accept code without passing gates. AutoStyler gates the LLM with deterministic checks.",
+    text: "Every project shares one idea: a system should only claim what it can verify. Ile zostaje cites an official source for every rate. In Hardware Hub, whoever writes the tests never writes the code. MeterFlow gives AI agents a read-only MCP server and no write path. EasyDev won't accept code without passing gates. AutoStyler gates the LLM with deterministic checks.",
   },
 };
 
@@ -225,24 +250,44 @@ export const education: Education[] = [
 ];
 
 // ── projects ─────────────────────────────────────────────────────────────────
+// Lineup decided by Michał on Day 1. Repo facts are verbatim from the repos' READMEs/ADRs, via CONTENT.md.
 
-const incidentStack = ["Python", "containers", "serverless deployment", "LLM agent (Google Cloud)"];
-const incidentDecisions: Fact[] = [
-  {
-    id: "proj.incident.readonly",
-    text: "Cannot modify production by construction: its identity holds no permissions that mutate, and the transport layer rejects any request that is not a read.",
-  },
-  {
-    id: "proj.incident.insufficient-evidence",
-    text: 'The system is allowed to answer "insufficient evidence", and any change that removes that outcome counts as a regression.',
-  },
+const meterflowStack = ["C#", ".NET 11", "ASP.NET Core minimal API", "SQLite", "EF Core", "Parquet", "DuckDB", "MCP server", "React + TypeScript", "Vite", "xUnit", "Docker", "GitHub Actions"];
+const meterflowArchitecture: Fact[] = [
+  { id: "proj.meterflow.summary", text: "Simulated meters send a reading every 5 minutes; the API validates and queues them, a background service stores them in SQLite, and the data is served as 15-minute consumption over REST, exported to Parquet, and exposed to AI agents through a read-only MCP server and a React dashboard." },
+  { id: "proj.meterflow.synthetic", text: "All data is synthetic." },
+  { id: "proj.meterflow.inward", text: "Dependencies point inward: Domain references nothing." },
+];
+const meterflowDecisions: Fact[] = [
+  { id: "proj.meterflow.mcp-why", text: "An AI agent should answer questions such as \"which meter had the most gaps yesterday?\" without access to the database and without being able to change data." },
+  { id: "proj.meterflow.mcp-tools", text: "It exposes three read-only tools: list_meters, get_consumption(ean, from, to) and find_gaps(from, to)." },
+  { id: "proj.meterflow.mcp-rejected", text: "Rejected: MCP tools reading SQLite directly (a second data path that can drift); write tools (an agent should not create or delete readings); one generic \"query\" tool (agents choose better between specific, well-described tools)." },
 ];
 
+const hubStack = ["FastAPI", "Vue 3", "SQLite", "Railway", "Gemini", "Claude Code"];
+const hubDecisions: Fact[] = [
+  { id: "proj.hub.test-author", text: "whoever writes the tests never writes the code. test-author can only touch tests/, the implementer can only touch app/, and the review agents have no write access at all. Without that split, one context writes a test and then quietly softens it to pass." },
+  { id: "proj.hub.filter-not-answer", text: "the model emits a filter, not an answer. It cannot hallucinate inventory, and the layer is unit testable against a mocked model." },
+  { id: "proj.hub.auditor", text: "the auditor proposes and never disposes. A model that writes state can be argued into writing state." },
+  { id: "proj.hub.atomic-claim", text: "the claim is one conditional UPDATE whose rowcount is the decision. A guard that reads then decides cannot win a race." },
+  { id: "proj.hub.degradation", text: "Announced degradation: every response is labelled semantic or keyword" },
+];
+const hubLimits: Fact[] = [
+  { id: "proj.hub.takeover", text: "/security-review found a full admin takeover. SQLite recycles row ids, sessions named the row id, so a deleted admin's cookie could revive as a new account. 91 passing tests did not see it." },
+  { id: "proj.hub.tdd-limit", text: "Found by /security-review, not by TDD, because TDD verifies the behaviours you thought to demand." },
+];
+
+const easydevContext: Fact[] = [
+  { id: "proj.easydev.what", text: "A bounded-autonomy engineering pipeline for Claude Code." },
+];
 const easydevDecisions: Fact[] = [
-  {
-    id: "proj.easydev.published-defects",
-    text: "Published the defects it exposed in itself rather than only its successes.",
-  },
+  { id: "proj.easydev.published-defects", text: "Published the defects it exposed in itself rather than only its successes." },
+  { id: "proj.easydev.read-only-checker", text: "A reviewer that can silently repair the code can also make its own verdict appear correct. EasyDev keeps the checker read-only so its job stays simple: observe, measure, report." },
+  { id: "proj.easydev.exit-code", text: "A command can exit 0 and still fail to produce the intended state. EasyDev checks the postcondition when the result matters." },
+];
+const easydevLimits: Fact[] = [
+  { id: "proj.easydev.findings", text: "Nineteen findings against the pipeline itself are recorded in docs/RUN-001-FINDINGS.md, several of them fixed here; the rest carry an urgency condition in .agent/BACKLOG.md." },
+  { id: "proj.easydev.evidenced", text: "The pipeline is therefore evidenced, not production-proven." },
 ];
 
 const autostylerDecisions: Fact[] = [
@@ -256,36 +301,91 @@ const autostylerDecisions: Fact[] = [
   },
 ];
 
+const todoSections = { problem: { todo: "Problem context" }, constraints: { todo: "Constraints" } } as const;
+
 export const projects: Record<ProjectSlug, Project> = {
-  "incident-investigator": {
-    slug: "incident-investigator",
+  meterflow: {
+    slug: "meterflow",
     index: 1,
-    title: "Cloud Incident Investigator",
-    repo: "https://github.com/mjgromek/GCP_AI_Incident_Investigator",
-    stack: incidentStack,
-    oneLiner: {
-      id: "proj.incident.one-liner",
-      text: "An agent that diagnoses a failing distributed service from logs, time-series metrics and deployment history, and attaches a citation to every claim it makes.",
-    },
-    decisions: incidentDecisions,
-    diagramIdea:
-      'Logs, metrics and deploy history flow into the agent; a read-only gate (mutations bounce off); then an answer with citation chips, or "insufficient evidence".',
-    cardIdea: 'A "live" incident-log feed in monospace (simulated, clearly labelled as a demo).',
+    title: "MeterFlow",
+    short: "MeterFlow",
+    repo: "https://github.com/mjgromek/meterflow",
+    stack: meterflowStack,
+    oneLiner: { id: "proj.meterflow.one-liner", text: "An energy-metering pipeline in C# on .NET 11." },
+    decisions: meterflowDecisions,
+    diagramIdea: "Simulator → API → bounded channel → background processor → SQLite; reads fan out to REST (15-min quarters), Parquet export, the React dashboard and a read-only MCP server (write tools bounce off).",
     sections: {
-      problem: { todo: "Problem context" },
-      constraints: { todo: "Constraints" },
+      ...todoSections,
+      architecture: meterflowArchitecture,
+      decisions: meterflowDecisions,
+      limits: { todo: "What broke" },
+      outcome: { todo: "Outcome, screenshots (the dashboard needs the .NET 11 SDK)" },
+      stack: [{ id: "proj.meterflow.stack", text: meterflowStack.join(", ") }],
+      links: [{ id: "proj.meterflow.repo", text: "https://github.com/mjgromek/meterflow" }],
+    },
+  },
+  "hardware-hub": {
+    slug: "hardware-hub",
+    index: 2,
+    title: "Hardware Hub",
+    short: "Hardware Hub",
+    repo: "https://github.com/mjgromek/AI_Native_Hardware_Hub",
+    live: "https://booksy-hardware-hub.up.railway.app/",
+    stack: hubStack,
+    oneLiner: { id: "proj.hub.one-liner", text: "AI-assisted equipment management, rental, and maintenance platform" },
+    /** Michał, Day 1: never name the company on the site. */
+    context: [{ id: "proj.hub.context", text: "An internal equipment-management tool for a booking platform's employees." }],
+    decisions: hubDecisions,
+    diagramIdea: "Natural-language query → model emits a schema-validated filter (never an answer) → SQLite returns rows; the auditor proposes findings, a human disposes; separate lanes for test-author, implementer and read-only reviewers.",
+    sections: {
+      ...todoSections,
       architecture: { todo: "Architecture write-up (the diagram brief is in diagramIdea)" },
-      decisions: incidentDecisions,
-      limits: { todo: "Failure cases" },
-      outcome: { todo: "Eval approach and results" },
-      stack: [{ id: "proj.incident.stack", text: incidentStack.join(", ") }],
-      links: [{ id: "proj.incident.repo", text: "https://github.com/mjgromek/GCP_AI_Incident_Investigator" }],
+      decisions: hubDecisions,
+      limits: hubLimits,
+      outcome: [
+        { id: "proj.hub.tests", text: "198 tests" },
+        { id: "proj.hub.phases", text: "Five phases. Each one is a branch, a red test commit, a green commit, a deploy, and a review gate before merging." },
+        { id: "proj.hub.adrs", text: "20 architectural decisions. Six carry dated amendments, appended rather than rewritten" },
+        { id: "proj.hub.ai-log", text: "AI_LOG.md has an entry for every commit, enforced by a pre-commit hook, and seven long-form corrections indexed at the top." },
+        { id: "proj.hub.live-demo", text: "Live demo: https://booksy-hardware-hub.up.railway.app/" },
+      ],
+      stack: [{ id: "proj.hub.stack", text: hubStack.join(", ") }],
+      links: [
+        { id: "proj.hub.repo", text: "https://github.com/mjgromek/AI_Native_Hardware_Hub" },
+        { id: "proj.hub.live", text: "https://booksy-hardware-hub.up.railway.app/" },
+      ],
+    },
+  },
+  autostyler: {
+    slug: "autostyler",
+    index: 3,
+    title: "AutoStyler++: LLM Code Review in a Live Course",
+    short: "AutoStyler++",
+    repo: "https://github.com/mjgromek/AutoStyler_CodeGrade_AutoGrader",
+    stack: [],
+    oneLiner: {
+      id: "proj.autostyler.one-liner",
+      text: "Deployed into CodeGrade, the platform a first-year C++ course already used, giving students style feedback in under a minute.",
+    },
+    context: [{ id: "proj.autostyler.context", text: "Bachelor thesis, graded 9.0. Supervisor: Thilo Kielmann." }],
+    decisions: autostylerDecisions,
+    diagramIdea:
+      "A student submission goes through deterministic checks, then the LLM layer, then a verdict, with a side-by-side comparison against human graders.",
+    sections: {
+      ...todoSections,
+      architecture: { todo: "Architecture write-up (the diagram brief is in diagramIdea)" },
+      decisions: autostylerDecisions,
+      limits: { todo: "Where it disagreed with human graders" },
+      outcome: { todo: "Student numbers (only if real), agreement stats (only if real)" },
+      stack: { todo: "Stack (not listed in CONTENT.md)" },
+      links: [{ id: "proj.autostyler.repo", text: "https://github.com/mjgromek/AutoStyler_CodeGrade_AutoGrader" }],
     },
   },
   easydev: {
     slug: "easydev",
-    index: 2,
+    index: 4,
     title: "EasyDev: Verification Gates for AI Coding Agents",
+    short: "EasyDev",
     repo: "https://github.com/mjgromek/easydev-agentic-pipeline",
     license: "MIT",
     openSource: true,
@@ -294,16 +394,20 @@ export const projects: Record<ProjectSlug, Project> = {
       id: "proj.easydev.one-liner",
       text: "A pipeline in which generated code cannot be accepted on its author's say-so: every change passes deterministic gates in version control first.",
     },
+    context: easydevContext,
     decisions: easydevDecisions,
+    testRun: {
+      repo: "https://github.com/mjgromek/warsaw-air-pipeline-test",
+      objective: { id: "proj.easydev.test-run", text: "One desktop page showing current air quality for all 18 Warsaw districts, so someone deciding whether to cycle can see the air where they actually ride, not a single number for the whole city." },
+    },
     diagramIdea:
       "An AI-generated change passes gate 1 → gate 2 → gate 3 (each lights green or red), and only then is it merged. One change fails a gate on scroll.",
     sections: {
-      problem: { todo: "Problem context" },
-      constraints: { todo: "Constraints" },
-      architecture: { todo: "Which gates exist" },
+      ...todoSections,
+      architecture: [{ id: "proj.easydev.small", text: "The result is intentionally small: 4 agents, 8 skills, 4 deterministic hooks, and an explicit autonomy policy." }],
       decisions: easydevDecisions,
-      limits: { todo: "The defects found" },
-      outcome: { todo: "Numbers if any, screenshots" },
+      limits: easydevLimits,
+      outcome: [{ id: "proj.easydev.hook-tests", text: "The four hooks are covered by 19 fail-on-purpose cases in ./hooks/test/run-hook-tests.sh." }],
       stack: { todo: "Stack (not listed in CONTENT.md)" },
       links: [
         {
@@ -313,41 +417,44 @@ export const projects: Record<ProjectSlug, Project> = {
       ],
     },
   },
-  autostyler: {
-    slug: "autostyler",
-    index: 3,
-    title: "AutoStyler++: LLM Code Review in a Live Course",
-    repo: "https://github.com/mjgromek/AutoStyler_CodeGrade_AutoGrader",
-    stack: [],
-    oneLiner: {
-      id: "proj.autostyler.one-liner",
-      text: "Deployed into CodeGrade, the platform a first-year C++ course already used, giving students style feedback in under a minute.",
-    },
-    context: [
-      {
-        id: "proj.autostyler.context",
-        text: "Bachelor thesis, graded 9.0. Supervisor: Thilo Kielmann.",
-      },
-    ],
-    decisions: autostylerDecisions,
-    diagramIdea:
-      "A student submission goes through deterministic checks, then the LLM layer, then a verdict, with a side-by-side comparison against human graders.",
-    sections: {
-      problem: { todo: "Problem context" },
-      constraints: { todo: "Constraints" },
-      architecture: { todo: "Architecture write-up (the diagram brief is in diagramIdea)" },
-      decisions: autostylerDecisions,
-      limits: { todo: "Where it disagreed with human graders" },
-      outcome: { todo: "Student numbers (only if real), agreement stats (only if real), screenshots" },
-      stack: { todo: "Stack (not listed in CONTENT.md)" },
-      links: [
-        { id: "proj.autostyler.repo", text: "https://github.com/mjgromek/AutoStyler_CodeGrade_AutoGrader" },
-      ],
-    },
-  },
 };
 
-export const projectOrder: ProjectSlug[] = ["incident-investigator", "easydev", "autostyler"];
+export const projectOrder: ProjectSlug[] = ["meterflow", "hardware-hub", "autostyler", "easydev"];
+
+/** Smaller cards in Selected Work: no case study. */
+export const projectCards: ProjectCard[] = [
+  {
+    slug: "ile-zostaje",
+    title: "Ile zostaje",
+    repo: "https://github.com/mjgromek/ile-zostaje",
+    license: "MIT",
+    stack: ["TypeScript", "Vite", "React"],
+    oneLiner: { id: "proj.ile.one-liner", text: "Ile zostaje (\"what's left\") is a salary calculator for young people and students in Poland." },
+    facts: [
+      { id: "proj.ile.private", text: "Your data never leaves the browser — no backend, no account, no analytics; entries live in localStorage and the interface says so." },
+      { id: "proj.ile.cited-rates", text: "Every rate carries a cited official source with an effective date, and a rate that cannot be cited does not ship." },
+      { id: "proj.ile.tax-year-data", text: "The tax year is data, not code: a rule buried in an if branch is treated as a defect." },
+      { id: "proj.ile.inverse", text: "The inverse is searched through the same engine rather than approximated by a multiplier, and because net is not monotone in gross, where several gross figures yield the entered net the app shows the lowest and says so on screen." },
+      { id: "proj.ile.no-hours-constant", text: "The app refuses to invent an hours-per-month constant — Poland has no fixed one" },
+      { id: "proj.ile.estimate", text: "The result is an estimate, not tax advice." },
+    ],
+    live: { todo: "Live demo after the main site launches (PLAN.md §10)" },
+  },
+];
+
+/** Compact "More projects" list: one line each (Michał, Day 1). */
+export const moreProjects: MoreProject[] = [
+  {
+    slug: "incident-investigator",
+    title: "Cloud Incident Investigator",
+    repo: "https://github.com/mjgromek/GCP_AI_Incident_Investigator",
+    oneLiner: {
+      id: "proj.incident.one-liner",
+      text: "An agent that diagnoses a failing distributed service from logs, time-series metrics and deployment history, and attaches a citation to every claim it makes.",
+    },
+    placement: "more-projects",
+  },
+];
 
 // ── featured (hero "git log" card) ───────────────────────────────────────────
 
@@ -370,13 +477,13 @@ export type Featured = {
   href: string;
 };
 
-/** Hero card rows, in order (lineup decided by Michał on Day 1). One-liners need his approval. */
+/** Hero card rows, in order (lineup decided by Michał on Day 1). One-liners are copy recorded in CONTENT.md; pending his approval. */
 export const featured: Featured[] = [
-  { slug: "meterflow", title: "MeterFlow", repo: "meterflow", commit: { todo: "approve the git-log one-liner" }, href: "/work/meterflow" },
-  { slug: "hardware-hub", title: "Hardware Hub", repo: "AI_Native_Hardware_Hub", commit: { todo: "approve the git-log one-liner" }, href: "/work/hardware-hub" },
-  { slug: "autostyler", title: "AutoStyler++", repo: "AutoStyler_CodeGrade_AutoGrader", commit: { todo: "approve the git-log one-liner" }, href: "/work/autostyler" },
-  { slug: "easydev", title: "EasyDev", repo: "easydev-agentic-pipeline", commit: { todo: "approve the git-log one-liner" }, href: "/work/easydev" },
-  { slug: "ile-zostaje", title: "Ile zostaje", repo: "ile-zostaje", commit: { todo: "approve the git-log one-liner" }, href: "/#work" },
+  { slug: "meterflow", title: "MeterFlow", repo: "meterflow", commit: { type: "feat", scope: "mcp", subject: "read-only tools for AI agents" }, href: "/work/meterflow" },
+  { slug: "hardware-hub", title: "Hardware Hub", repo: "AI_Native_Hardware_Hub", commit: { type: "test", subject: "the test author never writes code" }, href: "/work/hardware-hub" },
+  { slug: "autostyler", title: "AutoStyler++", repo: "AutoStyler_CodeGrade_AutoGrader", commit: { type: "feat", subject: "deterministic checks gate the LLM" }, href: "/work/autostyler" },
+  { slug: "easydev", title: "EasyDev", repo: "easydev-agentic-pipeline", commit: { type: "feat", scope: "hooks", subject: "refuse feat: without a test: first" }, href: "/work/easydev" },
+  { slug: "ile-zostaje", title: "Ile zostaje", repo: "ile-zostaje", commit: { type: "feat", subject: "every rate cites an official source" }, href: "/#work" },
 ];
 
 // ── skills, languages, activities ────────────────────────────────────────────
@@ -452,8 +559,10 @@ export const postSeeds: string[] = [
 // ── citation index ───────────────────────────────────────────────────────────
 
 /** Where each citation's source lives on the site. */
+/** Citation key → case-study route. Ile zostaje and Incident Investigator have none: they cite /#work. */
 const projectAnchor: Record<string, ProjectSlug> = {
-  incident: "incident-investigator",
+  meterflow: "meterflow",
+  hub: "hardware-hub",
   easydev: "easydev",
   autostyler: "autostyler",
 };
@@ -497,7 +606,8 @@ function collectFacts(): Fact[] {
   ];
   const seen = new Set<string>();
   for (const p of Object.values(projects)) {
-    facts.push(p.oneLiner, ...(p.context ?? []));
+    facts.push(p.oneLiner, ...(p.context && !isTodo(p.context) ? p.context : []));
+    if (p.testRun) facts.push(p.testRun.objective);
     for (const section of Object.values(p.sections)) {
       if (isTodo(section)) continue;
       for (const f of section) {
@@ -508,6 +618,8 @@ function collectFacts(): Fact[] {
       }
     }
   }
+  for (const c of projectCards) facts.push(c.oneLiner, ...c.facts);
+  for (const m of moreProjects) facts.push(m.oneLiner);
   return facts;
 }
 

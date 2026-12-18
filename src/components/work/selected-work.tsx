@@ -1,18 +1,12 @@
 /**
  * Selected work: Day 1 STUB by the lead. Owner: case-studies (PLAN.md §5.3).
- * To build: bento (one large, two stacked), mini diagram previews, the demo-replay incident feed.
+ * To build: the bento with real screenshots (PLAN.md §5.3); the Ile zostaje card and More projects belong to projects-more.
  */
 
 import { Section } from "@/components/ui/section";
 import { Tag } from "@/components/ui/tag";
 import { Todo } from "@/components/ui/todo";
 import { profile, projectOrder, projects } from "@/content/profile";
-
-const short: Record<string, string> = {
-  "incident-investigator": "Incident Investigator",
-  easydev: "EasyDev",
-  autostyler: "AutoStyler++",
-};
 
 export function SelectedWork() {
   return (
@@ -27,7 +21,7 @@ export function SelectedWork() {
             <li key={slug} data-reveal className={i === 0 ? "lg:row-span-2" : undefined}>
               <article className="edge-highlight flex h-full flex-col gap-5 rounded-card border border-hairline bg-surface-1 p-6 sm:p-8">
                 <p className="label-mono">
-                  {String(p.index).padStart(2, "0")} / {short[slug]}
+                  {String(p.index).padStart(2, "0")} / {p.short}
                 </p>
                 <h3 className="text-2xl leading-tight font-medium tracking-tight text-fg">{p.title}</h3>
                 <p className="text-fg-muted">{p.oneLiner.text}</p>

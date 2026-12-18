@@ -381,6 +381,7 @@ Domain about €10–15 a year · Resend (free plan: 100 emails a day), Cal.com 
 - A `/uses` page (setup, AI coding workflow, the agents that built this site)
 - A "How this site was built" case study: the agent team and its verification gates (strong for AI-engineering roles)
 - Polish and Dutch language toggles (out of scope for v1)
+- **Ile zostaje live demo** (Michał, Day 1: yes, after the main site is live), e.g. `ile-zostaje.mjgromek.dev`; then flip `projectCards[0].live` from a Todo to the URL
 
 ---
 

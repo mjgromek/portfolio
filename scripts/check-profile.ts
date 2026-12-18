@@ -6,6 +6,7 @@
  * 3. Every citable fact's text appears verbatim in CONTENT.md (markdown emphasis ignored).
  *    Composed facts (skill groups, stack lists) are checked item by item.
  * 4. Hero options and the status line appear verbatim too.
+ * 5. The hero git-log one-liners appear verbatim (they are copy, recorded in CONTENT.md).
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -13,7 +14,10 @@ import path from "node:path";
 import {
   citations,
   duplicateCitationIds,
+  featured,
+  isTodo,
   profile,
+  projectCards,
   projects,
   skills,
   type CitationId,
@@ -49,7 +53,8 @@ for (const [id, { href }] of citations) {
 }
 
 // 3. facts are verbatim from CONTENT.md
-const composed = new Set<CitationId>([...skills.map((s) => s.id), "proj.incident.stack"]);
+const isStack = (id: CitationId) => id.endsWith(".stack");
+const composed = new Set<CitationId>([...skills.map((s) => s.id), ...[...citations.keys()].filter(isStack)]);
 for (const [id, { text }] of citations) {
   if (composed.has(id)) continue;
   // "(open source, MIT)" is CONTENT's annotation after the URL; the URL itself must appear.
@@ -61,8 +66,10 @@ for (const s of skills) {
     if (!inContent(item)) errors.push(`${s.id}: item not in CONTENT.md → "${item}"`);
   }
 }
-for (const item of projects["incident-investigator"].stack) {
-  if (!inContent(item)) errors.push(`proj.incident.stack: item not in CONTENT.md → "${item}"`);
+for (const p of [...Object.values(projects), ...projectCards]) {
+  for (const item of p.stack) {
+    if (!inContent(item)) errors.push(`${p.slug} stack: item not in CONTENT.md → "${item}"`);
+  }
 }
 
 // 4. hero copy and status
@@ -70,6 +77,13 @@ for (const h of profile.heroOptions) {
   for (const line of [h.line1, h.line2].filter(Boolean) as string[]) {
     if (!inContent(line)) errors.push(`hero option ${h.id}: not in CONTENT.md → "${line}"`);
   }
+}
+
+// 5. git-log one-liners
+for (const f of featured) {
+  if (isTodo(f.commit)) continue;
+  const line = `${f.commit.type}${f.commit.scope ? `(${f.commit.scope})` : ""}: ${f.commit.subject}`;
+  if (!inContent(line)) errors.push(`featured ${f.slug}: one-liner not in CONTENT.md → "${line}"`);
 }
 
 if (errors.length) {

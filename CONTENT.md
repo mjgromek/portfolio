@@ -16,8 +16,8 @@ Michał: edit this file freely. It's the one place to change what the site says 
 - **GitHub:** https://github.com/mjgromek
 - **LinkedIn:** TODO(michal): profile URL
 - **Status line:** Open to Summer 2027 software engineering internships.
-- **Résumé PDF:** TODO(michal): provide a *general* CV PDF. The current one is tailored to a specific application and shouldn't be the public download.
-- **Photo:** TODO(michal): portrait, at least 1600 px on the long side, neutral or dark background works best
+- **Résumé PDF:** `public/michal-gromek-cv.pdf`: the public version (no phone), meant to be downloadable (confirmed by Michał on Day 1).
+- **Photo:** `public/images/michal.jpg` (supplied by Michał on Day 1); avatar: `public/images/avatar.jpg`
 
 ## Hero copy (option 1 chosen at the Day 1 checkpoint)
 
@@ -56,12 +56,97 @@ MSc Computer Science student at TU Delft, graduating in 2028, focused on distrib
 - Bachelor thesis graded 9.0 / 10 (AutoStyler++)
 - Selected grades: Computer Programming 9.5, Information Retrieval 8.5, Data Analytics and Privacy 8.5, Software Design 8.0, Data Structures and Algorithms 8.0
 
-## Projects (case studies)
+## Projects
 
 Each case study uses this structure: **Problem → Constraints → Architecture (animated diagram) → Key decisions → What broke / limits → Outcome → Stack → Links.**
-Only the bullets below are confirmed facts. Every other section is `TODO(michal)` until he writes or approves it.
+Only the bullets below are confirmed facts. Bullets quoted from a repo are **verbatim** from its README or ADRs (lineup decided by Michał on Day 1; facts added 2026-12-18). Every other section is `TODO(michal)` until he writes or approves it.
 
-### 1. Cloud Incident Investigator
+### Case study 1. MeterFlow
+- **Slug:** `meterflow`
+- **Repo:** https://github.com/mjgromek/meterflow
+- **Stack:** C#, .NET 11, ASP.NET Core minimal API, SQLite, EF Core, Parquet, DuckDB, MCP server, React + TypeScript, Vite, xUnit, Docker, GitHub Actions
+- **One-liner:** An energy-metering pipeline in C# on .NET 11.
+- **What it is (README):**
+  - Simulated meters send a reading every 5 minutes; the API validates and queues them, a background service stores them in SQLite, and the data is served as 15-minute consumption over REST, exported to Parquet, and exposed to AI agents through a read-only MCP server and a React dashboard.
+  - All data is synthetic.
+- **Key decisions (README, ADR-0017):**
+  - An AI agent should answer questions such as "which meter had the most gaps yesterday?" without access to the database and without being able to change data. *(source: ADR-0017)*
+  - It exposes three read-only tools: `list_meters`, `get_consumption(ean, from, to)` and `find_gaps(from, to)`. *(source: ADR-0017)*
+  - Rejected: MCP tools reading SQLite directly (a second data path that can drift); write tools (an agent should not create or delete readings); one generic "query" tool (agents choose better between specific, well-described tools). *(source: ADR-0017)*
+  - Dependencies point inward: Domain references nothing.
+- **Diagram idea:** Simulator → API → bounded channel → background processor → SQLite; reads fan out to REST (15-min quarters), Parquet export, the React dashboard and a read-only MCP server (write tools bounce off).
+- TODO(michal): problem context, what broke, screenshots (dashboard needs the .NET 11 SDK)
+
+### Case study 2. Hardware Hub
+- **Slug:** `hardware-hub`
+- **Repo:** https://github.com/mjgromek/AI_Native_Hardware_Hub
+- **Live demo:** https://booksy-hardware-hub.up.railway.app/ (the README publishes a read-only demo account)
+- **Stack:** FastAPI, Vue 3, SQLite, Railway, Gemini, Claude Code
+- **One-liner:** AI-assisted equipment management, rental, and maintenance platform
+- **Context (Michał, Day 1):** An internal equipment-management tool for a booking platform's employees. Don't name the company on the site; link the repo and live demo as they are.
+- **Key decisions (README):**
+  - **whoever writes the tests never writes the code.** `test-author` can only touch `tests/`, the implementer can only touch `app/`, and the review agents have no write access at all. Without that split, one context writes a test and then quietly softens it to pass.
+  - the model emits a filter, not an answer. It cannot hallucinate inventory, and the layer is unit testable against a mocked model.
+  - the auditor proposes and never disposes. A model that writes state can be argued into writing state.
+  - the claim is one conditional `UPDATE` whose rowcount *is* the decision. A guard that reads then decides cannot win a race.
+  - Announced degradation: every response is labelled `semantic` or `keyword`
+- **What broke (README):**
+  - `/security-review` found a full admin takeover. SQLite recycles row ids, sessions named the row id, so a deleted admin's cookie could revive as a new account. **91 passing tests did not see it.**
+  - Found by `/security-review`, not by TDD, because **TDD verifies the behaviours you thought to demand.**
+- **Outcome (README):**
+  - **198 tests**
+  - Five phases. Each one is a branch, a red test commit, a green commit, a deploy, and a review gate before merging.
+  - 20 architectural decisions. Six carry dated amendments, appended rather than rewritten
+  - `AI_LOG.md` has an entry for every commit, enforced by a pre-commit hook, and seven long-form corrections indexed at the top.
+  - Live demo: https://booksy-hardware-hub.up.railway.app/
+- **Diagram idea:** Natural-language query → model emits a schema-validated filter (never an answer) → SQLite returns rows; the auditor proposes findings, a human disposes; separate lanes for test-author, implementer and read-only reviewers.
+- TODO(michal): problem context, screenshots (from the live demo, read-only account)
+
+### Case study 3. AutoStyler++: LLM Code Review in a Live Course
+- **Slug:** `autostyler`
+- **Repo:** https://github.com/mjgromek/AutoStyler_CodeGrade_AutoGrader
+- **Context:** Bachelor thesis, graded 9.0. Supervisor: Thilo Kielmann.
+- **One-liner:** Deployed into CodeGrade, the platform a first-year C++ course already used, giving students style feedback in under a minute.
+- **Key decisions (confirmed):**
+  - Deterministic checks gate the LLM layer, so the same submission always produces the same verdict.
+  - Validated against human graders, including the cases where the system disagreed with them.
+- **Diagram idea:** a student submission goes through deterministic checks, then the LLM layer, then a verdict, with a side-by-side comparison against human graders.
+- TODO(michal): student numbers (only if real), agreement stats (only if real), screenshots
+
+### Case study 4. EasyDev: Verification Gates for AI Coding Agents
+- **Slug:** `easydev`
+- **Repo:** https://github.com/mjgromek/easydev-agentic-pipeline (open source, MIT)
+- **One-liner:** A pipeline in which generated code cannot be accepted on its author's say-so: every change passes deterministic gates in version control first.
+- **Key decisions (confirmed):** Published the defects it exposed in itself rather than only its successes.
+- **More facts (README):**
+  - A bounded-autonomy engineering pipeline for Claude Code.
+  - The result is intentionally small: **4 agents, 8 skills, 4 deterministic hooks, and an explicit autonomy policy**.
+  - A reviewer that can silently repair the code can also make its own verdict appear correct. EasyDev keeps the checker read-only so its job stays simple: **observe, measure, report**.
+  - A command can exit `0` and still fail to produce the intended state. EasyDev checks the postcondition when the result matters.
+  - The four hooks are covered by **19 fail-on-purpose cases** in `./hooks/test/run-hook-tests.sh`.
+  - Nineteen findings against the pipeline itself are recorded in `docs/RUN-001-FINDINGS.md`, several of them fixed here; the rest carry an urgency condition in `.agent/BACKLOG.md`.
+  - The pipeline is therefore evidenced, not production-proven.
+- **Test run:** `warsaw-air-pipeline-test` (https://github.com/mjgromek/warsaw-air-pipeline-test) is EasyDev's test run, folded into this case study rather than shown as its own project. Its objective:
+  - One desktop page showing current air quality for all 18 Warsaw districts, so someone deciding whether to cycle can see the air where they actually ride, not a single number for the whole city. *(source: warsaw-air-pipeline-test PROJECT.md)*
+- **Diagram idea:** an AI-generated change passes gate 1 → gate 2 → gate 3 (each lights green or red), and only then is it merged. One change fails a gate on scroll.
+- TODO(michal): numbers beyond the README's, screenshots or a terminal recording of a run
+
+### Card. Ile zostaje
+- **Slug:** `ile-zostaje`
+- **Repo:** https://github.com/mjgromek/ile-zostaje (open source, MIT)
+- **Stack:** TypeScript, Vite, React
+- **One-liner:** **Ile zostaje** ("what's left") is a salary calculator for young people and students in Poland.
+- **Facts (README, English section):**
+  - Your data never leaves the browser — no backend, no account, no analytics; entries live in `localStorage` and the interface says so.
+  - Every rate carries a cited official source with an effective date, and a rate that cannot be cited does not ship.
+  - The tax year is data, not code: a rule buried in an `if` branch is treated as a defect.
+  - The inverse is searched through the same engine rather than approximated by a multiplier, and because net is not monotone in gross, where several gross figures yield the entered net the app shows the lowest and says so on screen.
+  - The app refuses to invent an hours-per-month constant — Poland has no fixed one
+  - The result is an estimate, not tax advice.
+- **Live demo:** after the main site launches (PLAN.md §10).
+
+### More projects. Cloud Incident Investigator
+- **Placement (Michał, Day 1):** one line under "More projects" (it's still on his CV). Not a case study and not in the hero.
 - **Slug:** `incident-investigator`
 - **Repo:** https://github.com/mjgromek/GCP_AI_Incident_Investigator
 - **Stack:** Python, containers, serverless deployment, LLM agent (Google Cloud)
@@ -73,27 +158,15 @@ Only the bullets below are confirmed facts. Every other section is `TODO(michal)
 - **Hero/feature card idea:** a "live" incident-log feed in monospace (simulated, clearly labelled as a demo).
 - TODO(michal): problem context, eval approach, failure cases, results, screenshots or demo recording
 
-### 2. EasyDev: Verification Gates for AI Coding Agents
-- **Slug:** `easydev`
-- **Repo:** https://github.com/mjgromek/easydev-agentic-pipeline (open source, MIT)
-- **One-liner:** A pipeline in which generated code cannot be accepted on its author's say-so: every change passes deterministic gates in version control first.
-- **Key decisions (confirmed):** Published the defects it exposed in itself rather than only its successes.
-- **Diagram idea:** an AI-generated change passes gate 1 → gate 2 → gate 3 (each lights green or red), and only then is it merged. One change fails a gate on scroll.
-- TODO(michal): which gates exist, the defects found, numbers if any, screenshots
-
-### 3. AutoStyler++: LLM Code Review in a Live Course
-- **Slug:** `autostyler`
-- **Repo:** https://github.com/mjgromek/AutoStyler_CodeGrade_AutoGrader
-- **Context:** Bachelor thesis, graded 9.0. Supervisor: Thilo Kielmann.
-- **One-liner:** Deployed into CodeGrade, the platform a first-year C++ course already used, giving students style feedback in under a minute.
-- **Key decisions (confirmed):**
-  - Deterministic checks gate the LLM layer, so the same submission always produces the same verdict.
-  - Validated against human graders, including the cases where the system disagreed with them.
-- **Diagram idea:** a student submission goes through deterministic checks, then the LLM layer, then a verdict, with a side-by-side comparison against human graders.
-- TODO(michal): student numbers (only if real), agreement stats (only if real), screenshots
-
 ### Through-line (use in section intros, not as a slogan)
-All three projects share one idea: **a system should only claim what it can verify.** The incident agent cites evidence or says it doesn't know. EasyDev won't accept code without passing gates. AutoStyler gates the LLM with deterministic checks.
+Every project shares one idea: **a system should only claim what it can verify.** Ile zostaje cites an official source for every rate. In Hardware Hub, whoever writes the tests never writes the code. MeterFlow gives AI agents a read-only MCP server and no write path. EasyDev won't accept code without passing gates. AutoStyler gates the LLM with deterministic checks.
+
+### Hero git-log one-liners (copy in conventional-commit style, not real commits; the SHA and date beside each are real)
+- MeterFlow: `feat(mcp): read-only tools for AI agents`
+- Hardware Hub: `test: the test author never writes code`
+- AutoStyler++: `feat: deterministic checks gate the LLM`
+- EasyDev: `feat(hooks): refuse feat: without a test: first`
+- Ile zostaje: `feat: every rate cites an official source`
 
 ## Skills
 
