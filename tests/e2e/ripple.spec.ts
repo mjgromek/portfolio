@@ -1,11 +1,12 @@
 import { expect, test } from "../support/fixtures";
+import { reveal } from "../support/helpers";
 
 test.describe("ripple grid", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
     const grid = page.getByRole("grid", { name: /GitHub contributions/i });
     test.skip((await grid.count()) === 0, "ripple grid not on the page yet");
-    await grid.scrollIntoViewIfNeeded();
+    await reveal(grid);
   });
 
   test("is a single tab stop (roving tabindex)", async ({ page }) => {

@@ -1,4 +1,5 @@
 import { expect, test } from "../support/fixtures";
+import { reveal } from "../support/helpers";
 
 test("prefers-reduced-motion is honoured by the browser context", async ({ page }) => {
   await page.goto("/");
@@ -37,7 +38,7 @@ test("grid click produces no wave and no transforms", async ({ page }) => {
   await page.goto("/");
   const grid = page.getByRole("grid", { name: /GitHub contributions/i });
   test.skip((await grid.count()) === 0, "ripple grid not on the page yet");
-  await grid.scrollIntoViewIfNeeded();
+  await reveal(grid);
   const cell = grid.locator('[role="gridcell"]:visible').nth(60);
   await cell.click();
   const transformed = await grid.locator('[role="gridcell"]').evaluateAll(
