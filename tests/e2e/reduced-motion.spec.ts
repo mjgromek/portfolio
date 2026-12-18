@@ -1,0 +1,46 @@
+import { expect, test } from "../support/fixtures";
+
+test("prefers-reduced-motion is honoured by the browser context", async ({ page }) => {
+  await page.goto("/");
+  expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
+});
+
+test("Lenis is not mounted under reduced motion", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("html.lenis, html[data-lenis-prevent], .lenis")).toHaveCount(0);
+});
+
+test("hero text is visible immediately with no intro overlay", async ({ page }) => {
+  await page.goto("/");
+  const h1 = page.getByRole("heading", { level: 1 });
+  await expect(h1).toBeVisible();
+  await expect(h1).toHaveCSS("opacity", "1");
+  await expect(page.locator('[data-preloader], [data-intro], [aria-label="Loading"]')).toHaveCount(0);
+});
+
+test("no running CSS animations loop forever on home", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+  await page.waitForLoadState("networkidle");
+  const infinite = await page.evaluate(() =>
+    document
+      .getAnimations()
+      .filter((a) => a.effect?.getComputedTiming().iterations === Infinity && a.playState === "running")
+      .map((a) => (a.effect as KeyframeEffect).target?.tagName + "." + ((a.effect as KeyframeEffect).target as HTMLElement | null)?.className),
+  );
+  expect(infinite).toEqual([]);
+});
+
+test("grid click produces no wave and no transforms", async ({ page }) => {
+  await page.goto("/");
+  const grid = page.getByRole("grid", { name: /GitHub contributions/i });
+  test.skip((await grid.count()) === 0, "ripple grid not on the page yet");
+  await grid.scrollIntoViewIfNeeded();
+  const cell = grid.locator('[role="gridcell"]').nth(120);
+  await cell.click();
+  await expect(grid).not.toHaveAttribute("data-waving");
+  const transformed = await grid.locator('[role="gridcell"]').evaluateAll(
+    (els) => els.filter((e) => getComputedStyle(e).transform !== "none").length,
+  );
+  expect(transformed).toBe(0);
+});

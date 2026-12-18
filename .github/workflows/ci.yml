@@ -1,5 +1,4 @@
-# CI skeleton (lead, Day 1 step 9). qa-verifier owns this file from here on and extends it per PLAN.md §8:
-# Playwright against `next start`, `npx impeccable detect src/`, Lighthouse CI.
+# Verification gates for the site itself (PLAN.md §8). Owner: qa-verifier.
 name: ci
 
 on:
@@ -17,7 +16,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,5 +27,54 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run check:content
+      # Anti-pattern detector: exit code 2 on findings fails the build.
+      - run: npx impeccable detect src/
       # No secrets needed: GitHub data falls back to the committed snapshot without GITHUB_TOKEN.
       - run: npm run build
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium webkit
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+      - name: Install Playwright system deps (cache hit)
+        run: npx playwright install-deps chromium webkit
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+      # playwright.config.ts starts `next start` itself when CI is set. No Resend key: the contact specs never send.
+      - name: Playwright (smoke, a11y, reduced-motion, ripple, contact, cmdk, visual)
+        run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: |
+            tests/.report/
+            tests/.results/
+          retention-days: 7
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Lighthouse CI (mobile, CLAUDE.md budgets)
+        run: npx lhci autorun --config=lighthouserc.json
+      - name: Lighthouse CI (desktop)
+        run: npx lhci autorun --config=lighthouserc.desktop.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: lighthouse
+          path: .lighthouseci/
+          retention-days: 7
