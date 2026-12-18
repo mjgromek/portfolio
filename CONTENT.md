@@ -29,7 +29,7 @@ Sub-line: *MSc Computer Science at TU Delft. Part-time full stack developer at C
 
 ## Profile (About section source)
 
-MSc Computer Science student at TU Delft, graduating in 2028, focused on distributed systems and data management. Works part-time as a full stack developer, building production Python services on PostgreSQL and Azure, with external API integrations and document-processing pipelines. His projects are about systems that stay reliable under real conditions: an agent that diagnoses failing distributed services from logs and metrics, and verification gates that stop AI-generated code from being accepted unchecked.
+MSc Computer Science student at TU Delft, graduating in 2028, focused on distributed systems and data management. Works part-time as a full stack developer, building production Python services on PostgreSQL and Azure, with external API integrations and document-processing pipelines. His projects are about systems that only claim what they can verify: an energy-metering pipeline that AI agents can query but never change, an LLM code reviewer gated by deterministic checks, and verification gates that stop AI-generated code from being accepted unchecked.
 
 ## Experience
 

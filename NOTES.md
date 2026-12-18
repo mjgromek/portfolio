@@ -36,7 +36,7 @@ Every Node command in a fresh shell needs: `eval "$(fnm env)" && fnm use 24 >/de
 - **Facts:** only from `CONTENT.md` via `src/content/profile.ts`; `npm run check:content` verifies. Unknown → `TODO(michal)` (`<Todo>` from `ui/todo.tsx`, visible in dev and on previews, hidden in production).
 
 ## Open decisions (Michał)
-- Profile summary paragraph: a replacement (the CV's incident-agent example no longer fits the lineup) awaits Michał's wording approval. Until then the CV wording stays.
+- Profile summary: option A approved by Michał (Day 1); it now differs from the CV PDF's wording on purpose.
 - Decided Day 1: lineup + git-log one-liners approved · Hardware Hub never names the company ("an internal equipment-management tool for a booking platform's employees"; repo and live demo linked as they are) · Incident Investigator = one line under More projects · Ile zostaje live demo post-launch · .NET 11 SDK may be installed (Homebrew) for MeterFlow captures · CV PDF is public and committed.
 
 ## Cross-cutting issues log
