@@ -1,11 +1,12 @@
 {
   "agent": "visuals",
   "status": "waiting",
-  "current": "Contact sheet ready at ~/dev/_captures/contact-sheet.png; waiting for approval",
+  "current": "MeterFlow captured; contact sheet updated, waiting for approval",
   "done": [
-    "AutoStyler++ crops (verified)",
-    "Ile zostaje PL/EN + 8s recording + poster",
-    "Media components committed"
+    "AutoStyler crops",
+    "Ile zostaje captures",
+    "MeterFlow dashboard capture",
+    "Media components"
   ],
   "next": [
     "Hardware Hub captures once the demo is back online",
@@ -13,10 +14,8 @@
     "Wire captures into public/projects after Michał approves the sheet"
   ],
   "blockers": [
-    "Hardware Hub demo returns Railway 404 Application not found",
-    "MeterFlow waits on Michał (.NET 11 SDK)",
-    "No H.264 encoder available, so MP4 not produced (WebM VP9 only)"
+    "Hardware Hub demo returns Railway 404"
   ],
   "links": [],
-  "updatedAt": "2026-12-18T00:16:24.653Z"
+  "updatedAt": "2026-12-18T00:25:26.502Z"
 }
