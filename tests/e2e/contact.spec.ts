@@ -27,27 +27,59 @@ test.describe("contact intent slider and form", () => {
     await expect(slider).toHaveAttribute("aria-valuetext", STOPS[3]);
   });
 
-  test("optional company field appears for work intents and not for 'saying hi'", async ({ page }) => {
-    const slider = page.getByRole("slider", { name: /what.s this about/i });
-    await slider.focus();
-    await expect(page.getByLabel(/^company/i)).toHaveCount(0);
-    await page.keyboard.press("ArrowRight"); // Internship
-    await expect(page.getByLabel(/^company/i)).toBeVisible();
-    await page.keyboard.press("End"); // Freelance
-    await expect(page.getByLabel(/rough timeline/i)).toBeVisible();
-  });
+  const form = (page: import("@playwright/test").Page) => page.locator("form").filter({ has: page.getByRole("slider") });
+  const SUBMIT = ["Say hi", "Send internship note", "Send role details", "Send project brief"];
 
-  test("submit button label changes per stop", async ({ page }) => {
-    const form = page.locator("form").filter({ has: page.getByRole("slider") });
-    const submit = form.getByRole("button", { name: /.+/ }).last();
+  test("fields per stop: company for Internship and Full-time only, timeline for Freelance only", async ({ page }) => {
     const slider = page.getByRole("slider", { name: /what.s this about/i });
+    const company = page.getByLabel(/^company/i);
+    const timeline = page.getByLabel(/rough timeline/i);
     await slider.focus();
-    const labels = new Set<string>();
+    const expected = [
+      [0, 0],
+      [1, 0],
+      [1, 0],
+      [0, 1],
+    ];
     for (let i = 0; i < 4; i++) {
-      labels.add(((await submit.innerText()) || (await submit.textContent()) || "").trim());
+      await expect(company).toHaveCount(expected[i][0]);
+      await expect(timeline).toHaveCount(expected[i][1]);
       await page.keyboard.press("ArrowRight");
     }
-    expect(labels.size).toBeGreaterThan(1);
+  });
+
+  test("submit label per stop and a constant button width (no layout shift)", async ({ page }) => {
+    const submit = form(page).locator('button[type="submit"]');
+    const slider = page.getByRole("slider", { name: /what.s this about/i });
+    await slider.focus();
+    const widths: number[] = [];
+    for (let i = 0; i < 4; i++) {
+      await expect(submit).toContainText(SUBMIT[i]);
+      widths.push(Math.round((await submit.boundingBox())!.width));
+      await page.keyboard.press("ArrowRight");
+    }
+    expect(new Set(widths).size, `widths ${widths}`).toBe(1);
+  });
+
+  test("copy email shows ✓ Copied with the same width", async ({ page, context, browserName }) => {
+    if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/");
+    const btn = page.locator("#contact button").filter({ hasText: /copy email/i }).first();
+    await btn.scrollIntoViewIfNeeded();
+    const before = Math.round((await btn.boundingBox())!.width);
+    await btn.click();
+    await expect(btn).toContainText("✓ Copied");
+    expect(Math.round((await btn.boundingBox())!.width)).toBe(before);
+  });
+
+  test("axe: #contact has no serious or critical violations", async ({ page }) => {
+    const { default: AxeBuilder } = await import("@axe-core/playwright");
+    await expect
+      .poll(async () => {
+        const r = await new AxeBuilder({ page }).include("#contact").analyze();
+        return r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id);
+      }, { timeout: 20_000 })
+      .toEqual([]);
   });
 
   test("honeypot is out of the tab order and hidden from assistive tech", async ({ page }) => {
@@ -68,5 +100,19 @@ test.describe("contact intent slider and form", () => {
 
   test.fixme("[Intent] subject prefix and checkIn() on success", () => {
     // Needs a mock seam for Resend (env flag or intercepted route); ask the contact owner.
+  });
+});
+
+test.describe("contact under reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("label swap is instant and shimmer dots are not displayed", async ({ page }) => {
+    await page.goto("/");
+    const slider = page.getByRole("slider", { name: /what.s this about/i });
+    test.skip((await slider.count()) === 0, "contact intent slider not on the page yet");
+    await slider.scrollIntoViewIfNeeded();
+    const durations = await page.locator(".morph > *").evaluateAll((els) => els.map((e) => getComputedStyle(e).transitionDuration));
+    for (const d of durations) expect(d.split(",").every((x) => parseFloat(x) === 0), `transition ${d}`).toBe(true);
+    const dots = page.locator(".intent-slider__dots");
+    for (let i = 0; i < (await dots.count()); i++) await expect(dots.nth(i)).toHaveCSS("display", "none");
   });
 });
