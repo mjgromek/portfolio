@@ -110,7 +110,15 @@ export function SelectedWork() {
       {/* ── projects-more slots ── */}
       {projectCards.map((card) => (
         <div key={card.slug} className="mt-5" data-reveal>
-          <ProjectCardSmall card={card} />
+          <ProjectCardSmall
+            card={card}
+            image={{
+              src: "/projects/ile-zostaje/en.webp",
+              alt: "Ile zostaje calculator in English with a gross amount entered and the breakdown shown",
+              width: 2880,
+              height: 2192,
+            }}
+          />
         </div>
       ))}
       <MoreProjects className="mt-12" />
