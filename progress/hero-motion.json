@@ -1,19 +1,20 @@
 {
   "agent": "hero-motion",
   "status": "waiting",
-  "current": "Done with nav, hero, git-log card and intro; waiting on lead (prod-build LCP check, scrollToId fix) and visuals (screenshots)",
+  "current": "Feedback pass done; waiting on prod-build LCP check and visuals screenshots",
   "done": [
-    "Floating pill nav: compact on scroll (transform/opacity only), hover/focus expand, ⌘K → openPalette, mobile sheet; checked 375/768/1440, reduced motion, keyboard",
-    "Hero: SSR two-tone headline resolve (mono Iris glyph front, ≤750ms, CLS 0, no-JS/slow-JS fallbacks), status dot 3 pulses; fixed 375px hero overflow",
-    "git-log card: meta reads \"latest <sha>\", hover/focus row preview at lg+ (labelled TODO(visuals) placeholder until captures are approved), stagger only under intro or on replay",
-    "First-visit intro: CSS + inline script, 1.1s, session-only, skippable, off under reduced motion; LCP to confirm on a production build"
+    "Floating pill nav: compact on scroll, hover/focus expand, ⌘K → openPalette, mobile sheet; keyboard section links jump instantly",
+    "Hero: SSR two-tone headline resolve (≤750ms, CLS 0); status line + dot removed per Michał (7220366)",
+    "git-log card: \"latest commit <sha> · date\", hover/focus preview at lg+ (TODO(visuals) placeholder), readable meta on hover, stacked meta on mobile",
+    "First-visit intro: CSS + inline script (server-only, no client script-tag error), 1.1s, session-only, skippable, off under reduced motion",
+    "Verified lead fix 2fbac06: #about at 375 with motion lands exactly 88px below top (y 6440 = target; page grew since 5090)",
+    "qa fixes: nav side-tab (full-border caps), faint-on-surface-2 contrast"
   ],
   "next": [
     "Swap approved screenshots into src/components/hero/previews.ts when visuals delivers",
     "Confirm intro LCP delta ≤150ms on a production build (lead/qa)"
   ],
   "blockers": [
-    "Lead: scrollToId double-applies the nav offset with Lenis (lands 176px below top, not 88)",
     "Visuals: approved screenshots for hero/previews.ts"
   ],
   "links": [
@@ -22,5 +23,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T01:00:31.386Z"
+  "updatedAt": "2026-12-18T01:07:58.982Z"
 }
