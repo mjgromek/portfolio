@@ -54,8 +54,10 @@ export interface Profile {
   status: Fact;
   heroOptions: readonly [HeroCopy, HeroCopy, HeroCopy];
   subline: Fact;
-  /** About-section source paragraph (third person; the first-person draft is case-studies' job). */
+  /** Third-person summary (meta descriptions, OG, ⌘K). */
   summary: Fact;
+  /** The About paragraph, first person (approved by Michał). */
+  about: Fact;
   /** Use in section intros, not as a slogan. */
   throughLine: Fact;
 }
@@ -164,6 +166,10 @@ export const profile: Profile = {
   summary: {
     id: "id.summary",
     text: "MSc Computer Science student at TU Delft, graduating in 2028, focused on distributed systems and data management. Works part-time as a full stack developer, building production Python services on PostgreSQL and Azure, with external API integrations and document-processing pipelines. His projects are about systems that only claim what they can verify: an energy-metering pipeline that AI agents can query but never change, an LLM code reviewer gated by deterministic checks, and verification gates that stop AI-generated code from being accepted unchecked.",
+  },
+  about: {
+    id: "id.about",
+    text: "I'm an MSc Computer Science student at TU Delft, graduating in 2028, focused on distributed systems and data management. I work part-time as a full stack developer, building production Python services on PostgreSQL and Azure, with external API integrations and document-processing pipelines. My projects are about systems that only claim what they can verify: an energy-metering pipeline that AI agents can query but never change, an LLM code reviewer gated by deterministic checks, and verification gates that stop AI-generated code from being accepted unchecked.",
   },
   throughLine: {
     id: "id.through-line",
@@ -405,7 +411,7 @@ export const projects: Record<ProjectSlug, Project> = {
       architecture: [{ id: "proj.easydev.small", text: "The result is intentionally small: 4 agents, 8 skills, 4 deterministic hooks, and an explicit autonomy policy." }],
       decisions: easydevDecisions,
       limits: easydevLimits,
-      outcome: [{ id: "proj.easydev.hook-tests", text: "The four hooks are covered by 19 fail-on-purpose cases in ./hooks/test/run-hook-tests.sh." }],
+      outcome: [{ id: "proj.easydev.hook-tests", text: "The four hooks are covered by 28 fail-on-purpose cases in ./hooks/test/run-hook-tests.sh." }],
       stack: { todo: "Stack (not listed in CONTENT.md)" },
       links: [
         {
@@ -569,7 +575,7 @@ export function citationHref(id: CitationId): string {
   const [kind, key] = id.split(".");
   switch (kind) {
     case "id":
-      return key === "summary" || key === "location" ? "/#about" : "/#top";
+      return key === "summary" || key === "about" || key === "location" ? "/#about" : "/#top";
     case "exp":
       return "/#experience";
     case "edu":
@@ -595,6 +601,7 @@ function collectFacts(): Fact[] {
     profile.status,
     profile.subline,
     profile.summary,
+    profile.about,
     profile.throughLine,
     ...experience.flatMap((e) => e.bullets),
     ...education.flatMap((e) => e.highlights),

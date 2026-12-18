@@ -31,6 +31,10 @@ Sub-line: *MSc Computer Science at TU Delft. Part-time full stack developer at C
 
 MSc Computer Science student at TU Delft, graduating in 2028, focused on distributed systems and data management. Works part-time as a full stack developer, building production Python services on PostgreSQL and Azure, with external API integrations and document-processing pipelines. His projects are about systems that only claim what they can verify: an energy-metering pipeline that AI agents can query but never change, an LLM code reviewer gated by deterministic checks, and verification gates that stop AI-generated code from being accepted unchecked.
 
+**About paragraph, first person (approved by Michał, 2026-12-18; shown in the About section):**
+
+I'm an MSc Computer Science student at TU Delft, graduating in 2028, focused on distributed systems and data management. I work part-time as a full stack developer, building production Python services on PostgreSQL and Azure, with external API integrations and document-processing pipelines. My projects are about systems that only claim what they can verify: an energy-metering pipeline that AI agents can query but never change, an LLM code reviewer gated by deterministic checks, and verification gates that stop AI-generated code from being accepted unchecked.
+
 ## Experience
 
 ### Codehive, placed at EVA Meet: Full Stack Developer (part-time)
@@ -122,7 +126,7 @@ Only the bullets below are confirmed facts. Bullets quoted from a repo are **ver
   - The result is intentionally small: **4 agents, 8 skills, 4 deterministic hooks, and an explicit autonomy policy**.
   - A reviewer that can silently repair the code can also make its own verdict appear correct. EasyDev keeps the checker read-only so its job stays simple: **observe, measure, report**.
   - A command can exit `0` and still fail to produce the intended state. EasyDev checks the postcondition when the result matters.
-  - The four hooks are covered by **19 fail-on-purpose cases** in `./hooks/test/run-hook-tests.sh`.
+  - The four hooks are covered by **28 fail-on-purpose cases** in `./hooks/test/run-hook-tests.sh`. (Michał, 2026-12-18: the script runs 28 and ends "28 passed, 0 failed"; the repo README's "19" is out of date.)
   - Nineteen findings against the pipeline itself are recorded in `docs/RUN-001-FINDINGS.md`, several of them fixed here; the rest carry an urgency condition in `.agent/BACKLOG.md`.
   - The pipeline is therefore evidenced, not production-proven.
 - **Test run:** `warsaw-air-pipeline-test` (https://github.com/mjgromek/warsaw-air-pipeline-test) is EasyDev's test run, folded into this case study rather than shown as its own project. Its objective:
