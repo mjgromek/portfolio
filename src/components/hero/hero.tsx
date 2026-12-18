@@ -38,10 +38,10 @@ export function Hero() {
         className="dot-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]"
       />
       <div className="container-page relative pt-36 pb-20 sm:pt-40 lg:pb-28">
-        <HeroHeadline line1={headline.line1} line2={headline.line2} className="max-w-[20ch] text-display" />
+        <HeroHeadline line1={headline.line1} line2={headline.line2} className="max-w-[13.6em] text-display" />
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16">
           <div>
-            <p className="max-w-[52ch] text-fg-muted">{profile.subline.text}</p>
+            <p className="max-w-[34.5em] text-fg-muted">{profile.subline.text}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/#work" className={buttonClasses({ variant: "primary" })}>
                 See the work

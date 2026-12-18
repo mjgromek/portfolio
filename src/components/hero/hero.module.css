@@ -7,13 +7,15 @@
   --final: var(--text-muted);
 }
 
+.headline [data-line] {
+  color: var(--final);
+}
 .headline [data-c] {
   position: relative;
-  color: var(--final);
 }
 
 /* Before JS: dimmed but readable (--text-faint ≥ 4.5:1). Fallback: final colours after 3 s. */
-.headline[data-resolve="pending"] [data-c] {
+.headline[data-resolve="pending"] [data-line] {
   color: var(--text-faint);
   animation: hero-unpend 1ms linear 3s forwards;
 }
@@ -47,7 +49,7 @@
 
 /* Reduced motion: the dim text simply fades to its final colour. */
 @media (prefers-reduced-motion: reduce) {
-  .headline [data-c] {
+  .headline [data-line] {
     transition: color var(--dur-panel) var(--ease-out);
   }
 }
