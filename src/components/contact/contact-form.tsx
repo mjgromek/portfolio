@@ -178,7 +178,7 @@ export function ContactForm() {
               />
             </Field>
             <p className="text-sm text-fg-muted">
-              Prefer a call? <BookCall warm>Book 20 min</BookCall>
+              Prefer a call? <BookCall warm>Book 15 min</BookCall>
             </p>
           </motion.div>
         ) : null}

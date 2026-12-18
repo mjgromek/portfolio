@@ -21,7 +21,7 @@ export function Contact() {
         <div className="flex flex-wrap items-center gap-3">
           <CopyEmailButton />
           <BookCall className={buttonClasses({ variant: "outline", className: "no-underline" })}>
-            Book a 20-min call
+            Book a 15-min call
           </BookCall>
           <a
             href={`mailto:${profile.email.text}`}

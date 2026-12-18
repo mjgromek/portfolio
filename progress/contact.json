@@ -1,7 +1,7 @@
 {
   "agent": "contact",
-  "status": "waiting",
-  "current": "Palette built; needs mounting by lead",
+  "status": "done",
+  "current": "Contact + palette verified",
   "done": [
     "Intent slider",
     "Adaptive form + server action",
@@ -10,17 +10,15 @@
     "cmd+K palette component"
   ],
   "next": [
-    "Verify palette in browser once mounted",
-    "Await Resend/Cal env from Michal"
+    "Await qa contact.spec",
+    "Real test send only if Michal OKs"
   ],
-  "blockers": [
-    "Lead: mount <CommandPalette /> (src/components/command-palette/command-palette.tsx) in layout or page"
-  ],
+  "blockers": [],
   "links": [
     {
       "label": "Contact",
       "href": "/#contact"
     }
   ],
-  "updatedAt": "2026-12-18T00:29:19.747Z"
+  "updatedAt": "2026-12-18T00:55:58.823Z"
 }
