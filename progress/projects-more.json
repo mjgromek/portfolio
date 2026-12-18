@@ -1,13 +1,19 @@
 {
   "agent": "projects-more",
-  "status": "working",
-  "current": "Experience timeline + About",
-  "done": [],
+  "status": "blocked",
+  "current": "Waiting on case-studies template registry",
+  "done": [
+    "Experience timeline",
+    "About (photo, summary as-is, education, skills, languages, activities)",
+    "Ile zostaje card + More projects list (unmounted)"
+  ],
   "next": [
-    "Plan: 1 Experience timeline w/ rail; 2 About w/ photo + draft first-person placeholder; 3 Ile card + More projects; 4 AutoStyler study+diagram; 5 EasyDev study+diagram+testRun"
+    "AutoStyler++ study + diagram",
+    "EasyDev study + diagram + warsaw-air testRun"
   ],
   "blockers": [
-    "Case-study template comes from case-studies; AutoStyler/Ile images wait on Michal approving the contact sheet"
+    "Case-study template/registry from case-studies",
+    "Ile/AutoStyler images need visuals + contact-sheet approval"
   ],
   "links": [
     {
@@ -19,5 +25,5 @@
       "href": "/#experience"
     }
   ],
-  "updatedAt": "2026-12-18T00:14:13.130Z"
+  "updatedAt": "2026-12-18T00:18:31.483Z"
 }
