@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { CaseStudyPage, loadStudy } from "@/components/case-study";
 import { projectOrder, projects, type ProjectSlug } from "@/content/profile";
@@ -18,15 +17,14 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   return { title: p.title, description: p.oneLiner.text };
 }
 
-export default function WorkPage({ params }: PageProps<"/work/[slug]">) {
-  return (
-    <Suspense fallback={<div aria-hidden="true" className="min-h-svh" />}>
-      <StudyBody params={params} />
-    </Suspense>
-  );
-}
+/**
+ * Not an instant-shell route on purpose: every slug comes from generateStaticParams, so the whole study is
+ * prerendered, and the named <ViewTransition> elements must be in the first commit of the navigation
+ * (behind a Suspense fallback the card → study morph has nothing to pair with).
+ */
+export const instant = false;
 
-async function StudyBody({ params }: { params: PageProps<"/work/[slug]">["params"] }) {
+export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   if (!isSlug(slug)) notFound();
   const study = await loadStudy(slug);
