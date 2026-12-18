@@ -38,6 +38,7 @@ Every Node command in a fresh shell needs: `eval "$(fnm env)" && fnm use 24 >/de
 ## Open decisions (Michał)
 - Profile summary: option A approved by Michał (Day 1); it now differs from the CV PDF's wording on purpose.
 - Decided Day 1: lineup + git-log one-liners approved · Hardware Hub never names the company ("an internal equipment-management tool for a booking platform's employees"; repo and live demo linked as they are) · Incident Investigator = one line under More projects · Ile zostaje live demo post-launch · .NET 11 SDK may be installed (Homebrew) for MeterFlow captures · CV PDF is public and committed.
+- Decided 2026-12-18: first-person About paragraph (`profile.about`) · MeterFlow capture used as is · Hardware Hub and EasyDev captures approved; EasyDev suite is 28 cases (its README's 19 is stale; Michał fixes the README) · status sentence stays in Contact (removed only from the hero) · cursor v2 (blend disc, snap-to-control rect kept fully opaque, labelled Iris disc) · card hover without glow · subtle corner tints (Iris top-left, teal bottom-right).
 
 ## Cross-cutting issues log
 - (empty)
