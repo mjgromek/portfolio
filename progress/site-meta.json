@@ -1,0 +1,20 @@
+{
+  "agent": "site-meta",
+  "status": "working",
+  "current": "Footer: verified-build badge, gates tooltip, last-deployed stamp",
+  "done": [],
+  "next": [
+    "sitemap.ts + robots.ts",
+    "icons + manifest"
+  ],
+  "blockers": [
+    "Domain/base URL deferred (needs Michal login)"
+  ],
+  "links": [
+    {
+      "label": "Footer",
+      "href": "/#contact"
+    }
+  ],
+  "updatedAt": "2026-12-18T00:53:04.428Z"
+}
