@@ -1,28 +1,26 @@
 {
   "agent": "qa-verifier",
-  "status": "working",
-  "current": "Full-matrix run of Playwright specs; reporting defects",
+  "status": "done",
+  "current": "First task complete: config, specs, CI, Lighthouse config",
   "done": [
-    "playwright.config.ts (chromium+webkit x 375/768/1440, reduced-motion x2, reuses :3000)",
-    "smoke, a11y, reduced-motion specs",
-    "ripple, contact, cmdk, visual specs (skip until built)",
-    "ci.yml extended: impeccable, Playwright vs next start, Lighthouse job",
-    "lighthouserc.json (mobile) + lighthouserc.desktop.json",
-    "defects sent: nav border (hero-motion), key-decision border-l (case-studies)"
+    "playwright.config.ts",
+    "smoke/a11y/reduced-motion/ripple/contact/cmdk/visual/media specs",
+    "ci.yml (impeccable, Playwright vs next start, Lighthouse job)",
+    "lighthouserc.json + lighthouserc.desktop.json",
+    "defects reported: nav border-left/right, key-decision border-l"
   ],
   "next": [
-    "Full matrix results",
-    "media check spec",
-    "cmdk/contact re-check once contact lands palette"
+    "Run Lighthouse once a prod build is safe",
+    "Generate visual baselines when design settles",
+    "Re-run impeccable detect daily",
+    "contact: need Resend mock seam for [Intent] subject test"
   ],
-  "blockers": [
-    "Dev machine load avg ~40: specs are slow locally"
-  ],
+  "blockers": [],
   "links": [
     {
       "label": "Progress",
       "href": "/progress"
     }
   ],
-  "updatedAt": "2026-12-18T00:36:56.722Z"
+  "updatedAt": "2026-12-18T01:05:47.264Z"
 }
