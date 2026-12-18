@@ -1,0 +1,23 @@
+{
+  "agent": "projects-more",
+  "status": "working",
+  "current": "Experience timeline + About",
+  "done": [],
+  "next": [
+    "Plan: 1 Experience timeline w/ rail; 2 About w/ photo + draft first-person placeholder; 3 Ile card + More projects; 4 AutoStyler study+diagram; 5 EasyDev study+diagram+testRun"
+  ],
+  "blockers": [
+    "Case-study template comes from case-studies; AutoStyler/Ile images wait on Michal approving the contact sheet"
+  ],
+  "links": [
+    {
+      "label": "About",
+      "href": "/#about"
+    },
+    {
+      "label": "Experience",
+      "href": "/#experience"
+    }
+  ],
+  "updatedAt": "2026-12-18T00:14:13.130Z"
+}
