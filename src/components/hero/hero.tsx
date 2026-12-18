@@ -10,9 +10,12 @@ import { Suspense } from "react";
 import { buttonClasses } from "@/components/ui/button-classes";
 import { featured, profile } from "@/content/profile";
 import { getLatestCommits, getSnapshotCommits, type RepoCommit } from "@/lib/github/commits";
+import { cn } from "@/lib/utils";
 
 import { GitLogCard, type GitLogRow } from "./git-log-card";
 import { HeroSecondaryCta } from "./hero-cta";
+import { HeroHeadline } from "./hero-headline";
+import styles from "./hero.module.css";
 
 const repos = featured.map((f) => f.repo);
 
@@ -38,14 +41,11 @@ export function Hero() {
       />
       <div className="container-page relative pt-36 pb-20 sm:pt-40 lg:pb-28">
         <p className="mb-6 flex w-fit max-w-full items-start gap-2.5 font-mono text-xs leading-relaxed text-fg-muted">
-          <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-accent" />
+          <span aria-hidden className={cn(styles.dot, "mt-[0.55em] size-1.5 shrink-0 rounded-full bg-accent")} />
           <span className="text-balance">{profile.status.text}</span>
         </p>
-        <h1 id="hero-heading" className="max-w-[20ch] text-display text-fg">
-          <span className="block">{headline.line1}</span>
-          {headline.line2 ? <span className="block text-fg-muted">{headline.line2}</span> : null}
-        </h1>
-        <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16">
+        <HeroHeadline line1={headline.line1} line2={headline.line2} className="max-w-[20ch] text-display" />
+        <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16">
           <div>
             <p className="max-w-[52ch] text-fg-muted">{profile.subline.text}</p>
             <div className="mt-8 flex flex-wrap gap-3">

@@ -1,0 +1,83 @@
+/* Hero: headline resolve and the status dot. See hero-headline.tsx for the sequence. */
+
+.toneFg {
+  --final: var(--text);
+}
+.toneMuted {
+  --final: var(--text-muted);
+}
+
+.headline [data-c] {
+  position: relative;
+  color: var(--final);
+}
+
+/* Before JS: dimmed but readable (--text-faint ≥ 4.5:1). Fallback: final colours after 3 s. */
+.headline[data-resolve="pending"] [data-c] {
+  color: var(--text-faint);
+  animation: hero-unpend 1ms linear 3s forwards;
+}
+@keyframes hero-unpend {
+  to {
+    color: var(--final);
+  }
+}
+
+/* Running: not reached yet → dim; scrambling → mono Iris glyph over a transparent real glyph. */
+.headline[data-resolve="running"] [data-c]:not([data-done]) {
+  color: var(--text-faint);
+}
+.headline[data-resolve="running"] [data-c][data-g] {
+  color: transparent;
+}
+.headline[data-resolve="running"] [data-c][data-g]::after {
+  content: attr(data-g);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+/* Reduced motion: the dim text simply fades to its final colour. */
+@media (prefers-reduced-motion: reduce) {
+  .headline [data-c] {
+    transition: color var(--dur-panel) var(--ease-out);
+  }
+}
+
+/* ── status dot: three soft pulses, then it rests ─────────── */
+.dot {
+  position: relative;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  opacity: 0;
+  /* Period = 2 × signature; starts once the headline has resolved. */
+  animation: hero-pulse calc(var(--dur-signature) * 2) var(--ease-out) var(--dur-signature) 3;
+}
+@keyframes hero-pulse {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot::after {
+    animation: none;
+  }
+}
