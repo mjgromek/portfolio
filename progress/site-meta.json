@@ -1,14 +1,15 @@
 {
   "agent": "site-meta",
-  "status": "working",
-  "current": "Footer: verified-build badge, gates tooltip, last-deployed stamp",
-  "done": [],
-  "next": [
-    "sitemap.ts + robots.ts",
-    "icons + manifest"
+  "status": "done",
+  "current": "Footer, sitemap, robots, manifest, icons shipped",
+  "done": [
+    "Footer with verified-build badge, gates tooltip, last-deployed stamp",
+    "sitemap.ts + robots.ts (SITE_URL TODO)",
+    "apple-icon, manifest, icon.svg Iris dot"
   ],
+  "next": [],
   "blockers": [
-    "Domain/base URL deferred (needs Michal login)"
+    "Domain/base URL deferred: set NEXT_PUBLIC_SITE_URL"
   ],
   "links": [
     {
@@ -16,5 +17,5 @@
       "href": "/#contact"
     }
   ],
-  "updatedAt": "2026-12-18T00:53:04.428Z"
+  "updatedAt": "2026-12-18T00:55:07.549Z"
 }
