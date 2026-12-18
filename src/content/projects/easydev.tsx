@@ -17,20 +17,31 @@ export const study: Study = {
     outcome: (
       <>
         <figure className="mt-8 flex flex-col gap-3">
-          <div className="overflow-hidden rounded-xl border border-hairline">
-            <InViewVideo
-              sources={[
-                {
-                  src: "/projects/easydev/hook-tests.webm",
-                  type: "video/webm",
-                },
-                { src: "/projects/easydev/hook-tests.mp4", type: "video/mp4" },
-              ]}
-              poster="/projects/easydev/hook-tests-poster.webp"
-              width={2400}
-              height={1620}
-              label={hookTestsAlt}
-            />
+          {/* Terminal text is small: on narrow screens keep a readable width and let the clip scroll sideways. */}
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Hook test replay (scrolls sideways on small screens)"
+            className="overflow-x-auto rounded-xl border border-hairline"
+          >
+            <div className="min-w-[760px]">
+              <InViewVideo
+                sources={[
+                  {
+                    src: "/projects/easydev/hook-tests.webm",
+                    type: "video/webm",
+                  },
+                  {
+                    src: "/projects/easydev/hook-tests.mp4",
+                    type: "video/mp4",
+                  },
+                ]}
+                poster="/projects/easydev/hook-tests-poster.webp"
+                width={2400}
+                height={1620}
+                label={hookTestsAlt}
+              />
+            </div>
           </div>
           <figcaption className="max-w-[68ch] text-sm text-fg-muted">
             {hookTestsCaption}
