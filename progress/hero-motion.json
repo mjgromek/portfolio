@@ -12,7 +12,8 @@
     "Row previews: real captures for AutoStyler++ and Ile zostaje (9820fca)",
     "Intro moved out of the Hero for mounting first on the page (95be6ab)",
     "Row previews for all five projects (MeterFlow, Hardware Hub, EasyDev added)",
-    "Intro mounted first on the page (lead 5e96732): verified it covers before the nav is inserted; rows carry data-cursor Open/View"
+    "Intro mounted first on the page (lead 5e96732): verified it covers before the nav is inserted",
+    "git-log rows: data-cursor-snap=off on the list (small idle disc only, per lead after 6-git-log-row.png)"
   ],
   "next": [
     "Confirm intro LCP delta ≤150ms on a production build (qa-verifier)"
@@ -24,5 +25,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T01:18:17.461Z"
+  "updatedAt": "2026-12-18T01:21:15.479Z"
 }
