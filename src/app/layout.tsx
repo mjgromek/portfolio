@@ -5,6 +5,7 @@ import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 
 import { CommandPalette } from "@/components/command-palette/command-palette";
+import { CursorFollower } from "@/components/cursor/cursor-follower";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { profile } from "@/content/profile";
 import { SmoothScroll } from "@/lib/motion/lenis-provider";
@@ -36,6 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <CommandPalette />
           </TooltipProvider>
         </SmoothScroll>
+        {/* Desktop fine-pointer only; renders nothing on touch or reduced motion (owner: cursor). */}
+        <CursorFollower />
         <Analytics />
         <SpeedInsights />
       </body>
