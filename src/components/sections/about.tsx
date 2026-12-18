@@ -11,7 +11,7 @@ import { activities, education, isTodo, profile, skills, spokenLanguages } from 
 
 /** First-person draft of profile.summary (same facts, no additions). Shown on dev/previews only until Michał approves. */
 const DRAFT_FIRST_PERSON =
-  "I'm an MSc Computer Science student at TU Delft, graduating in 2028, focused on distributed systems and data management. I work part-time as a full stack developer, building production Python services on PostgreSQL and Azure, with external API integrations and document-processing pipelines. My projects are about systems that stay reliable under real conditions: an agent that diagnoses failing distributed services from logs and metrics, and verification gates that stop AI-generated code from being accepted unchecked.";
+  "I'm an MSc Computer Science student at TU Delft, graduating in 2028, focused on distributed systems and data management. I work part-time as a full stack developer, building production Python services on PostgreSQL and Azure, with external API integrations and document-processing pipelines. My projects are about systems that only claim what they can verify: an energy-metering pipeline that AI agents can query but never change, an LLM code reviewer gated by deterministic checks, and verification gates that stop AI-generated code from being accepted unchecked.";
 
 export function About() {
   return (
