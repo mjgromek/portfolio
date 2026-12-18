@@ -10,7 +10,8 @@ import { useMotionAllowed } from "@/lib/motion/use-reduced-motion";
  * Desktop cursor (PLAN §5 Global). One shape, three states:
  *
  *  1. idle    : a 14 px white disc, `mix-blend-mode: difference`, short lag, velocity stretch.
- *  2. snapped : over a / button / [role=button] it morphs into a rounded rect around the element.
+ *  2. snapped : over a / button / [role=button] it morphs into a rounded rect around the element
+ *               (opt out per element or subtree with data-cursor-snap="off": it stays the idle disc).
  *  3. labelled: over [data-cursor="Label"] it grows into an 88 px Iris disc with a mono label.
  *
  * Technique: the shape is ONE fixed 640x320 layer that only ever moves with `transform`
@@ -192,7 +193,7 @@ function Follower() {
       const labelled = t?.closest<HTMLElement>("[data-cursor]");
       const text = labelled?.dataset.cursor;
       if (labelled && text && text !== "none") return setMode("label", labelled, text);
-      const el = t?.closest<HTMLElement>(INTERACTIVE) ?? null;
+      const el = t?.closest("[data-cursor-snap='off']") ? null : (t?.closest<HTMLElement>(INTERACTIVE) ?? null);
       if (el) {
         const rect = el.getBoundingClientRect();
         if (rect.width + PAD * 2 <= LAYER_W && rect.height + PAD * 2 <= LAYER_H) return setMode("snapped", el);
