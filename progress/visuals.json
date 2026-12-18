@@ -1,21 +1,16 @@
 {
   "agent": "visuals",
   "status": "waiting",
-  "current": "MeterFlow captured; contact sheet updated, waiting for approval",
+  "current": "OG images done; MeterFlow sheet waiting for approval",
   "done": [
-    "AutoStyler crops",
-    "Ile zostaje captures",
-    "MeterFlow dashboard capture",
-    "Media components"
+    "AutoStyler + Ile zostaje captures committed",
+    "Media components",
+    "OG images"
   ],
   "next": [
-    "Hardware Hub captures once the demo is back online",
-    "OG images (home + per case study)",
-    "Wire captures into public/projects after Michał approves the sheet"
+    "MeterFlow wiring after approval"
   ],
-  "blockers": [
-    "Hardware Hub demo returns Railway 404"
-  ],
+  "blockers": [],
   "links": [],
-  "updatedAt": "2026-12-18T00:25:26.502Z"
+  "updatedAt": "2026-12-18T00:54:19.010Z"
 }
