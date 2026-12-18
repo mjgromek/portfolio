@@ -1,22 +1,23 @@
 {
   "agent": "lead",
   "status": "working",
-  "current": "Step 9: GitHub repo + push; then the project lineup diff for Michał",
+  "current": "Coordinating the 7-agent team; profile summary draft awaiting Michał",
   "done": [
-    "Day 1 steps 0-7",
-    "7b: Anchored hero, Iris, headline 1, git-log card",
-    "Team setup: 7 agent definitions, PLAN §5.1/§5.2/§7, NOTES.md",
-    "CI skeleton",
-    "Spawned hero-motion, ripple-grid, contact, visuals, qa-verifier"
+    "Day 1 steps 0-7 + 7b",
+    "Team setup + NOTES.md + CI skeleton",
+    "Repo mjgromek/portfolio public, main pushed, CI green",
+    "Lineup committed (dc6db8a) with verbatim repo facts",
+    "CV PDF committed and served",
+    "All 7 teammates spawned"
   ],
   "next": [
-    "Show Michał the CONTENT.md lineup diff + git-log one-liners",
-    "Spawn case-studies + projects-more after approval",
-    "Step 8: impeccable shape"
+    "Profile summary wording (Michał)",
+    "Step 8: impeccable shape for the home page",
+    "Integrate teammate work; npm run build at end of day",
+    "Relay visuals contact sheet to Michał"
   ],
   "blockers": [
-    "Lineup diff awaiting Michał",
-    "Questions a-d awaiting Michał"
+    "Profile summary wording awaiting Michał"
   ],
   "links": [
     {
@@ -26,7 +27,11 @@
     {
       "label": "Progress",
       "href": "/progress"
+    },
+    {
+      "label": "Repo",
+      "href": "https://github.com/mjgromek/portfolio"
     }
   ],
-  "updatedAt": "2026-12-18T00:00:31.523Z"
+  "updatedAt": "2026-12-18T00:18:24.014Z"
 }
