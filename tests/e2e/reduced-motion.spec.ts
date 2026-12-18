@@ -16,7 +16,9 @@ test("hero text is visible immediately with no intro overlay", async ({ page }) 
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toBeVisible();
   await expect(h1).toHaveCSS("opacity", "1");
-  await expect(page.locator('[data-preloader], [data-intro], [aria-label="Loading"]')).toHaveCount(0);
+  // The overlay is `#intro[data-intro="play|exit|skip"]`; the gate script must never set the attribute.
+  await expect(page.locator("#intro[data-intro]")).toHaveCount(0);
+  expect(await page.evaluate(() => sessionStorage.getItem("intro-seen"))).toBeNull();
 });
 
 test("no running CSS animations loop forever on home", async ({ page }) => {

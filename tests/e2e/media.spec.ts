@@ -2,7 +2,7 @@ import { expect, test } from "../support/fixtures";
 import { ALLOWED_EXTERNAL_MEDIA, ROUTES } from "../support/routes";
 
 /** Pages to scan: the static routes plus case studies once they exist. */
-const PAGES = [...ROUTES, "/work/meterflow"];
+const PAGES = [...ROUTES, "/work/meterflow", "/work/easydev"];
 
 const ALLOWED_PATH = /^\/(projects|images)\//;
 const SENSITIVE = [/\bsk_(live|test)_[A-Za-z0-9]+/, /\bre_[A-Za-z0-9]{16,}/, /\bghp_[A-Za-z0-9]{20,}/, /\bgithub_pat_[A-Za-z0-9_]{20,}/, /\bs\d{7}\b/i /* TU Delft student id */];
@@ -51,6 +51,7 @@ for (const route of PAGES) {
 
     test("videos are muted, have a poster, and pause off-screen", async ({ page }) => {
       const videos = page.locator("video");
+      await videos.first().waitFor({ state: "attached", timeout: 5_000 }).catch(() => {});
       const n = await videos.count();
       test.skip(n === 0, "no videos on this page");
       for (let i = 0; i < n; i++) {
@@ -73,18 +74,77 @@ for (const route of PAGES) {
   });
 }
 
+test.describe("easydev hook-tests clip", () => {
+  const VIDEO = "video";
+
+  test.beforeEach(async ({ page }) => {
+    const res = await page.goto("/work/easydev");
+    test.skip(res?.status() === 404, "/work/easydev not built yet");
+    // The clip renders its poster first and swaps in <video> after hydration.
+    await page.locator(VIDEO).first().waitFor({ state: "attached", timeout: 8_000 }).catch(() => {});
+    test.skip((await page.locator(VIDEO).count()) === 0, "no clip on the page");
+  });
+
+  test("plays once when in view, does not loop, pauses off-screen, never shifts the layout", async ({ page }) => {
+    const video = page.locator(VIDEO).first();
+    await expect(video).not.toHaveAttribute("loop", /.*/);
+    await video.scrollIntoViewIfNeeded();
+    const boxBefore = await video.boundingBox();
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime > 0 && !v.paused), { timeout: 15_000 }).toBe(true);
+    const boxPlaying = await video.boundingBox();
+    expect(Math.round(boxPlaying!.height)).toBe(Math.round(boxBefore!.height));
+    expect(Math.round(boxPlaying!.width)).toBe(Math.round(boxBefore!.width));
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  });
+
+  test("layout shift while the clip loads and plays is ~0", async ({ page }) => {
+    await page.evaluate(() => {
+      const w = window as unknown as { __cls: number };
+      w.__cls = 0;
+      new PerformanceObserver((l) => {
+        for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) w.__cls += e.value;
+      }).observe({ type: "layout-shift", buffered: false });
+    });
+    await page.locator(VIDEO).first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(2_500); // observation window, not a sync wait: nothing to await on a shift that must not happen
+    expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.01);
+  });
+
+  test("the sideways-scroll box is keyboard focusable and scrollable, with no page overflow", async ({ page }, info) => {
+    test.skip(info.project.use.viewport!.width > 500, "the scroll box only overflows on narrow screens");
+    const box = page.locator("div.overflow-x-auto").filter({ has: page.locator(VIDEO) });
+    await box.scrollIntoViewIfNeeded();
+    await expect(box).toHaveAttribute("tabindex", "0");
+    expect(await box.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    await box.focus();
+    await expect(box).toBeFocused();
+    // Keyboard scrolling is animated and engine-dependent: press until it moves.
+    await expect
+      .poll(async () => {
+        await page.keyboard.press("ArrowRight");
+        return box.evaluate((el) => el.scrollLeft);
+      }, { timeout: 8_000 })
+      .toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
+  test("scroll box has an accessible name or is labelled by the figure", async ({ page }, info) => {
+    test.skip(info.project.use.viewport!.width > 500, "narrow screens only");
+    const box = page.locator("div.overflow-x-auto").filter({ has: page.locator(VIDEO) });
+    const named = await box.evaluate((el) => !!(el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || el.getAttribute("role")));
+    expect(named, "a focusable scroll region needs a name/role (axe scrollable-region-focusable + labelling)").toBe(true);
+  });
+});
+
 test.describe("media under reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
-  test("videos do not autoplay and show the poster", async ({ page }) => {
-    const res = await page.goto("/work/meterflow");
+  test("the easydev clip is replaced by its poster image and nothing autoplays", async ({ page }) => {
+    const res = await page.goto("/work/easydev");
     test.skip(res?.status() === 404, "case study not built yet");
     await page.waitForLoadState("networkidle");
-    const videos = page.locator("video");
-    const n = await videos.count();
-    test.skip(n === 0, "no videos on this page");
-    for (let i = 0; i < n; i++) {
-      await videos.nth(i).scrollIntoViewIfNeeded();
-      expect(await videos.nth(i).evaluate((el: HTMLVideoElement) => el.paused || el.currentTime === 0)).toBe(true);
-    }
+    await expect(page.locator("video")).toHaveCount(0);
+    await expect(page.locator('img[src*="hook-tests-poster"], img[src*="hook-tests-poster"]').first()).toBeAttached();
   });
 });
