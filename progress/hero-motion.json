@@ -1,18 +1,19 @@
 {
   "agent": "hero-motion",
   "status": "working",
-  "current": "git-log card: meta line + row preview",
+  "current": "First-visit intro",
   "done": [
     "Floating pill nav: compact on scroll (transform/opacity only), hover/focus expand, ⌘K → openPalette, mobile sheet; checked 375/768/1440, reduced motion, keyboard",
-    "Hero: SSR two-tone headline resolve (mono Iris glyph front, ≤750ms, CLS 0, no-JS/slow-JS fallbacks), status dot 3 pulses; fixed 375px hero overflow"
+    "Hero: SSR two-tone headline resolve (mono Iris glyph front, ≤750ms, CLS 0, no-JS/slow-JS fallbacks), status dot 3 pulses; fixed 375px hero overflow",
+    "git-log card: meta reads \"latest <sha>\", hover/focus row preview at lg+ (labelled TODO(visuals) placeholder until captures are approved), stagger only under intro or on replay"
   ],
   "next": [
-    "(3) git-log card: meta reads \"latest <sha> · <date>\", link list, one-shot stagger + replay, focus/hover preview with labelled placeholder",
     "(4) first-visit intro ≤1.2s, sessionStorage, skippable, off under reduced motion, LCP-checked",
     "(5) cursor follower: pointer:fine only, gsap.quickTo, hidden over inputs/text"
   ],
   "blockers": [
-    "Lead: scrollToId double-applies the nav offset with Lenis (lands 176px below top, not 88)"
+    "Lead: scrollToId double-applies the nav offset with Lenis (lands 176px below top, not 88)",
+    "Visuals: approved screenshots for hero/previews.ts"
   ],
   "links": [
     {
@@ -20,5 +21,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T00:35:12.314Z"
+  "updatedAt": "2026-12-18T00:46:05.818Z"
 }
