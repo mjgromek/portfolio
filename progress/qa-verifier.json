@@ -1,0 +1,21 @@
+{
+  "agent": "qa-verifier",
+  "status": "working",
+  "current": "Playwright config + smoke/a11y/reduced-motion specs",
+  "done": [],
+  "next": [
+    "1 playwright.config.ts: chromium+webkit, 375/768/1440, reduced-motion project, reuse :3000",
+    "2 smoke/a11y/reduced-motion specs; skip-until-built specs for ripple/contact/cmdk/visual",
+    "3 ci.yml: Playwright vs next start + impeccable detect",
+    "4 lighthouserc.json for / and /work/meterflow once built",
+    "5 continuous checks and defect reports to owners"
+  ],
+  "blockers": [],
+  "links": [
+    {
+      "label": "Progress",
+      "href": "/progress"
+    }
+  ],
+  "updatedAt": "2026-12-18T00:00:33.551Z"
+}
