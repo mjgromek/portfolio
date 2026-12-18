@@ -8,12 +8,14 @@
  * - first visit in this tab session only (sessionStorage), never under reduced motion;
  * - any key, click, wheel or touch skips it (fast exit);
  * - it fires the "intro:done" event as it starts leaving, which starts the hero resolve.
- * Without JS (or on a client-side navigation back home) the overlay stays display: none.
+ * Without JS (or on a client-side navigation back home, where the script isn't rendered at all)
+ * the overlay stays display: none.
  * The hero is never hidden or delayed: it paints under the overlay, so LCP doesn't move.
  */
 
 import { profile } from "@/content/profile";
 
+import { FirstLoadScript } from "./first-load-script";
 import { INTRO_DONE_EVENT } from "./intro-gate";
 import styles from "./intro.module.css";
 
@@ -45,7 +47,7 @@ export function Intro() {
           <span className={styles.count} /> / {String(letters.length).padStart(2, "0")}
         </p>
       </div>
-      <script dangerouslySetInnerHTML={{ __html: script }} />
+      <FirstLoadScript html={script} />
     </>
   );
 }
