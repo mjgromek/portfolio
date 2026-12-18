@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 export default function WorkPage({ params }: PageProps<"/work/[slug]">) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<div aria-hidden="true" className="min-h-svh" />}>
       <StudyBody params={params} />
     </Suspense>
   );

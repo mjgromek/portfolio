@@ -62,6 +62,7 @@ async function WorkCard({ slug }: { slug: ProjectSlug }) {
           <h3 className="text-2xl leading-tight font-medium tracking-tight text-fg">
             <Link
               href={`/work/${slug}`}
+              data-cursor="Open"
               className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-3 focus-visible:after:outline-accent"
             >
               {p.title}
