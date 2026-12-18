@@ -3,8 +3,8 @@
  * Four large cards for the case studies, in `projectOrder`, each with its real capture in a light
  * browser frame (from `study.media.card ?? study.media.hero`; a labelled placeholder until visuals
  * delivers an approved capture: never a fake UI).
- * Hover (hover:hover + pointer:fine only) and keyboard focus: the border brightens to ~16% white, the image zooms 1.02
- * inside the frame and the arrow nudges 3px. No glow, no coloured ring (the cursor carries the emphasis).
+ * Hover (hover:hover + pointer:fine only) and keyboard focus: see bento.css (image zooms out 1.06 → 1, siblings
+ * recede), plus a 16% white border and a 3px arrow nudge here. No glow, no coloured ring (the cursor carries it).
  * Card → study: shared <ViewTransition> names (components/case-study/names.ts) morph media and title.
  *
  * SLOTS (projects-more): the "Also built" card (<ProjectCardSmall>) and <MoreProjects> sit below the grid.
@@ -16,11 +16,18 @@ import { ViewTransition } from "react";
 
 import { loadStudy, vtName } from "@/components/case-study";
 import "@/components/case-study/transitions.css";
+import "./bento.css";
 import { BrowserFrame } from "@/components/media";
 import { MediaPlaceholder } from "@/components/case-study/media-placeholder";
 import { Section } from "@/components/ui/section";
 import { Tag } from "@/components/ui/tag";
-import { profile, projectCards, projectOrder, projects, type ProjectSlug } from "@/content/profile";
+import {
+  profile,
+  projectCards,
+  projectOrder,
+  projects,
+  type ProjectSlug,
+} from "@/content/profile";
 
 import { MoreProjects } from "./more-projects";
 import { ProjectCardSmall } from "./project-card-small";
@@ -41,10 +48,14 @@ async function WorkCard({ slug }: { slug: ProjectSlug }) {
                 width={img.width}
                 height={img.height}
                 sizes="(min-width: 1024px) 560px, 100vw"
-                className={`h-full w-full object-cover object-top transition-transform duration-(--dur-panel) ease-(--ease-out) [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.02] group-has-[a:focus-visible]:scale-[1.02]`}
+                className="bento-img h-full w-full object-cover object-top"
               />
             ) : (
-              <MediaPlaceholder note={`capture of ${p.short} (visuals, awaiting approved contact sheet)`} aspect="16 / 10" className="h-full border-0" />
+              <MediaPlaceholder
+                note={`capture of ${p.short} (visuals, awaiting approved contact sheet)`}
+                aspect="16 / 10"
+                className="h-full border-0"
+              />
             )}
           </div>
         </BrowserFrame>
@@ -82,7 +93,10 @@ async function WorkCard({ slug }: { slug: ProjectSlug }) {
               →
             </span>
           </span>
-          <a href={p.repo} className="text-fg-muted underline decoration-hairline underline-offset-4 hover:text-fg hover:decoration-fg">
+          <a
+            href={p.repo}
+            className="text-fg-muted underline decoration-hairline underline-offset-4 hover:text-fg hover:decoration-fg"
+          >
             Source on GitHub<span className="sr-only">: {p.title}</span>
           </a>
         </div>
@@ -97,27 +111,29 @@ export function SelectedWork() {
       <p className="mb-12 max-w-[62ch] text-fg-muted" data-reveal>
         {profile.throughLine.text}
       </p>
-      <ul className="grid gap-5 lg:grid-cols-2">
-        {projectOrder.map((slug) => (
-          <li key={slug} data-reveal>
-            <WorkCard slug={slug} />
-          </li>
+      <div className="bento">
+        <ul className="grid gap-5 lg:grid-cols-2">
+          {projectOrder.map((slug) => (
+            <li key={slug} data-reveal className="bento-card">
+              <WorkCard slug={slug} />
+            </li>
+          ))}
+        </ul>
+        {/* ── projects-more slots ── */}
+        {projectCards.map((card) => (
+          <div key={card.slug} className="bento-card mt-5" data-reveal>
+            <ProjectCardSmall
+              card={card}
+              image={{
+                src: "/projects/ile-zostaje/en.webp",
+                alt: "Ile zostaje calculator in English with a gross amount entered and the breakdown shown",
+                width: 2880,
+                height: 2192,
+              }}
+            />
+          </div>
         ))}
-      </ul>
-      {/* ── projects-more slots ── */}
-      {projectCards.map((card) => (
-        <div key={card.slug} className="mt-5" data-reveal>
-          <ProjectCardSmall
-            card={card}
-            image={{
-              src: "/projects/ile-zostaje/en.webp",
-              alt: "Ile zostaje calculator in English with a gross amount entered and the breakdown shown",
-              width: 2880,
-              height: 2192,
-            }}
-          />
-        </div>
-      ))}
+      </div>
       <MoreProjects className="mt-12" />
     </Section>
   );
