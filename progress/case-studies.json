@@ -1,29 +1,24 @@
 {
   "agent": "case-studies",
   "status": "working",
-  "current": "Waiting on captures; polish",
+  "current": "Card to study morph does not run on the production build (only the root fade)",
   "done": [
-    "Case-study template + registry (loadStudy)",
-    "Selected Work bento with browser frames, hover zoom + glow, projects-more slots",
-    "MeterFlow + Hardware Hub content and DrawSVG diagrams",
-    "ViewTransition card to study, reduced-motion swap, focus to h1"
+    "Template, bento, MeterFlow + Hardware Hub studies and diagrams, captures wired, quiet hover v2",
+    "Fix committed 05b0c78 (no Suspense, instant=false); NOT yet verified on prod"
   ],
   "next": [
-    "Wire real captures when visuals delivers approved ones",
-    "Keyboard-only pass and 768 width check"
+    "qa: rebuild at/after 05b0c78 and run /private/tmp/claude-501/s/971090541125/scratchpad/vt.mjs against next start -p 3100: expect ::view-transition-group(work-<slug>-media|title) at transition.ready",
+    "If still missing: inspect the prefetched shell of /work/meterflow (is the h1 in the static HTML?); try making the study a static shell with generateStaticParams plus use cache, or move the ViewTransition into the layout",
+    "Dev repro: click the card a 2nd time after one visit (cached) and the morph runs, so names and markup are right; the problem is the first, uncached commit"
   ],
   "blockers": [
-    "Real captures wait on visuals + Michal approving the contact sheet"
+    "Cannot run next build (lead/qa only)"
   ],
   "links": [
     {
       "label": "MeterFlow",
       "href": "/work/meterflow"
-    },
-    {
-      "label": "Hardware Hub",
-      "href": "/work/hardware-hub"
     }
   ],
-  "updatedAt": "2026-12-18T00:30:47.431Z"
+  "updatedAt": "2026-12-18T01:38:04.160Z"
 }
