@@ -1,21 +1,28 @@
 {
   "agent": "ripple-grid",
   "status": "working",
-  "current": "GitHub data layer: contribution calendar + latest commits",
-  "done": [],
+  "current": "useRipple for buttons and cards",
+  "done": [
+    "GitHub data layer: calendar (GraphQL, 6 h remote cache, real snapshot) + hardened commits.ts + refresh-snapshots.mjs",
+    "Contribution grid: ARIA grid, roving tabindex, tooltip, CountUp, 53w desktop / 20w mobile",
+    "Wave: canvas renderer, 60 fps under 4x CPU throttle (DOM renderers measured and rejected), interruptible, reduced motion",
+    "Seasons + ?season= preview; grid:checkin from today"
+  ],
   "next": [
-    "Plan 1/5: lib/github: GraphQL calendar (use cache: remote, 6 h) + typed model + real snapshot; harden commits.ts per-repo fallback + gh-api refresh script",
-    "Plan 2/5: grid: 53x7 desktop / last 20 weeks mobile, role=grid roving tabindex, instant mono tooltip, CountUp total",
-    "Plan 3/5: wave: manual hypot delays capped ~700 ms, interruptible, will-change only during wave, grid:checkin from today",
-    "Plan 4/5: seasons.ts palettes + ?season= preview + legend label",
-    "Plan 5/5: useRipple (pointer origin, keyboard centre, press 0.97, reduced motion), then 4x throttle trace + 375/768/1440 + review-animations"
+    "useRipple (pointer origin, keyboard centre, press 0.97, reduced motion)",
+    "review-animations pass",
+    "Birthday date for the birthday palette (TODO michal)"
   ],
   "blockers": [],
   "links": [
     {
       "label": "Activity",
       "href": "/#activity"
+    },
+    {
+      "label": "Halloween preview",
+      "href": "/?season=halloween#activity"
     }
   ],
-  "updatedAt": "2026-12-18T00:00:39.612Z"
+  "updatedAt": "2026-12-18T01:08:34.558Z"
 }
