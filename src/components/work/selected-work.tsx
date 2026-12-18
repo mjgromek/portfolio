@@ -3,8 +3,8 @@
  * Four large cards for the case studies, in `projectOrder`, each with its real capture in a light
  * browser frame (from `study.media.card ?? study.media.hero`; a labelled placeholder until visuals
  * delivers an approved capture: never a fake UI).
- * Hover (hover:hover + pointer:fine only): the image zooms slightly inside the frame and a soft Iris glow
- * fades in: transform and opacity only, both reverse cleanly.
+ * Hover (hover:hover + pointer:fine only) and keyboard focus: the border brightens to ~16% white, the image zooms 1.02
+ * inside the frame and the arrow nudges 3px. No glow, no coloured ring (the cursor carries the emphasis).
  * Card → study: shared <ViewTransition> names (components/case-study/names.ts) morph media and title.
  *
  * SLOTS (projects-more): the "Also built" card (<ProjectCardSmall>) and <MoreProjects> sit below the grid.
@@ -30,12 +30,7 @@ async function WorkCard({ slug }: { slug: ProjectSlug }) {
   const study = await loadStudy(slug);
   const img = study.media?.card ?? study.media?.hero;
   return (
-    <article className="group edge-highlight relative flex h-full flex-col gap-5 rounded-card border border-hairline bg-surface-1 p-4 sm:p-5">
-      {/* Iris glow: a static shadow whose opacity fades in on hover. */}
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute -inset-px rounded-card opacity-0 shadow-[0_0_64px_-12px_var(--accent)] ring-1 ring-accent/30 transition-opacity duration-(--dur-base) ease-(--ease-out) [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100`}
-      />
+    <article className="group edge-highlight relative flex h-full flex-col gap-5 rounded-card border border-hairline bg-surface-1 p-4 transition-colors duration-(--dur-fast) ease-(--ease-out) has-[a:focus-visible]:border-white/[0.16] sm:p-5 [@media(hover:hover)_and_(pointer:fine)]:hover:border-white/[0.16]">
       <ViewTransition name={vtName.media(slug)} share="morph" default="none">
         <BrowserFrame>
           <div className="aspect-[16/10] overflow-hidden">
@@ -82,7 +77,10 @@ async function WorkCard({ slug }: { slug: ProjectSlug }) {
         ) : null}
         <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm">
           <span aria-hidden="true" className="font-mono text-xs text-accent">
-            Case study →
+            Case study{" "}
+            <span className="inline-block transition-transform duration-(--dur-fast) ease-(--ease-out) [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-[3px] group-has-[a:focus-visible]:translate-x-[3px]">
+              →
+            </span>
           </span>
           <a href={p.repo} className="text-fg-muted underline decoration-hairline underline-offset-4 hover:text-fg hover:decoration-fg">
             Source on GitHub<span className="sr-only">: {p.title}</span>
