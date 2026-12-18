@@ -1,18 +1,22 @@
 {
   "agent": "visuals",
-  "status": "working",
-  "current": "AutoStyler++ repo screenshots: select, crop/redact student IDs",
-  "done": [],
+  "status": "waiting",
+  "current": "Contact sheet ready at ~/dev/_captures/contact-sheet.png; waiting for approval",
+  "done": [
+    "AutoStyler++ crops (verified)",
+    "Ile zostaje PL/EN + 8s recording + poster",
+    "Media components committed"
+  ],
   "next": [
-    "1 AutoStyler crops, verified by eye",
-    "2 Hardware Hub demo captures 1440@2x (read-only)",
-    "3 Ile zostaje PL/EN + 6-8s gross-net recording",
-    "4 Contact sheet ~/dev/_captures/contact-sheet.png",
-    "5 Media components: BrowserFrame, InViewVideo, ZoomGallery; then OG images"
+    "Hardware Hub captures once the demo is back online",
+    "OG images (home + per case study)",
+    "Wire captures into public/projects after Michał approves the sheet"
   ],
   "blockers": [
-    "MeterFlow captures wait on Michał (.NET 11 SDK)"
+    "Hardware Hub demo returns Railway 404 Application not found",
+    "MeterFlow waits on Michał (.NET 11 SDK)",
+    "No H.264 encoder available, so MP4 not produced (WebM VP9 only)"
   ],
   "links": [],
-  "updatedAt": "2026-12-18T00:00:31.455Z"
+  "updatedAt": "2026-12-18T00:16:24.653Z"
 }
