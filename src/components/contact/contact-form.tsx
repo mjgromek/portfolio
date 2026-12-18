@@ -22,7 +22,8 @@ import { submitContact } from "./actions";
 import { BookCall } from "./book-call";
 import { CopyEmailButton } from "./copy-email-button";
 import { IntentSlider } from "./intent-slider";
-import { INTENT_META, type ContactInput } from "./schema";
+import { INTENT_META } from "./intent-meta";
+import type { ContactInput } from "./schema";
 
 type Errors = Partial<Record<keyof ContactInput, string>>;
 

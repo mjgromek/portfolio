@@ -5,35 +5,11 @@
 
 import { z } from "zod";
 
-import { CONTACT_INTENTS, type ContactIntent } from "@/lib/analytics";
+import { CONTACT_INTENTS } from "@/lib/analytics";
 
-export const INTENT_META: Record<
-  ContactIntent,
-  { label: string; submit: string; tag: string; hasCompany: boolean; hasTimeline: boolean }
-> = {
-  hi: { label: "Just saying hi", submit: "Say hi", tag: "Hi", hasCompany: false, hasTimeline: false },
-  internship: {
-    label: "Internship",
-    submit: "Send internship note",
-    tag: "Internship",
-    hasCompany: true,
-    hasTimeline: false,
-  },
-  "full-time": {
-    label: "Full-time role",
-    submit: "Send role details",
-    tag: "Full-time",
-    hasCompany: true,
-    hasTimeline: false,
-  },
-  freelance: {
-    label: "Freelance project",
-    submit: "Send project brief",
-    tag: "Freelance",
-    hasCompany: false,
-    hasTimeline: true,
-  },
-};
+import { INTENT_META } from "./intent-meta";
+
+export { INTENT_META };
 
 /** Submissions faster than this are rejected as bots (PLAN.md §4.5). */
 export const MIN_FILL_MS = 3000;

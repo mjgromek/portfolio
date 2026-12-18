@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { CONTACT_INTENTS, type ContactIntent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
-import { INTENT_META } from "./schema";
+import { INTENT_META } from "./intent-meta";
 import "./intent-slider.css";
 
 const MAX_DOTS = 24;
