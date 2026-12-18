@@ -1,0 +1,170 @@
+/*
+ * Floating pill nav. Compacting never animates width. The pill's surface is three opaque pieces:
+ * two rounded caps that slide inwards (translate) and a cap-less middle that narrows with scaleX
+ * (it has no corners to distort, and its hairlines are horizontal, so scaleX leaves them crisp).
+ * The name and the ⌘K group ride with the caps; the links fade out. nav.tsx measures
+ * --nav-shift (how far each cap moves) and --nav-scale (the middle's compact scaleX).
+ *
+ *   expanded  ( name | Work About Contact CV | ⌘K )
+ *   compact         ( name | ⌘K )
+ *
+ * Same duration and easing on translate and scale, so the caps and the middle's edges stay glued.
+ */
+
+.nav {
+  --nav-shift: 0px;
+  --nav-scale: 1;
+  --nav-cap: 22px;
+  --nav-border: color-mix(in srgb, var(--surface-1), white 8%);
+  position: relative;
+  isolation: isolate;
+}
+
+.surface {
+  position: absolute;
+  inset-block: 0;
+  z-index: -1;
+  background: var(--surface-1);
+  border-block: 1px solid var(--nav-border);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06);
+}
+/* Caps overlap the middle by 2 px so no seam shows at fractional positions. */
+.capStart {
+  left: 0;
+  width: calc(var(--nav-cap) + 2px);
+  border-left: 1px solid var(--nav-border);
+  border-radius: 999px 0 0 999px;
+}
+.capEnd {
+  right: 0;
+  width: calc(var(--nav-cap) + 2px);
+  border-right: 1px solid var(--nav-border);
+  border-radius: 0 999px 999px 0;
+}
+.middle {
+  left: var(--nav-cap);
+  right: var(--nav-cap);
+  transition: scale var(--dur-base) var(--ease-out);
+}
+
+.start,
+.end {
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+/* Links come back a beat after the ends start moving apart, so they never sit under the name. */
+.links {
+  transition: opacity var(--dur-fast) var(--ease-out) 60ms;
+}
+
+/* ── compact ─────────────────────────────────────────────── */
+.nav[data-compact] {
+  pointer-events: none;
+}
+.nav[data-compact] .start {
+  translate: var(--nav-shift) 0;
+  pointer-events: auto;
+}
+.nav[data-compact] .end {
+  translate: calc(var(--nav-shift) * -1) 0;
+  pointer-events: auto;
+}
+.nav[data-compact] .middle {
+  scale: var(--nav-scale) 1;
+}
+.nav[data-compact] .links {
+  opacity: 0;
+  transition-duration: var(--dur-press);
+  transition-delay: 0s;
+}
+
+/* Hovering the compact pill (mouse only) or tabbing into it opens it back up. */
+@media (hover: hover) and (pointer: fine) {
+  .nav[data-compact]:hover {
+    pointer-events: auto;
+  }
+  .nav[data-compact]:hover .start,
+  .nav[data-compact]:hover .end {
+    translate: 0 0;
+  }
+  .nav[data-compact]:hover .middle {
+    scale: 1;
+  }
+  .nav[data-compact]:hover .links {
+    opacity: 1;
+    transition-duration: var(--dur-fast);
+    transition-delay: 60ms;
+  }
+}
+.nav[data-compact]:focus-within {
+  pointer-events: auto;
+}
+.nav[data-compact]:focus-within .start,
+.nav[data-compact]:focus-within .end {
+  translate: 0 0;
+}
+.nav[data-compact]:focus-within .middle {
+  scale: 1;
+}
+.nav[data-compact]:focus-within .links {
+  opacity: 1;
+}
+/* Keyboard-initiated: the links must be there the moment focus lands, so expanding is instant. */
+.nav[data-compact]:focus-within :is(.start, .end, .middle, .links) {
+  transition: none;
+}
+
+/* ── mobile sheet ────────────────────────────────────────── */
+.overlay[data-state="open"] {
+  animation: nav-fade-in var(--dur-base) var(--ease-out);
+}
+.overlay[data-state="closed"] {
+  animation: nav-fade-out 160ms var(--ease-out);
+}
+.sheet {
+  transform-origin: top center;
+}
+.sheet[data-state="open"] {
+  animation: nav-sheet-in var(--dur-panel) var(--ease-drawer);
+}
+.sheet[data-state="closed"] {
+  animation: nav-sheet-out var(--dur-base) var(--ease-out);
+}
+
+@keyframes nav-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nav-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes nav-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+}
+@keyframes nav-sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start,
+  .end,
+  .middle,
+  .links {
+    transition: none;
+  }
+  .sheet[data-state="open"] {
+    animation: nav-fade-in 160ms ease;
+  }
+  .sheet[data-state="closed"] {
+    animation: nav-fade-out 120ms ease;
+  }
+}
