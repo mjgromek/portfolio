@@ -1,0 +1,18 @@
+{
+  "agent": "cursor",
+  "status": "working",
+  "current": "Cursor follower",
+  "done": [],
+  "next": [
+    "Mount request to lead",
+    "review-animations pass"
+  ],
+  "blockers": [],
+  "links": [
+    {
+      "label": "Home",
+      "href": "/"
+    }
+  ],
+  "updatedAt": "2026-12-18T00:51:58.012Z"
+}
