@@ -1,0 +1,13 @@
+{
+  "agent": "captures-local",
+  "status": "working",
+  "current": "Hardware Hub local run + captures",
+  "done": [],
+  "next": [
+    "EasyDev hook-test terminal recording",
+    "Contact sheet for Michal"
+  ],
+  "blockers": [],
+  "links": [],
+  "updatedAt": "2026-12-18T00:51:56.697Z"
+}
