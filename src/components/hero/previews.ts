@@ -8,17 +8,32 @@ import type { FeaturedSlug } from "@/content/profile";
  */
 export type RowPreviewImage = { src: string; alt: string; width: number; height: number };
 
-/** Alt text is visuals' (the same captures as in the case study / Selected Work). */
+/** Alt text matches the case studies / Selected Work where they use the same capture. */
 export const rowPreviews: Record<FeaturedSlug, RowPreviewImage | null> = {
-  meterflow: null,
-  "hardware-hub": null,
+  meterflow: {
+    src: "/projects/meterflow/dashboard.webp",
+    alt: "MeterFlow dashboard: consumption per quarter hour for one simulated meter, with missing and rejected readings marked, and a data-quality table",
+    width: 2880,
+    height: 1800,
+  },
+  "hardware-hub": {
+    src: "/projects/hardware-hub/inventory.webp",
+    alt: "Hardware Hub inventory: a searchable hardware list with status filters, each item marked Available, Rented, In Repair or In Review",
+    width: 2880,
+    height: 1800,
+  },
   autostyler: {
     src: "/projects/autostyler/mechanical-dashboard.webp",
     alt: "TA dashboard, Mechanical view",
     width: 1177,
     height: 884,
   },
-  easydev: null,
+  easydev: {
+    src: "/projects/easydev/hook-tests-poster.webp",
+    alt: "Terminal output of the EasyDev hook test suite: 28 cases, each marked PASS, ending with '28 passed, 0 failed'. REFUSED and FAIL rows are the cases the hooks are meant to refuse or fail on.",
+    width: 2400,
+    height: 1620,
+  },
   "ile-zostaje": {
     src: "/projects/ile-zostaje/en.webp",
     alt: "Ile zostaje calculator in English with a gross amount entered and the breakdown shown",
