@@ -23,27 +23,30 @@
 .surface {
   position: absolute;
   inset-block: 0;
-  z-index: -1;
+  z-index: -2;
   background: var(--surface-1);
-  border-block: 1px solid var(--nav-border);
+  border: 1px solid var(--nav-border);
   box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.06);
 }
-/* Caps overlap the middle by 2 px so no seam shows at fractional positions. */
+/*
+ * Caps are full pills' ends with a full border; they overlap the middle by 2 px and sit under it,
+ * so the middle hides their inner edge (and any seam at fractional positions).
+ */
 .capStart {
   left: 0;
   width: calc(var(--nav-cap) + 2px);
-  border-left: 1px solid var(--nav-border);
   border-radius: 999px 0 0 999px;
 }
 .capEnd {
   right: 0;
   width: calc(var(--nav-cap) + 2px);
-  border-right: 1px solid var(--nav-border);
   border-radius: 0 999px 999px 0;
 }
 .middle {
+  z-index: -1;
   left: var(--nav-cap);
   right: var(--nav-cap);
+  border-inline-width: 0;
   transition: scale var(--dur-base) var(--ease-out);
 }
 
