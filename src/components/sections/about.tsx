@@ -34,7 +34,6 @@ export function About() {
           <p data-reveal className="max-w-[62ch] text-lg leading-relaxed text-fg">
             {profile.summary.text}
           </p>
-          <Todo note="Michał to approve the About wording (first-person draft pending)" className="-mt-8 self-start" />
 
           <div data-reveal className="flex flex-col gap-4">
             <h3 className="label-mono">Education</h3>
