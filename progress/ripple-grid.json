@@ -1,7 +1,7 @@
 {
   "agent": "ripple-grid",
   "status": "done",
-  "current": "All five deliverables done; available for follow-ups",
+  "current": "All deliverables done; review-animations pass applied (eaf7241); available for follow-ups",
   "done": [
     "GitHub data layer: calendar (GraphQL, 6 h remote cache, real snapshot) + hardened commits.ts + refresh-snapshot.mjs",
     "Contribution grid: ARIA grid, roving tabindex, tooltip, CountUp, 53w desktop / 20w mobile",
@@ -11,12 +11,10 @@
     "review-animations pass: touch taps, scale(0.1) start, no CountUp reflow, OKLAB season ramps"
   ],
   "next": [
-    "Lead: npm script github:snapshot -> node src/lib/github/refresh-snapshot.mjs",
-    "Lead: consider motion-safe:active:scale-[0.97] in buttonClasses (reduced motion = colour press only)",
     "case-studies: project cards can use useRipple + rippleHostClasses"
   ],
   "blockers": [
-    "TODO(michal): birthday date (MM-DD) for the birthday palette; preview with ?season=birthday"
+    "TODO(michal): birthday date (MM-DD) for the birthday palette (lead is asking); preview with ?season=birthday"
   ],
   "links": [
     {
@@ -32,5 +30,5 @@
       "href": "/?wave-speed=0.1#activity"
     }
   ],
-  "updatedAt": "2026-12-18T01:20:24.883Z"
+  "updatedAt": "2026-12-18T01:23:49.032Z"
 }
