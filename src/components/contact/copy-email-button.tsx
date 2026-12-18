@@ -17,6 +17,7 @@ export function CopyEmailButton({ from = "contact" }: { from?: "hero" | "contact
   return (
     <Button
       variant="primary"
+      data-cursor="Copy"
       onClick={async () => {
         const ok = await copyEmail(from);
         if (!ok) return;

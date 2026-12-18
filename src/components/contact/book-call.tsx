@@ -64,6 +64,7 @@ export function BookCall({
   return (
     <button
       type="button"
+      data-cursor="Book"
       onPointerEnter={preload}
       onFocus={preload}
       onClick={async () => {
