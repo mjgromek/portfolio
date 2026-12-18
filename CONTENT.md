@@ -15,7 +15,7 @@ Michał: edit this file freely. It's the one place to change what the site says 
 - **Phone:** do not publish
 - **GitHub:** https://github.com/mjgromek
 - **LinkedIn:** TODO(michal): profile URL
-- **Status line:** Open to Summer 2027 software engineering internships.
+- **Status line:** Open to Summer 2027 software engineering internships. (Not shown in the hero: Michał, Day 1. Used only as a sentence in Contact.)
 - **Résumé PDF:** `public/michal-gromek-cv.pdf`: the public version (no phone), meant to be downloadable (confirmed by Michał on Day 1).
 - **Photo:** `public/images/michal.jpg` (supplied by Michał on Day 1); avatar: `public/images/avatar.jpg`
 
