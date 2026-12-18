@@ -20,6 +20,11 @@ export function markIntroDone(): void {
   waiters.clear();
 }
 
+/** True while the intro covers the page (things under it may set up their entrance). */
+export function introPlaying(): boolean {
+  return playing;
+}
+
 /** Runs `fn` now, or when the intro finishes. Returns an unsubscribe. */
 export function afterIntro(fn: () => void): () => void {
   if (!playing) {

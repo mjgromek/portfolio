@@ -1,0 +1,44 @@
+/*
+ * Row preview beside the git-log card. Scales from the card's side (right centre), like a popover
+ * from its trigger. While open it follows the pointer from row to row (translate); a fresh open
+ * appears at its row without sliding; keyboard focus shows it instantly (no animation).
+ */
+
+.preview {
+  translate: 0 calc(var(--preview-y) - 50%);
+  transform-origin: right center;
+  opacity: 0;
+  scale: 0.97;
+  /* Exit ≈ 70% of the entry. */
+  transition:
+    opacity calc(var(--dur-fast) * 0.7) var(--ease-out),
+    scale calc(var(--dur-fast) * 0.7) var(--ease-out);
+}
+
+.preview[data-open] {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    scale var(--dur-fast) var(--ease-out),
+    translate var(--dur-fast) var(--ease-out);
+}
+.preview[data-open][data-fresh] {
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    scale var(--dur-fast) var(--ease-out);
+}
+.preview[data-instant] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview,
+  .preview[data-open] {
+    scale: 1;
+    transition: opacity var(--dur-fast) ease;
+  }
+  .preview[data-instant] {
+    transition: none;
+  }
+}
