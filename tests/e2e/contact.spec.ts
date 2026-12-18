@@ -126,8 +126,11 @@ test.describe("contact under reduced motion", () => {
     await slider.focus();
     await page.keyboard.press("End");
     const thumb = page.locator(".intent-slider__thumb").first();
-    const first = await thumb.evaluate((e) => (e as HTMLElement).style.transform);
+    const transform = () => thumb.evaluate((e) => (e as HTMLElement).style.transform);
+    // React applies the keypress on its next render; wait for the thumb to leave the first stop.
+    await expect.poll(transform).not.toMatch(/^(|translate3d\(0px, 0px, 0px\))$/);
+    const first = await transform();
     await page.waitForTimeout(150);
-    expect(await thumb.evaluate((e) => (e as HTMLElement).style.transform)).toBe(first);
+    expect(await transform()).toBe(first);
   });
 });
