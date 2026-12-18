@@ -1,19 +1,20 @@
 {
   "agent": "projects-more",
-  "status": "blocked",
-  "current": "Waiting on case-studies template registry",
+  "status": "working",
+  "current": "768/reduced-motion/keyboard checks",
   "done": [
-    "Experience timeline",
-    "About (photo, summary as-is, education, skills, languages, activities)",
-    "Ile zostaje card + More projects list (unmounted)"
+    "Experience",
+    "About",
+    "Ile card + More projects",
+    "AutoStyler++ study + media",
+    "EasyDev study + testRun"
   ],
   "next": [
-    "AutoStyler++ study + diagram",
-    "EasyDev study + diagram + warsaw-air testRun"
+    "768/reduced-motion/keyboard checks",
+    "EasyDev media when approved"
   ],
   "blockers": [
-    "Case-study template/registry from case-studies",
-    "Ile/AutoStyler images need visuals + contact-sheet approval"
+    "EasyDev captures not approved"
   ],
   "links": [
     {
@@ -25,5 +26,5 @@
       "href": "/#experience"
     }
   ],
-  "updatedAt": "2026-12-18T00:18:31.483Z"
+  "updatedAt": "2026-12-18T00:38:52.452Z"
 }
