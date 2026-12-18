@@ -1,7 +1,7 @@
 {
   "agent": "hero-motion",
   "status": "waiting",
-  "current": "Waiting: lead mounts <Intro /> first in app/page.tsx (95be6ab); cursor teammate decides on git-log row overlap",
+  "current": "Waiting for approved captures (meterflow/dashboard.webp, hardware-hub/inventory.webp, easydev/hook-tests-poster.webp) to land, then filling previews.ts",
   "done": [
     "Floating pill nav: compact on scroll, hover/focus expand, ⌘K → openPalette, mobile sheet; keyboard section links jump instantly",
     "Hero: SSR two-tone headline resolve (≤750ms, CLS 0); status line + dot removed per Michał (7220366)",
@@ -13,7 +13,7 @@
     "Intro moved out of the Hero for mounting first on the page (95be6ab)"
   ],
   "next": [
-    "Real previews for MeterFlow, Hardware Hub, EasyDev once Michał approves their captures",
+    "Fill MeterFlow, Hardware Hub (no company name in alt), EasyDev previews as soon as their files are committed",
     "Confirm intro LCP delta ≤150ms on a production build (qa-verifier)"
   ],
   "blockers": [
@@ -26,5 +26,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T01:11:46.202Z"
+  "updatedAt": "2026-12-18T01:12:07.100Z"
 }
