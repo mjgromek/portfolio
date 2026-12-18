@@ -1,7 +1,22 @@
 import Image from "next/image";
+import { InViewVideo } from "@/components/media";
 import { Tag } from "@/components/ui/tag";
 import { Todo } from "@/components/ui/todo";
 import { isTodo, type ProjectCard } from "@/content/profile";
+
+/** Approved clips by card slug (public/projects/<slug>/). WebM first, MP4 last. */
+const clips: Record<string, { sources: { src: string; type: string }[]; poster: string; width: number; height: number; label: string }> = {
+  "ile-zostaje": {
+    sources: [
+      { src: "/projects/ile-zostaje/gross-to-net.webm", type: "video/webm" },
+      { src: "/projects/ile-zostaje/gross-to-net.mp4", type: "video/mp4" },
+    ],
+    poster: "/projects/ile-zostaje/gross-to-net-poster.webp",
+    width: 1280,
+    height: 800,
+    label: "Ile zostaje: entering a gross amount and watching the net and its breakdown update",
+  },
+};
 
 /**
  * Smaller Selected Work card (no case study): screenshot, one-liner, stack, repo link.
@@ -17,6 +32,7 @@ export function ProjectCardSmall({
   image?: { src: string; alt: string; width: number; height: number };
   className?: string;
 }) {
+  const clip = clips[card.slug];
   const live = card.live && !isTodo(card.live) ? card.live : null;
   return (
     <article
@@ -51,7 +67,11 @@ export function ProjectCardSmall({
         </div>
         {!live && isTodo(card.live) ? <Todo note={card.live.todo} /> : null}
       </div>
-      {image ? (
+      {clip ? (
+        <div className="overflow-hidden rounded-xl border border-hairline">
+          <InViewVideo {...clip} />
+        </div>
+      ) : image ? (
         <Image
           src={image.src}
           alt={image.alt}
