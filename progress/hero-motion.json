@@ -1,7 +1,7 @@
 {
   "agent": "hero-motion",
-  "status": "working",
-  "current": "Cursor follower",
+  "status": "waiting",
+  "current": "Done with nav, hero, git-log card and intro; waiting on lead (prod-build LCP check, scrollToId fix) and visuals (screenshots)",
   "done": [
     "Floating pill nav: compact on scroll (transform/opacity only), hover/focus expand, ⌘K → openPalette, mobile sheet; checked 375/768/1440, reduced motion, keyboard",
     "Hero: SSR two-tone headline resolve (mono Iris glyph front, ≤750ms, CLS 0, no-JS/slow-JS fallbacks), status dot 3 pulses; fixed 375px hero overflow",
@@ -9,7 +9,8 @@
     "First-visit intro: CSS + inline script, 1.1s, session-only, skippable, off under reduced motion; LCP to confirm on a production build"
   ],
   "next": [
-    "(5) cursor follower: pointer:fine only, gsap.quickTo, hidden over inputs/text"
+    "Swap approved screenshots into src/components/hero/previews.ts when visuals delivers",
+    "Confirm intro LCP delta ≤150ms on a production build (lead/qa)"
   ],
   "blockers": [
     "Lead: scrollToId double-applies the nav offset with Lenis (lands 176px below top, not 88)",
@@ -21,5 +22,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T00:58:08.680Z"
+  "updatedAt": "2026-12-18T01:00:31.386Z"
 }
