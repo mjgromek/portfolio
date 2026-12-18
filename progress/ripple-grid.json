@@ -1,19 +1,22 @@
 {
   "agent": "ripple-grid",
-  "status": "working",
-  "current": "useRipple for buttons and cards",
+  "status": "done",
+  "current": "All five deliverables done; available for follow-ups",
   "done": [
     "GitHub data layer: calendar (GraphQL, 6 h remote cache, real snapshot) + hardened commits.ts + refresh-snapshots.mjs",
     "Contribution grid: ARIA grid, roving tabindex, tooltip, CountUp, 53w desktop / 20w mobile",
     "Wave: canvas renderer, 60 fps under 4x CPU throttle (DOM renderers measured and rejected), interruptible, reduced motion",
-    "Seasons + ?season= preview; grid:checkin from today"
+    "Seasons + ?season= preview; grid:checkin from today (expires after 20 s off-screen)",
+    "useRipple: pointer/keyboard ripple, reduced-motion wash, rippleHostClasses for cards",
+    "review-animations pass: touch taps, scale(0.1) start, no CountUp reflow, OKLAB season ramps"
   ],
   "next": [
-    "useRipple (pointer origin, keyboard centre, press 0.97, reduced motion)",
-    "review-animations pass",
-    "Birthday date for the birthday palette (TODO michal)"
+    "Lead: consider motion-safe:active:scale-[0.97] in buttonClasses (reduced motion = colour press only)",
+    "case-studies: project cards can use useRipple + rippleHostClasses"
   ],
-  "blockers": [],
+  "blockers": [
+    "TODO(michal): birthday date (MM-DD) for the birthday palette; preview with ?season=birthday"
+  ],
   "links": [
     {
       "label": "Activity",
@@ -22,7 +25,11 @@
     {
       "label": "Halloween preview",
       "href": "/?season=halloween#activity"
+    },
+    {
+      "label": "Slow-motion wave (dev)",
+      "href": "/?wave-speed=0.1#activity"
     }
   ],
-  "updatedAt": "2026-12-18T01:08:34.558Z"
+  "updatedAt": "2026-12-18T01:17:57.514Z"
 }
