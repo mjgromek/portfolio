@@ -3,19 +3,17 @@
   "status": "done",
   "current": "All deliverables done; review-animations pass applied (eaf7241); available for follow-ups",
   "done": [
-    "GitHub data layer: calendar (GraphQL, 6 h remote cache, real snapshot) + hardened commits.ts + refresh-snapshot.mjs",
+    "GitHub data layer: calendar (GraphQL, 6 h remote cache, real snapshot) + hardened commits.ts + refresh-snapshot.mjs (npm run github:snapshot)",
     "Contribution grid: ARIA grid, roving tabindex, tooltip, CountUp, 53w desktop / 20w mobile",
     "Wave: canvas renderer, 60 fps under 4x CPU throttle (DOM renderers measured and rejected), interruptible, reduced motion",
-    "Seasons + ?season= preview; grid:checkin from today (expires after 20 s off-screen)",
+    "Seasons + ?season= preview; birthday palette on 05-26; grid:checkin from today (expires after 20 s off-screen)",
     "useRipple: pointer/keyboard ripple, reduced-motion wash, rippleHostClasses for cards",
     "review-animations pass: touch taps, scale(0.1) start, no CountUp reflow, OKLAB season ramps"
   ],
   "next": [
     "case-studies: project cards can use useRipple + rippleHostClasses"
   ],
-  "blockers": [
-    "TODO(michal): birthday date (MM-DD) for the birthday palette (lead is asking); preview with ?season=birthday"
-  ],
+  "blockers": [],
   "links": [
     {
       "label": "Activity",
@@ -30,5 +28,5 @@
       "href": "/?wave-speed=0.1#activity"
     }
   ],
-  "updatedAt": "2026-12-18T01:23:49.032Z"
+  "updatedAt": "2026-12-18T01:34:48.046Z"
 }
