@@ -40,6 +40,7 @@ export function CursorFollower() {
 function Follower() {
   const scope = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const labelWrapRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
@@ -49,20 +50,19 @@ function Follower() {
       const root = scope.current;
       const dot = dotRef.current;
       const ring = ringRef.current;
+      const fill = fillRef.current;
       const label = labelRef.current;
       const labelWrap = labelWrapRef.current;
-      if (!root || !dot || !ring || !label || !labelWrap) return;
+      if (!root || !dot || !ring || !fill || !label || !labelWrap) return;
 
       // Positions are the element centre; the markup centres each layer with negative margins.
-      const dotX = gsap.quickTo(dot, "x", { duration: 0.08, ease: "power3.out" });
-      const dotY = gsap.quickTo(dot, "y", { duration: 0.08, ease: "power3.out" });
-      const ringX = gsap.quickTo(ring, "x", { duration: 0.28, ease: "power3.out" });
-      const ringY = gsap.quickTo(ring, "y", { duration: 0.28, ease: "power3.out" });
-      const labelX = gsap.quickTo(labelWrap, "x", { duration: 0.28, ease: "power3.out" });
-      const labelY = gsap.quickTo(labelWrap, "y", { duration: 0.28, ease: "power3.out" });
+      const dotX = gsap.quickTo(dot, "x", { duration: 0.1, ease: gsapEase.out });
+      const dotY = gsap.quickTo(dot, "y", { duration: 0.1, ease: gsapEase.out });
+      const labelX = gsap.quickTo(labelWrap, "x", { duration: 0.1, ease: gsapEase.out });
+      const labelY = gsap.quickTo(labelWrap, "y", { duration: 0.1, ease: gsapEase.out });
 
       gsap.set(root, { opacity: 0 });
-      gsap.set(ring, { scale: 0.25, opacity: 0 });
+      gsap.set(ring, { scale: 0.25 });
 
       let shown = false;
       let suppressed = false;
@@ -79,10 +79,9 @@ function Follower() {
         if (next) label.textContent = text;
         if (next === active) return;
         active = next;
-        gsap.to(dot, { opacity: next ? 0 : 1, duration: dur.fast, overwrite: "auto" });
+        gsap.to(fill, { opacity: next ? 0 : 1, duration: dur.base, ease: gsapEase.out, overwrite: "auto" });
         gsap.to(ring, {
           scale: next ? 1 : 0.25,
-          opacity: next ? 1 : 0,
           duration: dur.base,
           ease: gsapEase.out,
           overwrite: "auto",
@@ -102,14 +101,12 @@ function Follower() {
         if (e.pointerType !== "mouse") return;
         if (!shown) {
           // First move: snap into place so it never flies in from the corner.
-          gsap.set([dot, ring, labelWrap], { x: e.clientX, y: e.clientY });
+          gsap.set([dot, labelWrap], { x: e.clientX, y: e.clientY });
           shown = true;
           syncRoot();
         }
         dotX(e.clientX);
         dotY(e.clientY);
-        ringX(e.clientX);
-        ringY(e.clientY);
         labelX(e.clientX);
         labelY(e.clientY);
       };
@@ -187,20 +184,17 @@ function Follower() {
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
       style={{ opacity: 0 }}
     >
-      <div
-        ref={ringRef}
-        className="border-accent/70 absolute top-0 left-0 -mt-4 -ml-4 size-8 rounded-full border will-change-transform"
-      />
+      <div ref={dotRef} className="absolute top-0 left-0 -mt-4 -ml-4 size-8 will-change-transform">
+        <div ref={ringRef} className="border-accent/70 relative size-8 rounded-full border will-change-transform">
+          <div ref={fillRef} className="bg-accent absolute -inset-px rounded-full" />
+        </div>
+      </div>
       <div ref={labelWrapRef} className="absolute top-0 left-0 will-change-transform">
         <span
           ref={labelRef}
           className="text-label text-fg bg-bg border-hairline absolute top-0 left-[22px] -mt-2.5 block rounded-full border px-2 font-mono leading-5 whitespace-nowrap"
         />
       </div>
-      <div
-        ref={dotRef}
-        className="bg-accent absolute top-0 left-0 -mt-1 -ml-1 size-2 rounded-full will-change-transform"
-      />
     </div>
   );
 }
