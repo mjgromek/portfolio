@@ -8,7 +8,8 @@
 
 import type { CSSProperties } from "react";
 
-export type SeasonId = "default" | "halloween" | "winter" | "kingsday" | "birthday";
+export type SeasonId =
+  "default" | "halloween" | "winter" | "kingsday" | "birthday";
 
 type Season = {
   /** Legend label, "winter palette". null = no label (the everyday palette). */
@@ -19,30 +20,48 @@ type Season = {
   windows: readonly (readonly [string, string])[];
 };
 
-// TODO(michal): birthday date (MM-DD) for the birthday palette; it isn't in CONTENT.md, so the
-// birthday season only shows via ?season=birthday until it's added here.
-const BIRTHDAY: string | null = null;
+// Source: CONTENT.md, Identity, "Birthday (month and day only)". Month and day only, by design:
+// never add a year, and never render this as text (it only switches the palette).
+const BIRTHDAY = "05-26";
 
 export const seasons = {
   default: { label: null, accent: null, windows: [] },
-  halloween: { label: "Halloween", accent: "oklch(0.74 0.17 55)", windows: [["10-25", "10-31"]] },
-  winter: { label: "winter", accent: "oklch(0.86 0.08 225)", windows: [["12-01", "12-31"]] },
-  kingsday: { label: "King's Day", accent: "oklch(0.7 0.19 45)", windows: [["04-27", "04-27"]] },
+  halloween: {
+    label: "Halloween",
+    accent: "oklch(0.74 0.17 55)",
+    windows: [["10-25", "10-31"]],
+  },
+  winter: {
+    label: "winter",
+    accent: "oklch(0.86 0.08 225)",
+    windows: [["12-01", "12-31"]],
+  },
+  kingsday: {
+    label: "King's Day",
+    accent: "oklch(0.7 0.19 45)",
+    windows: [["04-27", "04-27"]],
+  },
   birthday: {
     label: "birthday",
     accent: "oklch(0.85 0.13 85)",
-    windows: BIRTHDAY ? [[BIRTHDAY, BIRTHDAY]] : [],
+    windows: [[BIRTHDAY, BIRTHDAY]],
   },
 } as const satisfies Record<SeasonId, Season>;
 
 /** Most specific first: a single-day season beats the month-long winter window. */
-const PRIORITY: readonly SeasonId[] = ["birthday", "kingsday", "halloween", "winter"];
+const PRIORITY: readonly SeasonId[] = [
+  "birthday",
+  "kingsday",
+  "halloween",
+  "winter",
+];
 
 /** The season for a YYYY-MM-DD date. */
 export function seasonFor(date: string): SeasonId {
   const md = date.slice(5, 10);
   for (const id of PRIORITY) {
-    if (seasons[id].windows.some(([from, to]) => md >= from && md <= to)) return id;
+    if (seasons[id].windows.some(([from, to]) => md >= from && md <= to))
+      return id;
   }
   return "default";
 }
