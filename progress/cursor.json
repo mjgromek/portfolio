@@ -1,12 +1,11 @@
 {
   "agent": "cursor",
-  "status": "working",
-  "current": "Cursor follower",
-  "done": [],
-  "next": [
-    "Mount request to lead",
-    "review-animations pass"
+  "status": "done",
+  "current": "Cursor follower mounted and verified",
+  "done": [
+    "Cursor follower"
   ],
+  "next": [],
   "blockers": [],
   "links": [
     {
@@ -14,5 +13,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T00:51:58.012Z"
+  "updatedAt": "2026-12-18T00:58:08.663Z"
 }

@@ -194,7 +194,7 @@ function Follower() {
       <div ref={labelWrapRef} className="absolute top-0 left-0 will-change-transform">
         <span
           ref={labelRef}
-          className="text-label text-fg absolute top-0 left-5 -mt-2 block font-mono leading-4 whitespace-nowrap"
+          className="text-label text-fg bg-bg border-hairline absolute top-0 left-[22px] -mt-2.5 block rounded-full border px-2 font-mono leading-5 whitespace-nowrap"
         />
       </div>
       <div
