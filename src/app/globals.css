@@ -30,6 +30,11 @@
   --accent: var(--accent-iris); /* Iris, chosen on Day 1 */
   --accent-ink: #0a0a0b; /* text on a filled accent */
 
+  /* Ambient corner tints (Michał, 2026-12-18: "a slight colour top left and bottom right, very subtle").
+     Peak strengths are capped so --text-faint stays ≥ 4.5:1 even at the very corner (6 % → 4.51:1). */
+  --glow-tl: color-mix(in oklch, var(--accent) 6%, transparent);
+  --glow-br: color-mix(in oklch, #4fb8d0 5%, transparent);
+
   /* Contribution-grid levels: perceptually even steps from surface-2 to the accent. */
   --grid-0: var(--surface-2);
   --grid-1: color-mix(in oklch, var(--surface-2), var(--accent) 25%);
@@ -174,6 +179,19 @@ html[data-accent="ember"] {
     @apply bg-background font-sans text-foreground antialiased;
     font-size: var(--text-body);
     line-height: 1.6;
+    /* Own stacking context so the z-index:-1 tint layer paints above body's background. */
+    isolation: isolate;
+  }
+  /* Ambient tints, fixed to the viewport: static, one composited layer, no blur, no animation. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(70% 60% at 0% 0%, var(--glow-tl), transparent 72%),
+      radial-gradient(65% 55% at 100% 100%, var(--glow-br), transparent 72%);
   }
   ::selection {
     background: color-mix(in oklch, var(--accent) 35%, transparent);
