@@ -58,18 +58,21 @@ export function seasonLabel(id: SeasonId): string | null {
 }
 
 /**
+ * Mixed in OKLAB, not OKLCH: from the faintly blue --surface-2 (hue ≈ 285) an OKLCH mix to an
+ * orange (hue ≈ 55) rotates through magenta; OKLAB interpolates in a straight line.
+ *
  * CSS custom properties for the grid wrapper: --grid-0…4 (levels) and --grid-hi (wave highlight).
  * The default season returns only --grid-hi; levels come from globals.css.
  */
 export function seasonVars(id: SeasonId): CSSProperties {
   const accent: string = seasons[id].accent ?? "var(--accent)";
-  const hi = `color-mix(in oklch, ${accent}, white 55%)`;
+  const hi = `color-mix(in oklab, ${accent}, white 55%)`;
   if (id === "default") return { "--grid-hi": hi } as CSSProperties;
   return {
     "--grid-0": "var(--surface-2)",
-    "--grid-1": `color-mix(in oklch, var(--surface-2), ${accent} 25%)`,
-    "--grid-2": `color-mix(in oklch, var(--surface-2), ${accent} 50%)`,
-    "--grid-3": `color-mix(in oklch, var(--surface-2), ${accent} 75%)`,
+    "--grid-1": `color-mix(in oklab, var(--surface-2), ${accent} 25%)`,
+    "--grid-2": `color-mix(in oklab, var(--surface-2), ${accent} 50%)`,
+    "--grid-3": `color-mix(in oklab, var(--surface-2), ${accent} 75%)`,
     "--grid-4": accent,
     "--grid-hi": hi,
   } as CSSProperties;

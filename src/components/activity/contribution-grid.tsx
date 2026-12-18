@@ -49,6 +49,8 @@ import {
 } from "./wave";
 
 const MOBILE_WEEKS = 20;
+/** An off-screen check-in older than this doesn't play later: a late wave reads as random. */
+const CHECKIN_TTL = 20_000;
 const MOBILE_QUERY = "(max-width: 639.98px)";
 
 /**
@@ -142,7 +144,8 @@ export function ContributionGrid({
   const nodesRef = useRef<WaveCell[]>([]);
   const rendererRef = useRef<WaveRenderer | null>(null);
   const inViewRef = useRef(false);
-  const pendingCheckIn = useRef(false);
+  /** When an off-screen check-in happened (ms); it plays on scroll-in within CHECKIN_TTL. */
+  const pendingCheckIn = useRef(0);
   /** Roving tab stop, kept imperatively: moving it must not re-render 370 cells. */
   const activeRef = useRef(today);
   const tipIndex = useRef(-1);
@@ -201,16 +204,26 @@ export function ContributionGrid({
     const io = new IntersectionObserver(
       ([entry]) => {
         inViewRef.current = entry.isIntersecting;
-        if (entry.isIntersecting && pendingCheckIn.current) {
-          pendingCheckIn.current = false;
+        const pendingFor = performance.now() - pendingCheckIn.current;
+        if (
+          entry.isIntersecting &&
+          pendingCheckIn.current &&
+          pendingFor < CHECKIN_TTL
+        ) {
+          pendingCheckIn.current = 0;
           timer = window.setTimeout(() => playPendingCheckIn(), 150);
         }
       },
       { threshold: 0.6 },
     );
     io.observe(grid);
+    const onDocPointerDown = (e: PointerEvent) => {
+      if (!grid.contains(e.target as Node)) delete tipRef.current?.dataset.open;
+    };
+    document.addEventListener("pointerdown", onDocPointerDown);
     return () => {
       io.disconnect();
+      document.removeEventListener("pointerdown", onDocPointerDown);
       window.clearTimeout(timer);
       // Also runs when hidden under <Activity mode="hidden">: no cell is left mid-lift.
       renderer.dispose();
@@ -220,7 +233,7 @@ export function ContributionGrid({
 
   useAppEvent("grid:checkin", () => {
     if (inViewRef.current) wave(today);
-    else pendingCheckIn.current = true;
+    else pendingCheckIn.current = performance.now();
   });
 
   // ── tooltip (imperative: hovering must not re-render 371 cells) ──────────────────────────────
@@ -351,8 +364,18 @@ export function ContributionGrid({
           className="grid gap-y-[3px] touch-manipulation select-none"
           onKeyDown={onKeyDown}
           onPointerDown={(e) => {
+            // Mouse/pen: instant. Touch waits for the click, so scrolling over the grid with a
+            // finger doesn't fire waves.
             const k = indexOf(e.target);
-            if (k < 0) return;
+            if (k < 0 || e.pointerType === "touch") return;
+            setActive(k);
+            showTip(k);
+            wave(k);
+          }}
+          onClick={(e) => {
+            const k = indexOf(e.target);
+            const native = e.nativeEvent as PointerEvent;
+            if (k < 0 || native.pointerType !== "touch") return;
             setActive(k);
             showTip(k);
             wave(k);
@@ -364,7 +387,10 @@ export function ContributionGrid({
           onPointerEnter={() =>
             rendererRef.current?.prepare(isMobile() ? firstMobileCol : 0)
           }
-          onPointerLeave={hideTip}
+          onPointerLeave={(e) => {
+            // Touch fires pointerleave on lift; a tapped tooltip stays until a tap elsewhere.
+            if (e.pointerType !== "touch") hideTip();
+          }}
           onFocus={(e) => {
             const k = indexOf(e.target);
             if (k >= 0) {

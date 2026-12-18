@@ -7,7 +7,7 @@
  *   <button ref={r.ref} {...r.handlers} className={rippleHostClasses}>…{r.layer}</button>
  *
  * - pointerdown (primary button): a circle centred on the pointer, diameter = 2 × the distance to
- *   the farthest corner, scale 0 → 1 with opacity 0.22 → 0 over 550 ms ease-out, then removed.
+ *   the farthest corner, scale 0.1 → 1 with opacity 0.22 → 0 over 550 ms ease-out, then removed.
  * - Enter / Space: the same ripple from the centre.
  * - Colour is currentColor, so it reads on the white primary pill and the outline pill alike.
  * - The layer sits at z-index −1 inside the host's `isolate` stacking context: above the host's
@@ -58,11 +58,12 @@ function spawn(host: HTMLElement, layer: HTMLElement, x: number, y: number) {
   const dot = document.createElement("span");
   dot.style.cssText =
     `position:absolute;left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;` +
-    "border-radius:9999px;background:currentColor;opacity:0;transform:scale(0);pointer-events:none;";
+    "border-radius:9999px;background:currentColor;opacity:0;transform:scale(0.1);pointer-events:none;";
   layer.appendChild(dot);
   const anim = dot.animate(
     [
-      { transform: "scale(0)", opacity: PEAK },
+      // Starts as a small disc under the pointer (visible on frame 1), never from nothing.
+      { transform: "scale(0.1)", opacity: PEAK },
       { transform: "scale(1)", opacity: 0 },
     ],
     { duration: DURATION, easing: easeCss.out, fill: "forwards" },

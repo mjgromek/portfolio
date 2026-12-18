@@ -50,8 +50,15 @@ export function ContributionTotal({ total }: { total: number }) {
 
   return (
     <p className="text-fg-muted">
-      <span ref={numRef} className="tabular text-fg">
-        {fmt.format(total)}
+      {/* The real number reserves the slot (and is what assistive tech reads); the counter
+          overlays it, so the words after it never reflow while it counts. */}
+      <span className="tabular inline-grid text-fg">
+        <span className="col-start-1 row-start-1 opacity-0">
+          {fmt.format(total)}
+        </span>
+        <span ref={numRef} aria-hidden className="col-start-1 row-start-1">
+          {fmt.format(total)}
+        </span>
       </span>{" "}
       contributions in the last year
     </p>
