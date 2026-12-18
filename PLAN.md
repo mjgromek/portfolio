@@ -35,7 +35,7 @@ Create or collect these. Put secrets in `.env.local` (never commit it) and in Ve
 | Vercel account linked to GitHub | vercel.com | – |
 | GitHub fine-grained token (public read-only, no repo access) for the contribution graph | GitHub → Settings → Developer settings | `GITHUB_TOKEN` |
 | Resend account (free tier) | resend.com | `RESEND_API_KEY`, `CONTACT_TO_EMAIL` |
-| Cal.com account + a "Intro call (20 min)" event | cal.com | `NEXT_PUBLIC_CAL_LINK` (e.g. `michal-gromek/intro`) |
+| Cal.com account + a "Intro call (15 min)" event | cal.com | `NEXT_PUBLIC_CAL_LINK` (e.g. `michal-gromek/intro`) |
 | 21st.dev API key | 21st.dev/mcp | used by the 21st MCP setup |
 | Figma account (optional) | figma.com | OAuth via `/mcp` |
 | Domain (e.g. `michalgromek.dev`, `gromek.dev`, `michalgromek.com`) | Cloudflare Registrar (at-cost) or Vercel Domains | – |
@@ -163,7 +163,7 @@ The ChatGPT effort-slider spell (DESIGN.md), used to say what a message is about
 - **Label morph:** the stop label above the track crossfades between stops (outgoing: opacity and a small blur and y shift, about 180 ms `ease-out`; incoming follows). All four labels share one grid cell, so the width never changes and there's no layout shift.
 - **The form adapts:**
   - *Internship* and *Full-time role* reveal an optional **Company** field.
-  - *Freelance project* reveals **Rough timeline** plus a "Prefer a call? Book 20 min" link (the Cal.com popup).
+  - *Freelance project* reveals **Rough timeline** plus a "Prefer a call? Book 15 min" link (the Cal.com popup).
   - Revealed fields enter with opacity and a small y offset (about 240 ms); the fields below move with a Motion `layout` (transform) animation, never animated height. Values in hidden fields aren't submitted.
   - The **submit label** morphs with the same crossfade: "Say hi", "Send internship note", "Send role details", "Send project brief". All four share one cell, so the button width stays fixed.
   - The **email subject** is prefixed with the intent tag: `[Hi]`, `[Internship]`, `[Full-time]` or `[Freelance]` (e.g. "[Internship] Message from Ada").
@@ -193,7 +193,7 @@ The ChatGPT effort-slider spell (DESIGN.md), used to say what a message is about
 5. **Experience** *(projects-more)*: a vertical timeline with mono dates; Codehive first, then Albert Heijn & Lidl ("self-funded studies"). Facts exactly as in CONTENT.md.
 6. **About** *(projects-more)*: photo (`public/images/michal.jpg`), a short first-person paragraph (drafted from the CONTENT.md profile, approved by Michał), education (TU Delft, VU with thesis 9.0), languages row, MUN and student society.
 7. **Writing** *(case-studies)*: latest posts (date, reading time). Hidden if there are zero posts.
-8. **Contact** *(contact)*: the big copy-email button (morphs to ✓ "Copied", triggers `checkIn()`), the form with the §4.5 intent slider (name, email, message, plus fields that depend on the intent; zod validation on the server; honeypot; 3 s minimum fill time; Resend with reply-to = visitor and an `[Intent]` subject prefix; success triggers `checkIn()`), a "Book a 20-min call" button (Cal.com popup via `@calcom/embed-react`, lazy-loaded on intent, dark theme, accent brand colour), GitHub and LinkedIn links, and the CV download.
+8. **Contact** *(contact)*: the big copy-email button (morphs to ✓ "Copied", triggers `checkIn()`), the form with the §4.5 intent slider (name, email, message, plus fields that depend on the intent; zod validation on the server; honeypot; 3 s minimum fill time; Resend with reply-to = visitor and an `[Intent]` subject prefix; success triggers `checkIn()`), a "Book a 15-min call" button (Cal.com popup via `@calcom/embed-react`, lazy-loaded on intent, dark theme, accent brand colour), GitHub and LinkedIn links, and the CV download.
 9. **Footer** *(lead)*: "Built with Next.js, GSAP & Lenis · source on GitHub", a **verified-build badge** (the GitHub Actions status badge for `ci.yml`, linking to the latest run, plus a tooltip listing the gates), and a mono "last deployed" timestamp.
 
 **Global** *(hero-motion / contact)*:
@@ -394,7 +394,7 @@ Domain about €10–15 a year · Resend (free plan: 100 emails a day), Cal.com 
 - [ ] Vercel: connect `mjgromek/portfolio` (previews, production, env vars). Until then: local dev server + GitHub CI only.
 - [ ] Railway: redeploy the Hardware Hub demo, then re-add its live link (profile.ts `projects["hardware-hub"].live` + the link fact).
 - [ ] Any capture that needs a hosted, logged-in app.
-- [ ] Domain + DNS (Day 3), Cal.com event length (the event is 15 min; the copy now says "Book a call").
+- [ ] Domain + DNS (Day 3).
 
 - [ ] LinkedIn URL
 - [ ] General CV PDF (not an application-specific one) → `public/michal-gromek-cv.pdf`
