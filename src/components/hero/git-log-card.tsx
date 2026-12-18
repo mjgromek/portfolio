@@ -170,6 +170,8 @@ export function GitLogCard({ rows, className }: { rows: GitLogRow[]; className?:
             <li key={r.slug} data-row>
               <Link
                 href={r.href}
+                // Cursor teammate's contract: rows get the Iris label disc, not the snap rect.
+                data-cursor={r.href.startsWith("/work/") ? "Open" : "View"}
                 onPointerEnter={(e) => e.pointerType === "mouse" && show(r.slug, e.currentTarget, "pointer")}
                 onFocus={(e) => e.currentTarget.matches(":focus-visible") && show(r.slug, e.currentTarget, "focus")}
                 onBlur={() => hide(0)}
