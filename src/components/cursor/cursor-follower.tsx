@@ -2,7 +2,7 @@
 
 import { useRef, useSyncExternalStore } from "react";
 
-import { dur, gsapEase } from "@/lib/motion/tokens";
+import { dur, exitFactor, gsapEase } from "@/lib/motion/tokens";
 import { gsap, useGSAP } from "@/lib/motion/gsap";
 import { useMotionAllowed } from "@/lib/motion/use-reduced-motion";
 
@@ -79,17 +79,18 @@ function Follower() {
         if (next) label.textContent = text;
         if (next === active) return;
         active = next;
-        gsap.to(fill, { opacity: next ? 0 : 1, duration: dur.base, ease: gsapEase.out, overwrite: "auto" });
+        const d = next ? dur.base : dur.base * exitFactor;
+        gsap.to(fill, { opacity: next ? 0 : 1, duration: d, ease: gsapEase.out, overwrite: "auto" });
         gsap.to(ring, {
           scale: next ? 1 : 0.25,
-          duration: dur.base,
+          duration: d,
           ease: gsapEase.out,
           overwrite: "auto",
         });
         gsap.to(label, {
           opacity: next ? 1 : 0,
           x: next ? 0 : -4,
-          duration: dur.base,
+          duration: d,
           ease: gsapEase.out,
           overwrite: "auto",
         });
