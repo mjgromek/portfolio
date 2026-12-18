@@ -164,14 +164,15 @@ export function GitLogCard({ rows, className }: { rows: GitLogRow[]; className?:
         <ol
           className="flex flex-col py-1.5"
           aria-label="Featured projects, with each repo's latest commit"
+          // Rows have their own hover surface and preview: the cursor stays its small idle disc here
+          // (no snap rect, no label covering the commit line). Cursor contract, 1821eff.
+          data-cursor-snap="off"
           onPointerLeave={(e) => e.pointerType === "mouse" && hide()}
         >
           {rows.map((r) => (
             <li key={r.slug} data-row>
               <Link
                 href={r.href}
-                // Cursor teammate's contract: rows get the Iris label disc, not the snap rect.
-                data-cursor={r.href.startsWith("/work/") ? "Open" : "View"}
                 onPointerEnter={(e) => e.pointerType === "mouse" && show(r.slug, e.currentTarget, "pointer")}
                 onFocus={(e) => e.currentTarget.matches(":focus-visible") && show(r.slug, e.currentTarget, "focus")}
                 onBlur={() => hide(0)}
