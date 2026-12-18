@@ -1,25 +1,41 @@
 /**
- * Activity: Day 1 STUB by the lead. Owner: ripple-grid (PLAN.md §4.2, §5.4).
- * To build: the GitHub contribution ripple grid, total, legend, season label, "Click any square."
+ * Activity (PLAN.md §4.2, §5.4). Owner: ripple-grid.
+ * Server component: the committed snapshot renders instantly as the Suspense fallback (same
+ * layout, real data, no CLS), then the live calendar streams in from the 6 h remote cache.
  */
 
+import { Suspense } from "react";
+
 import { Section } from "@/components/ui/section";
-import { profile } from "@/content/profile";
+import { lastDate, type ContributionCalendar } from "@/lib/github/calendar";
+import {
+  getContributions,
+  getSnapshotContributions,
+} from "@/lib/github/contributions";
+import { seasonFor } from "@/lib/github/seasons";
+
+import { ContributionGrid } from "./contribution-grid";
+
+function Graph({ calendar }: { calendar: ContributionCalendar }) {
+  return (
+    <ContributionGrid
+      calendar={calendar}
+      season={seasonFor(lastDate(calendar))}
+    />
+  );
+}
+
+async function LiveGraph() {
+  return <Graph calendar={await getContributions()} />;
+}
 
 export function Activity() {
   return (
     <Section id="activity" index={2} label="Activity" heading="GitHub activity">
-      <div
-        data-reveal
-        className="flex min-h-40 flex-col items-start justify-center gap-3 rounded-card border border-dashed border-hairline p-6 sm:p-8"
-      >
-        <p className="label-mono">Placeholder · contribution grid in progress</p>
-        <a
-          href={profile.github.text}
-          className="text-fg underline decoration-hairline underline-offset-4 hover:decoration-fg"
-        >
-          github.com/mjgromek
-        </a>
+      <div data-reveal>
+        <Suspense fallback={<Graph calendar={getSnapshotContributions()} />}>
+          <LiveGraph />
+        </Suspense>
       </div>
     </Section>
   );
