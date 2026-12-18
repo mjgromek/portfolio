@@ -1,21 +1,28 @@
 {
   "agent": "qa-verifier",
   "status": "working",
-  "current": "Playwright config + smoke/a11y/reduced-motion specs",
-  "done": [],
-  "next": [
-    "1 playwright.config.ts: chromium+webkit, 375/768/1440, reduced-motion project, reuse :3000",
-    "2 smoke/a11y/reduced-motion specs; skip-until-built specs for ripple/contact/cmdk/visual",
-    "3 ci.yml: Playwright vs next start + impeccable detect",
-    "4 lighthouserc.json for / and /work/meterflow once built",
-    "5 continuous checks and defect reports to owners"
+  "current": "Full-matrix run of Playwright specs; reporting defects",
+  "done": [
+    "playwright.config.ts (chromium+webkit x 375/768/1440, reduced-motion x2, reuses :3000)",
+    "smoke, a11y, reduced-motion specs",
+    "ripple, contact, cmdk, visual specs (skip until built)",
+    "ci.yml extended: impeccable, Playwright vs next start, Lighthouse job",
+    "lighthouserc.json (mobile) + lighthouserc.desktop.json",
+    "defects sent: nav border (hero-motion), key-decision border-l (case-studies)"
   ],
-  "blockers": [],
+  "next": [
+    "Full matrix results",
+    "media check spec",
+    "cmdk/contact re-check once contact lands palette"
+  ],
+  "blockers": [
+    "Dev machine load avg ~40: specs are slow locally"
+  ],
   "links": [
     {
       "label": "Progress",
       "href": "/progress"
     }
   ],
-  "updatedAt": "2026-12-18T00:00:33.551Z"
+  "updatedAt": "2026-12-18T00:36:56.722Z"
 }
