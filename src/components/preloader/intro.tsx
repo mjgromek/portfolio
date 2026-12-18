@@ -1,0 +1,51 @@
+/**
+ * First-visit intro (PLAN.md §4.1). Owner: hero-motion. Server component: no client JS.
+ *
+ * A --bg overlay where "Michał Gromek" types in, letter by letter, in mono with a letter counter
+ * in the corner, then lifts away with clip-path. All of it is CSS (intro.module.css), so it plays
+ * before hydration and stays smooth while the main bundle parses. A tiny inline script, which runs
+ * as soon as the overlay is parsed (before first paint), decides whether to show it:
+ * - first visit in this tab session only (sessionStorage), never under reduced motion;
+ * - any key, click, wheel or touch skips it (fast exit);
+ * - it fires the "intro:done" event as it starts leaving, which starts the hero resolve.
+ * Without JS (or on a client-side navigation back home) the overlay stays display: none.
+ * The hero is never hidden or delayed: it paints under the overlay, so LCP doesn't move.
+ */
+
+import { profile } from "@/content/profile";
+
+import { INTRO_DONE_EVENT } from "./intro-gate";
+import styles from "./intro.module.css";
+
+/** When the curtain starts lifting (ms): the letters' stagger + their enter, plus a short hold. */
+const EXIT_AT_MS = 700;
+const SEEN_KEY = "intro-seen";
+
+const script = `(function(){var el=document.getElementById("intro");if(!el)return;try{if(sessionStorage.getItem("${SEEN_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sessionStorage.setItem("${SEEN_KEY}","1")}catch(e){return}el.dataset.intro="play";var done=false,evs=["keydown","pointerdown","wheel","touchstart"];function exit(fast){if(done)return;done=true;evs.forEach(function(n){removeEventListener(n,skip,true)});el.dataset.intro=fast?"skip":"exit";el.addEventListener("animationend",function(e){if(e.target===el)el.dataset.intro="gone"});window.dispatchEvent(new Event("${INTRO_DONE_EVENT}"))}function skip(){exit(true)}evs.forEach(function(n){addEventListener(n,skip,{capture:true,passive:true})});setTimeout(function(){exit(false)},${EXIT_AT_MS})})();`;
+
+export function Intro() {
+  const letters = Array.from(profile.name);
+  return (
+    <>
+      <div
+        id="intro"
+        aria-hidden
+        suppressHydrationWarning
+        className={styles.intro}
+        style={{ "--count": letters.length } as React.CSSProperties}
+      >
+        <p className={styles.name}>
+          {letters.map((ch, i) => (
+            <span key={i} style={{ "--i": i } as React.CSSProperties}>
+              {ch === " " ? "\u00a0" : ch}
+            </span>
+          ))}
+        </p>
+        <p className={styles.counter}>
+          <span className={styles.count} /> / {String(letters.length).padStart(2, "0")}
+        </p>
+      </div>
+      <script dangerouslySetInnerHTML={{ __html: script }} />
+    </>
+  );
+}

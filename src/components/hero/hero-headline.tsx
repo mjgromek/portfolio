@@ -30,6 +30,8 @@ const WINDOW = 6;
 const GLYPH_STEP = 0.045;
 /** Past this point after navigation start, the CSS fallback has (nearly) shown the text: skip. */
 const LATE_MS = 2800;
+/** The intro's curtain lifts from the bottom; the headline is uncovered about this far in (s). */
+const INTRO_UNCOVER_S = 0.18;
 const GLYPHS = "abcdefghijklmnopqrstuvwxyz0123456789<>/_+=*";
 
 let resolvedThisLoad = false;
@@ -85,7 +87,7 @@ export function HeroHeadline({ line1, line2, className }: { line1: string; line2
 
       mm.add(motionQueries, (ctx) => {
         const { reduce } = ctx.conditions as Record<keyof typeof motionQueries, boolean>;
-        cancelWait = afterIntro(() => {
+        cancelWait = afterIntro((waited) => {
           if (reduce) {
             // CSS transitions the colour under reduced motion.
             finish();
@@ -98,6 +100,8 @@ export function HeroHeadline({ line1, line2, className }: { line1: string; line2
             front: chars.length + WINDOW,
             duration: dur.signature,
             ease: gsapEase.out,
+            // After the intro, start once the lifting curtain has uncovered the headline.
+            delay: waited ? INTRO_UNCOVER_S : 0,
             onUpdate() {
               const t = tween.time();
               const reroll = t - lastGlyphAt >= GLYPH_STEP;

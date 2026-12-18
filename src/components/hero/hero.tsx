@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { Intro } from "@/components/preloader/intro";
 import { buttonClasses } from "@/components/ui/button-classes";
 import { featured, profile } from "@/content/profile";
 import { getLatestCommits, getSnapshotCommits, type RepoCommit } from "@/lib/github/commits";
@@ -35,6 +36,8 @@ export function Hero() {
   const headline = profile.heroOptions[0];
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative overflow-hidden">
+      {/* First in the hero so its inline script runs before the headline paints. */}
+      <Intro />
       <div
         aria-hidden
         className="dot-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]"

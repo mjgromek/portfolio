@@ -1,0 +1,108 @@
+/*
+ * First-visit intro. Timeline (total ≤ 1.1 s, budget 1.2 s):
+ *   0 → ~600 ms   letters type in (30 ms apart, dur-base each); the counter follows them
+ *   700 ms        the inline script starts the exit ("intro:done" → hero resolve)
+ *   700 → 1100 ms the curtain lifts (clip-path, bottom edge rising), the name drifts up and out
+ * Skip: the curtain lifts at once in dur-base. Hidden unless the script set data-intro.
+ */
+
+.intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+.intro[data-intro="play"],
+.intro[data-intro="exit"],
+.intro[data-intro="skip"] {
+  display: flex;
+}
+
+.name {
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: clamp(18px, 2.4vw, 26px);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.name span {
+  display: inline-block;
+  animation: intro-letter var(--dur-base) var(--ease-out) calc(var(--i) * 30ms) both;
+}
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+/* "07 / 13": letters typed so far, an integer custom property counted up in step with them. */
+@property --intro-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.counter {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+.count {
+  counter-reset: intro-n var(--intro-n);
+  animation: intro-count calc(var(--count) * 30ms) linear both;
+}
+.count::after {
+  content: counter(intro-n, decimal-leading-zero);
+}
+@keyframes intro-count {
+  from {
+    --intro-n: 0;
+  }
+  to {
+    --intro-n: var(--count);
+  }
+}
+
+/* ── exit ────────────────────────────────────────────────── */
+.intro[data-intro="exit"],
+.intro[data-intro="skip"] {
+  pointer-events: none;
+}
+.intro[data-intro="exit"] {
+  animation: intro-lift var(--dur-panel) var(--ease-in-out) both;
+}
+.intro[data-intro="skip"] {
+  animation: intro-lift var(--dur-base) var(--ease-out) both;
+}
+.intro[data-intro="exit"] .name,
+.intro[data-intro="exit"] .counter {
+  animation: intro-content-out calc(var(--dur-panel) * 0.7) var(--ease-out) both;
+}
+@keyframes intro-lift {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes intro-content-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none !important;
+  }
+}
