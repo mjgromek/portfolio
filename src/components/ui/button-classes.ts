@@ -11,7 +11,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 const base =
   "group/button relative isolate inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full font-medium whitespace-nowrap select-none " +
   "transition-[transform,background-color,border-color,color] duration-(--dur-fast) ease-(--ease-out) " +
-  "active:scale-[0.97] active:duration-(--dur-press) " +
+  "motion-safe:active:scale-[0.97] motion-safe:active:duration-(--dur-press) " +
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 " +
   "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent " +
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";

@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test",
-    "check:content": "tsx scripts/check-profile.ts"
+    "check:content": "tsx scripts/check-profile.ts",
+    "github:snapshot": "node src/lib/github/refresh-snapshots.mjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
