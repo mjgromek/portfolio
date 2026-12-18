@@ -1,19 +1,24 @@
 {
   "agent": "lead",
   "status": "waiting",
-  "current": "Impeccable critique of home (20/32) and the P0/P1 fixes are committed locally; waiting on Michał's approval of the heading copy and the EasyDev card crop before pushing",
+  "current": "Work rework, hero greeting, git-log preview, new intent slider and LinkedIn are committed locally (5 commits, full e2e 257 passed); waiting on Michał's OK to push",
   "done": [
     "Impeccable critique of home: 41 findings (1 P0, 5 P1); report in .impeccable/critique/",
     "Footer: honest CI status line replaces 'verified build' + badge",
     "Section shell: claim headings, no numbers or eyebrows; card indices removed",
     "Activity: full-width grid, total as heading, GitHub link, compact padding",
     "EasyDev card image (crop of approved poster); Ile zostaje clip held back until hover",
-    "Hero CLS fix committed (0.006 locally, was 0.308)"
+    "Hero CLS fix committed (0.006 locally, was 0.308)",
+    "CI green on main: mobile LCP ~1.0 s on the CI profile (inline CSS, intro decided in <head>, zod/cmdk out of first-load JS)",
+    "Selected Work rebuilt as rows with proof figures and wordmarks; order AutoStyler++, EasyDev, MeterFlow, Hardware Hub",
+    "Hero chat greeting (approved copy) and claim-based git-log preview",
+    "Intent slider rebuilt after the ChatGPT effort control (contact agent)",
+    "LinkedIn URL added; Open cursor disc 64 px"
   ],
   "next": [
-    "Michał approves heading copy (CONTENT.md 'Home section headings') and EasyDev card crop, then push",
-    "Mobile Lighthouse perf 0.89 vs 0.90 budget (CI red)",
-    "Critique P2s: About empty column, Contact layout, link consistency, tap targets, skill pills, slider default, cropped captures"
+    "Michał OKs push of the 5 local commits",
+    "Critique P2s: About sticky photo and pills, Contact layout, tap targets, mobile Activity caption",
+    "Michał to provide: Vercel and domain, Codehive disclosure confirmation, Ile zostaje demo link"
   ],
   "blockers": [],
   "links": [
@@ -22,5 +27,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T16:41:01.747Z"
+  "updatedAt": "2026-12-18T19:20:00+01:00"
 }
