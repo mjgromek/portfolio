@@ -1,0 +1,18 @@
+{
+  "agent": "visuals",
+  "status": "working",
+  "current": "AutoStyler++ repo screenshots: select, crop/redact student IDs",
+  "done": [],
+  "next": [
+    "1 AutoStyler crops, verified by eye",
+    "2 Hardware Hub demo captures 1440@2x (read-only)",
+    "3 Ile zostaje PL/EN + 6-8s gross-net recording",
+    "4 Contact sheet ~/dev/_captures/contact-sheet.png",
+    "5 Media components: BrowserFrame, InViewVideo, ZoomGallery; then OG images"
+  ],
+  "blockers": [
+    "MeterFlow captures wait on Michał (.NET 11 SDK)"
+  ],
+  "links": [],
+  "updatedAt": "2026-12-18T00:00:31.455Z"
+}
