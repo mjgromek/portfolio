@@ -12,11 +12,11 @@ import { useMotionAllowed } from "@/lib/motion/use-reduced-motion";
  *  1. idle    : a 14 px white disc, `mix-blend-mode: difference`, short lag, velocity stretch.
  *  2. snapped : over a / button / [role=button] it morphs into a rounded rect around the element
  *               (opt out per element or subtree with data-cursor-snap="off": it stays the idle disc).
- *  3. labelled: over [data-cursor="Label"] it grows into an 88 px Iris disc with a mono label.
+ *  3. labelled: over [data-cursor="Label"] it grows into a 64 px Iris disc with a mono label.
  *
  * Technique: the shape is ONE fixed 640x320 layer that only ever moves with `transform`
  * (x, y, rotation, scaleX). Its visible silhouette is a `clip-path: inset(... round r)` on that small
- * layer, so the disc, the rect and the 88 px disc are the same element and corner radii stay
+ * layer, so the disc, the rect and the 64 px disc are the same element and corner radii stay
  * correct (scaling a rounded box would squash them). Width and height are never animated.
  *
  * Mounted only for `(hover: hover) and (pointer: fine)` with motion allowed. The native cursor is
@@ -41,7 +41,7 @@ const INTERACTIVE = "a[href], button:not(:disabled), [role='button']";
 const LAYER_W = 640;
 const LAYER_H = 320;
 const DISC = 14;
-const LABEL_DISC = 88;
+const LABEL_DISC = 64;
 const PAD = 6;
 /** Snap only to compact controls (nav links, buttons, pills); bigger links keep the idle disc. */
 const SNAP_MAX_H = 64;
