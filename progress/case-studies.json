@@ -1,0 +1,23 @@
+{
+  "agent": "case-studies",
+  "status": "working",
+  "current": "Case-study page template (app/work/[slug] + components/case-study)",
+  "done": [],
+  "next": [
+    "1 Template: registry plug-in point, header, hero, sticky TOC scroll-spy, sections, Key decision callout, gallery",
+    "2 Selected Work bento (4 large cards, BrowserFrame, hover zoom + Iris glow, slots for projects-more)",
+    "3 MeterFlow + Hardware Hub content and DrawSVG diagrams",
+    "4 ViewTransition card to case-study header, reduced-motion fade",
+    "5 Verify 375/768/1440, reduced motion, keyboard"
+  ],
+  "blockers": [
+    "Real captures wait on visuals + Michal approving the contact sheet"
+  ],
+  "links": [
+    {
+      "label": "Work",
+      "href": "/#work"
+    }
+  ],
+  "updatedAt": "2026-12-18T00:15:05.963Z"
+}
