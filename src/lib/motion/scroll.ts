@@ -45,7 +45,10 @@ export function scrollToId(id: string, opts: ScrollToOptions = {}): void {
   };
 
   if (activeLenis && !reduce) {
-    activeLenis.scrollTo(el, { offset: -offset, onComplete: after });
+    // Lenis already subtracts the target's scroll-margin-top (sections set it to --nav-offset),
+    // so pass only the difference; otherwise the offset is applied twice (88 px too low).
+    const margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    activeLenis.scrollTo(el, { offset: -(offset - margin), onComplete: after });
     return;
   }
 
