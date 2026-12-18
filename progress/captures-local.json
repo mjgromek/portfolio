@@ -1,18 +1,15 @@
 {
   "agent": "captures-local",
-  "status": "waiting",
-  "current": "Contact sheet ready for Michal approval (~/dev/_captures/contact-sheet-local.png)",
+  "status": "done",
+  "current": "Approved captures committed to public/projects",
   "done": [
-    "Hardware Hub local run + 6 captures",
-    "EasyDev hook-test recording (mp4/webm/poster)",
-    "Contact sheet"
+    "Hardware Hub captures",
+    "EasyDev replay",
+    "Contact sheet approved",
+    "Copied + committed"
   ],
-  "next": [
-    "Copy approved files into public/projects after approval"
-  ],
-  "blockers": [
-    "Awaiting Michal approval of contact sheet"
-  ],
+  "next": [],
+  "blockers": [],
   "links": [],
-  "updatedAt": "2026-12-18T01:05:08.029Z"
+  "updatedAt": "2026-12-18T01:12:30.421Z"
 }
