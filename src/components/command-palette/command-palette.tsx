@@ -61,7 +61,7 @@ export function CommandPalette() {
   }
 
   function goSection(id: SectionId) {
-    if (pathname === "/") scrollToId(id);
+    if (pathname === "/") scrollToId(id, { instant: true });
     else router.push(`/#${id}`);
   }
 
