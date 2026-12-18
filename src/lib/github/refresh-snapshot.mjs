@@ -4,7 +4,7 @@
 //   src/content/github-snapshot.json      contribution calendar (GraphQL)
 //   src/lib/github/commits-snapshot.json  latest commit per repo (REST)
 // Usage:
-//   node src/lib/github/refresh-snapshots.mjs [extra-repo ...]
+//   node src/lib/github/refresh-snapshot.mjs [extra-repo ...]
 // The repo list is the current snapshot's keys plus any extra repos given. Owner: ripple-grid.
 import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
@@ -29,7 +29,7 @@ const cal = gh(["graphql", "-f", `query=${query}`, "-f", `login=${LOGIN}`]).data
 const days = cal.weeks.flatMap((w) => w.contributionDays);
 if (days.length < 7) throw new Error(`calendar has only ${days.length} days`);
 const calendar = {
-  _note: `REAL data from the GitHub GraphQL contributionCalendar for ${LOGIN}. Fallback when GITHUB_TOKEN is missing or the call fails. Regenerate with node src/lib/github/refresh-snapshots.mjs; never edit by hand.`,
+  _note: `REAL data from the GitHub GraphQL contributionCalendar for ${LOGIN}. Fallback when GITHUB_TOKEN is missing or the call fails. Regenerate with node src/lib/github/refresh-snapshot.mjs; never edit by hand.`,
   fetchedAt: now,
   login: LOGIN,
   total: cal.totalContributions,
@@ -70,7 +70,7 @@ await writeFile(
   commitsFile,
   JSON.stringify(
     {
-      _note: `REAL data from the GitHub API (repos/${LOGIN}/<repo>/commits?per_page=1), used when GITHUB_TOKEN is missing or the call fails. Regenerate with node src/lib/github/refresh-snapshots.mjs; never edit by hand.`,
+      _note: `REAL data from the GitHub API (repos/${LOGIN}/<repo>/commits?per_page=1), used when GITHUB_TOKEN is missing or the call fails. Regenerate with node src/lib/github/refresh-snapshot.mjs; never edit by hand.`,
       fetchedAt: now,
       commits,
     },
