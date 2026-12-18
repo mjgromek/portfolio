@@ -1,14 +1,14 @@
 {
   "agent": "hero-motion",
   "status": "working",
-  "current": "First-visit intro",
+  "current": "Cursor follower",
   "done": [
     "Floating pill nav: compact on scroll (transform/opacity only), hover/focus expand, ⌘K → openPalette, mobile sheet; checked 375/768/1440, reduced motion, keyboard",
     "Hero: SSR two-tone headline resolve (mono Iris glyph front, ≤750ms, CLS 0, no-JS/slow-JS fallbacks), status dot 3 pulses; fixed 375px hero overflow",
-    "git-log card: meta reads \"latest <sha>\", hover/focus row preview at lg+ (labelled TODO(visuals) placeholder until captures are approved), stagger only under intro or on replay"
+    "git-log card: meta reads \"latest <sha>\", hover/focus row preview at lg+ (labelled TODO(visuals) placeholder until captures are approved), stagger only under intro or on replay",
+    "First-visit intro: CSS + inline script, 1.1s, session-only, skippable, off under reduced motion; LCP to confirm on a production build"
   ],
   "next": [
-    "(4) first-visit intro ≤1.2s, sessionStorage, skippable, off under reduced motion, LCP-checked",
     "(5) cursor follower: pointer:fine only, gsap.quickTo, hidden over inputs/text"
   ],
   "blockers": [
@@ -21,5 +21,5 @@
       "href": "/"
     }
   ],
-  "updatedAt": "2026-12-18T00:46:05.818Z"
+  "updatedAt": "2026-12-18T00:58:08.680Z"
 }
