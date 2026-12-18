@@ -32,10 +32,10 @@ import {
 } from "@/lib/github/calendar";
 import {
   isSeasonId,
-  seasonLabel,
   seasonVars,
   type SeasonId,
 } from "@/lib/github/seasons";
+import { profile } from "@/content/profile";
 import { useAppEvent } from "@/lib/events";
 import { motionQueries } from "@/lib/motion/gsap";
 import { cn } from "@/lib/utils";
@@ -95,7 +95,6 @@ export function ContributionGrid({
 }) {
   const param = useSyncExternalStore(subscribeUrl, getSeasonParam, getNoParam);
   const activeSeason = isSeasonId(param) ? param : season;
-  const label = seasonLabel(activeSeason);
 
   const { cells, cols } = useMemo(() => cellsFor(calendar), [calendar]);
   const today = cells.length - 1;
@@ -335,9 +334,19 @@ export function ContributionGrid({
         } as CSSProperties
       }
     >
-      <ContributionTotal total={calendar.total} />
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <ContributionTotal total={calendar.total} />
+        <a
+          href={profile.github.text}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center font-mono text-sm text-fg-muted underline decoration-hairline underline-offset-4 transition-colors duration-(--dur-fast) hover:text-fg hover:decoration-fg"
+        >
+          {profile.github.text.replace(/^https:\/\//, "")}
+        </a>
+      </div>
 
-      <div className="mt-6 max-w-[calc(var(--cols)*12px+(var(--cols)-1)*3px)]">
+      <div className="mt-10 sm:mt-12">
         {/* Month labels share the grid's column template; hidden on mobile with their columns. */}
         <div
           aria-hidden
@@ -457,9 +466,12 @@ export function ContributionGrid({
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 font-mono text-xs text-fg-faint">
-          <p id={captionId}>Click any square.</p>
+          {/* Pointer-aware: one of the two is display:none, so assistive tech reads only the other. */}
+          <p id={captionId}>
+            <span className="[@media(hover:hover)_and_(pointer:fine)]:hidden">Tap a day to send a ripple.</span>
+            <span className="hidden [@media(hover:hover)_and_(pointer:fine)]:inline">Click a day to send a ripple.</span>
+          </p>
           <div className="flex items-center gap-3">
-            {label ? <span className="text-fg-muted">{label}</span> : null}
             <span className="flex items-center gap-1.5" aria-hidden>
               Less
               {LEVEL_BG.map((bg) => (

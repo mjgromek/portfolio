@@ -31,7 +31,7 @@ async function LiveGraph() {
 
 export function Activity() {
   return (
-    <Section id="activity" index={2} label="Activity" heading="GitHub activity">
+    <Section id="activity" label="GitHub activity" compact>
       <div data-reveal>
         <Suspense fallback={<Graph calendar={getSnapshotContributions()} />}>
           <LiveGraph />

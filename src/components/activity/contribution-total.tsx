@@ -49,7 +49,7 @@ export function ContributionTotal({ total }: { total: number }) {
   );
 
   return (
-    <p className="text-fg-muted">
+    <h2 className="text-h2 text-fg-muted">
       {/* The real number reserves the slot (and is what assistive tech reads); the counter
           overlays it, so the words after it never reflow while it counts. */}
       <span className="tabular inline-grid text-fg">
@@ -61,6 +61,6 @@ export function ContributionTotal({ total }: { total: number }) {
         </span>
       </span>{" "}
       contributions in the last year
-    </p>
+    </h2>
   );
 }
